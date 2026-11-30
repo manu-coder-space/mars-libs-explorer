@@ -16,6 +16,7 @@ on:
       - 'scripts/build_gis_layers.py'
       - 'scripts/rebuild_archive_snapshots.py'
       - 'scripts/build_evidence_fusion.py'
+      - 'scripts/build_gale_fusion.py'
       - 'MAR_TO_GIS.md'
       - 'mars-part-01.zip'
       - 'mars-part-02.zip'
@@ -263,7 +264,9 @@ jobs:
           fi
           python scripts/rebuild_archive_snapshots.py --verify
       - name: Build evidence fusion
-        run: python scripts/build_evidence_fusion.py
+        run: |
+          python scripts/build_evidence_fusion.py
+          python scripts/build_gale_fusion.py
       - name: Verify the complete candidate bundle
         run: |
           python scripts/validate_bundle.py
@@ -271,6 +274,7 @@ jobs:
           node scripts/check_gis.cjs
           python scripts/check_gis_sources.py
           python scripts/build_evidence_fusion.py --verify
+          python scripts/build_gale_fusion.py --verify
           node --check dist/Mar-to-gis/gis.js
           node --check dist/Mar-to-gis/map.js
           python scripts/validate_context.py
