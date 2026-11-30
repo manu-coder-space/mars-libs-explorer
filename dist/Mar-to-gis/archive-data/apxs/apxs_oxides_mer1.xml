@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+
+<?xml-model href="https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1B10.sch" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<?xml-model href="https://pds.nasa.gov/pds4/mission/mer/v1/PDS4_MER_1B00_1000.sch" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+
+<Product_Observational xmlns="http://pds.nasa.gov/pds4/pds/v1"
+ xmlns:mer="http://pds.nasa.gov/pds4/mission/mer/v1"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://pds.nasa.gov/pds4/pds/v1                 https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1B10.xsd
+                     http://pds.nasa.gov/pds4/mission/mer/v1         https://pds.nasa.gov/pds4/mission/mer/v1/PDS4_MER_1B00_1000.xsd">
+
+     <Identification_Area>
+      <logical_identifier>urn:nasa:pds:mer_apxs_derived:data:apxs_oxides_mer1</logical_identifier>
+       <version_id>2.0</version_id>
+       <title>MER1 APXS Oxide product: apxs_oxides_mer1</title>
+       <information_model_version>1.11.1.0</information_model_version>
+       <product_class>Product_Observational</product_class>
+       <Modification_History>
+         <Modification_Detail>
+           <modification_date>2019-04-10</modification_date>
+           <version_id>1.0</version_id>
+           <description>Migrated from PDS3 to PDS4.</description>
+         </Modification_Detail>
+         <Modification_Detail>
+           <modification_date>2021-09-22</modification_date>
+           <version_id>2.0</version_id>
+           <description>Added oxide results beyond sol B4000.</description>
+         </Modification_Detail>
+       </Modification_History>
+     </Identification_Area>
+     <Observation_Area>
+       <Time_Coordinates>
+         <start_date_time>2004-02-03Z</start_date_time>
+         <stop_date_time>2018-06-04Z</stop_date_time>
+       </Time_Coordinates>
+       <Investigation_Area>
+         <name>Mars Exploration Rover</name>
+         <type>Mission</type>
+         <Internal_Reference>
+           <lid_reference>urn:nasa:pds:context:investigation:mission.mars_exploration_rover</lid_reference>
+           <reference_type>data_to_investigation</reference_type>
+         </Internal_Reference>
+       </Investigation_Area>
+       <Observing_System>
+         <Observing_System_Component>
+           <name>Mars Exploration Rover 1</name>
+           <type>Spacecraft</type>
+           <Internal_Reference>
+             <lid_reference>urn:nasa:pds:context:instrument_host:spacecraft.mer1</lid_reference>
+             <reference_type>is_instrument_host</reference_type>
+           </Internal_Reference>
+         </Observing_System_Component>
+         <Observing_System_Component>
+           <name>Alpha Particle X-ray Spectrometer</name>
+           <type>Instrument</type>
+           <Internal_Reference>
+             <lid_reference>urn:nasa:pds:context:instrument:apxs.mer1</lid_reference>
+             <reference_type>is_instrument</reference_type>
+           </Internal_Reference>
+         </Observing_System_Component>
+       </Observing_System>
+       <Target_Identification>
+         <name>Mars</name>
+         <type>Planet</type>
+         <Internal_Reference>
+           <lid_reference>urn:nasa:pds:context:target:planet.mars</lid_reference>
+           <reference_type>data_to_target</reference_type>
+         </Internal_Reference>
+       </Target_Identification>
+    </Observation_Area>
+
+  <File_Area_Observational>
+    <File>
+      <file_name>apxs_oxides_mer1.csv</file_name>
+      <local_identifier>APXS_Oxides</local_identifier>
+      <creation_date_time>2016-09-06T00:00:00</creation_date_time>
+    </File>
+    
+    <Header>
+      <offset unit="byte">0</offset>
+      <object_length unit="byte">232</object_length>
+      <parsing_standard_id>7-Bit ASCII Text</parsing_standard_id>
+      <description>The header is the first row in the file and contains column headings.</description>
+    </Header>
+    
+    <Table_Delimited>
+      <offset unit="byte">232</offset>
+      <parsing_standard_id>PDS DSV 1</parsing_standard_id>
+      <description>
+        This spreadsheet contains oxide abundance data derived from the APXS RDR
+        products. The first record in the file gives the names of the fields in
+        the following records. The remainder of the file consists of one record
+        for each summed spectrum. Records are variable-length and fields are
+        comma-delimited.
+      </description>
+      <records>487</records>
+      <record_delimiter>Carriage-Return Line-Feed</record_delimiter>
+      <field_delimiter>Comma</field_delimiter>
+      <Record_Delimited>
+        <fields>37</fields>
+        <groups>0</groups>
+        <Field_Delimited>
+          <name>spectrum_id</name>
+          <field_number>1</field_number>
+          <data_type>ASCII_String</data_type>
+          <description>Name of the summed spectrum</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>spectrum_type</name>
+          <field_number>2</field_number>
+          <data_type>ASCII_String</data_type>
+          <description>
+            Sample type, where SU = soil undisturbed SD = soil disturbed ST =
+            Soil trench SC = Soils crest RU = Rock undisturbed RB = Rock brushed
+            RR = Rock ratted C = Cobbles
+          </description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>sample_name</name>
+          <field_number>3</field_number>
+          <data_type>ASCII_String</data_type>
+          <description>Unofficial sample name</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>initial_sum</name>
+          <field_number>4</field_number>
+          <data_type>ASCII_Integer</data_type>
+          <description>Sum of the oxide weight percent before normalization to 100 %</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"integration_time"</name>
+          <field_number>5</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Spectrum measurement time</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"na2o"</name>
+          <field_number>6</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Derived weight percent for Na2O</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"na2o_error"</name>
+          <field_number>7</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Estimated error for Na2O</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"mgo"</name>
+          <field_number>8</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Derived weight percent for MgO</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"mgo_error"</name>
+          <field_number>9</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Estimated error for MgO</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"al2o3"</name>
+          <field_number>10</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Derived weight percent for Al2O3</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"al2o3_error"</name>
+          <field_number>11</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Estimated error for Al2O3</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"sio2"</name>
+          <field_number>12</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Derived weight percent for SiO2</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"sio2_error"</name>
+          <field_number>13</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Estimated error for SiO2</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"p2o5"</name>
+          <field_number>14</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Derived weight percent for P2O5</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"p2o5_error"</name>
+          <field_number>15</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Estimated error for P2O5</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"so3"</name>
+          <field_number>16</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Derived weight percent for SO3</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"so3_error"</name>
+          <field_number>17</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Estimated error for SO3</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"cl"</name>
+          <field_number>18</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Derived weight percent for Cl</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"cl_error"</name>
+          <field_number>19</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Estimated error for Cl</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"k2o"</name>
+          <field_number>20</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Derived weight percent for K2O</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"k2o_error"</name>
+          <field_number>21</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Estimated error for K2O</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"cao"</name>
+          <field_number>22</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Derived weight percent for CaO</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"cao_error"</name>
+          <field_number>23</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Estimated error for CaO</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"tio2"</name>
+          <field_number>24</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Derived weight percent for TiO2</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"tio2_error"</name>
+          <field_number>25</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Estimated error for TiO2</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"cr2o3"</name>
+          <field_number>26</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Derived weight percent for Cr2O3</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"cr2o3_error"</name>
+          <field_number>27</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Estimated error for Cr2O3</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"mno"</name>
+          <field_number>28</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Derived weight percent for MnO</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"mno_error"</name>
+          <field_number>29</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Estimated error for MnO</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"feo"</name>
+          <field_number>30</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Derived weight percent for FeO</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"feo_error"</name>
+          <field_number>31</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Estimated error for FeO</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"ni"</name>
+          <field_number>32</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Derived weight percent in ppm (ug/g) for Ni</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"ni_error"</name>
+          <field_number>33</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Estimated error for Ni</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"zn"</name>
+          <field_number>34</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Derived weight percent in ppm (ug/g) for Zn</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"zn_error"</name>
+          <field_number>35</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Estimated error for Zn</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"br"</name>
+          <field_number>36</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Derived weight percent in ppm (ug/g) for Br</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>"br_error"</name>
+          <field_number>37</field_number>
+          <data_type>ASCII_Real</data_type>
+          <description>Estimated error for Br</description>
+        </Field_Delimited>
+      </Record_Delimited>
+    </Table_Delimited>
+  </File_Area_Observational>
+
+  <File_Area_Observational_Supplemental>
+    <File>
+      <file_name>apxs_oxides_mer1.lbl</file_name>
+    </File>
+    <Stream_Text>
+      <offset unit="byte">0</offset>
+      <parsing_standard_id>PDS3</parsing_standard_id>
+      <description>Original PDS3 label</description>
+      <record_delimiter>Carriage-Return Line-Feed</record_delimiter>
+    </Stream_Text>
+  </File_Area_Observational_Supplemental>
+</Product_Observational>

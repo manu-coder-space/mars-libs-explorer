@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "group": "apxs",
+  "count": 4,
+  "requested_product_count": 4,
+  "successful_current_count": 4,
+  "note": "Original CSV records, including any headers. Products and rows are not unique samples. Read the PDS labels; no coordinates or units inferred.",
+  "products": [
+    {
+      "file": "apxs_oxides_mer1.csv",
+      "label": "apxs_oxides_mer1.xml",
+      "mission": "MER1 / Opportunity",
+      "title": "APXS oxide abundance",
+      "source": "https://pds-geosciences.wustl.edu/mer/mer1_mer2-m-apxs-5-oxide-sci-v1/merap_2xxx/data/apxs_oxides_mer1.csv",
+      "label_source": "https://pds-geosciences.wustl.edu/mer/mer1_mer2-m-apxs-5-oxide-sci-v1/merap_2xxx/data/apxs_oxides_mer1.xml",
+      "bytes": 89227,
+      "label_bytes": 14491,
+      "sha256": "9c790f5da1c9503f65370f4ab80400a1f4d08a1f9e523242fb388afac3c74491",
+      "label_sha256": "b6334a52b1dbee00b8cb0abbcfdc1f58bd9e932140c6dfb54ed887c7476ca712",
+      "nonempty_csv_records": 488,
+      "encoding": "utf-8"
+    },
+    {
+      "file": "apxs_oxides_mer2.csv",
+      "label": "apxs_oxides_mer2.xml",
+      "mission": "MER2 / Spirit",
+      "title": "APXS oxide abundance",
+      "source": "https://pds-geosciences.wustl.edu/mer/mer1_mer2-m-apxs-5-oxide-sci-v1/merap_2xxx/data/apxs_oxides_mer2.csv",
+      "label_source": "https://pds-geosciences.wustl.edu/mer/mer1_mer2-m-apxs-5-oxide-sci-v1/merap_2xxx/data/apxs_oxides_mer2.xml",
+      "bytes": 41152,
+      "label_bytes": 14237,
+      "sha256": "dbd6cf30e998e563169733310932d1183069351357fa80a6d34cc654c3cce025",
+      "label_sha256": "18f5ea412183777762921de54b158fe6005ccabad113e7b4e86294ef17bd3bfe",
+      "nonempty_csv_records": 221,
+      "encoding": "utf-8"
+    },
+    {
+      "file": "ds01_2021je007171r.csv",
+      "label": "ds01_2021je007171r.xml",
+      "mission": "Curiosity",
+      "title": "APXS targets, sols 0–3076",
+      "source": "https://pds-geosciences.wustl.edu/msl/urn-nasa-pds-msl_apxs_supplement_sols_0_3076/data/ds01_2021je007171r.csv",
+      "label_source": "https://pds-geosciences.wustl.edu/msl/urn-nasa-pds-msl_apxs_supplement_sols_0_3076/data/ds01_2021je007171r.xml",
+      "bytes": 306318,
+      "label_bytes": 17439,
+      "sha256": "c7e8c6f1067b54e376ab83d615f4720fd3cb2e273e828e3661bc703c5408dd43",
+      "label_sha256": "9d6795854e487240cb1720a96b8613804b41953636822490c5c128c0730c03a6",
+      "nonempty_csv_records": 1029,
+      "encoding": "windows-1252"
+    },
+    {
+      "file": "ds01_2024.csv",
+      "label": "ds01_2024.xml",
+      "mission": "Curiosity",
+      "title": "APXS targets, sols 3054–3712",
+      "source": "https://pds-geosciences.wustl.edu/msl/urn-nasa-pds-msl_apxs_supplement_sols_3054_3712/data/ds01_2024.csv",
+      "label_source": "https://pds-geosciences.wustl.edu/msl/urn-nasa-pds-msl_apxs_supplement_sols_3054_3712/data/ds01_2024.xml",
+      "bytes": 96899,
+      "label_bytes": 17141,
+      "sha256": "6f16e38a369fef5f2ff7bfde2750cb217f8ab04ab1462567f035c6dd172704c8",
+      "label_sha256": "01f1912b2d9fcf5a318359d1b19af9eb3e8f8bf2d9d0b02220a494fd30ad8b99",
+      "nonempty_csv_records": 291,
+      "encoding": "utf-8"
+    }
+  ]
+}
