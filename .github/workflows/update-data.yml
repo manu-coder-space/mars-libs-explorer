@@ -14,6 +14,7 @@ on:
       - 'scripts/check_gis.cjs'
       - 'scripts/check_gis_sources.py'
       - 'scripts/build_gis_layers.py'
+      - 'scripts/rebuild_archive_snapshots.py'
       - 'MAR_TO_GIS.md'
       - 'mars-part-01.zip'
       - 'mars-part-02.zip'
@@ -249,6 +250,17 @@ jobs:
             options+=(--check-only)
           fi
           python scripts/updates/run_github_daily.py "${options[@]}" --github-output "$GITHUB_OUTPUT"
+      - name: Refresh supplementary archive snapshots
+        env:
+          CHECK_ONLY: ${{ inputs.check_only }}
+        run: |
+          python scripts/rebuild_archive_snapshots.py --self-test
+          if [[ "$CHECK_ONLY" != "true" ]] && { [[ ! -f dist/Mar-to-gis/archive-data/apxs/manifest.json ]] || [[ ! -f dist/Mar-to-gis/archive-data/chemin/manifest.json ]] || [[ "$(TZ=America/Toronto date +%d)" == "01" ]]; }; then
+            if ! python scripts/rebuild_archive_snapshots.py; then
+              echo "::warning::Supplementary archive check incomplete; previous validated snapshots retained."
+            fi
+          fi
+          python scripts/rebuild_archive_snapshots.py --verify
       - name: Verify the complete candidate bundle
         run: |
           python scripts/validate_bundle.py
