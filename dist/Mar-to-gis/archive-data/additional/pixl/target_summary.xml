@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1G00.sch"
+  schematypens="http://purl.oclc.org/dsdl/schematron"?>
+
+<Product_Observational xmlns="http://pds.nasa.gov/pds4/pds/v1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pds.nasa.gov/pds4/pds/v1 https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1G00.xsd">
+    <Identification_Area>
+        <logical_identifier>urn:nasa:pds:mars2020_pixl:data_oxides_pmc:target_summary</logical_identifier>
+        <version_id>12.0</version_id>
+        <title>Mars 2020 PIXL PMC Oxides Data Collection Target Summary</title>
+        <information_model_version>1.16.0.0</information_model_version>
+        <product_class>Product_Observational</product_class>
+        <Modification_History>
+            <Modification_Detail>
+              <modification_date>2022-08-02</modification_date>
+              <version_id>1.0</version_id>
+              <description>Initial version</description>
+            </Modification_Detail>
+            <Modification_Detail>
+              <modification_date>2023-03-24</modification_date>
+              <version_id>2.0</version_id>
+              <description>Table appended with data from new release.</description>
+            </Modification_Detail>
+            <Modification_Detail>
+              <modification_date>2023-07-27</modification_date>
+              <version_id>3.0</version_id>
+              <description>Table appended with data from new release.</description>
+            </Modification_Detail>
+            <Modification_Detail>
+              <modification_date>2023-11-27</modification_date>
+              <version_id>4.0</version_id>
+              <description>Table appended with data from new release.</description>
+            </Modification_Detail>
+            <Modification_Detail>
+              <modification_date>2024-02-13</modification_date>
+              <version_id>5.0</version_id>
+              <description>Table appended with data from new release.</description>
+            </Modification_Detail>
+            <Modification_Detail>
+              <modification_date>2024-07-29</modification_date>
+              <version_id>6.0</version_id>
+              <description>Table appended with data from new release.</description>
+            </Modification_Detail>
+            <Modification_Detail>
+              <modification_date>2024-11-22</modification_date>
+              <version_id>7.0</version_id>
+              <description>Table appended with data from new release.</description>
+            </Modification_Detail>
+            <Modification_Detail>
+              <modification_date>2025-04-03</modification_date>
+              <version_id>8.0</version_id>
+              <description>Table appended with data from new release.</description>
+            </Modification_Detail>
+            <Modification_Detail>
+              <modification_date>2025-08-05</modification_date>
+              <version_id>9.0</version_id>
+              <description>Table appended with data from new release.</description>
+            </Modification_Detail>
+            <Modification_Detail>
+              <modification_date>2025-10-20</modification_date>
+              <version_id>9.1</version_id>
+              <description>Table appended with early release of select data.</description>
+            </Modification_Detail>
+          <Modification_Detail>
+            <modification_date>2025-12-04</modification_date>
+            <version_id>10.0</version_id>
+            <description>Table appended with data from new release.</description>
+          </Modification_Detail>
+          <Modification_Detail>
+            <modification_date>2026-04-07</modification_date>
+            <version_id>11.0</version_id>
+            <description>Table appended with data from new release.</description>
+          </Modification_Detail>
+          <Modification_Detail>
+            <modification_date>2026-08-11</modification_date>
+            <version_id>12.0</version_id>
+            <description>Table appended with data from new release.</description>
+          </Modification_Detail>
+       </Modification_History>
+    </Identification_Area>
+    <Observation_Area>
+    <Time_Coordinates>
+      <start_date_time xsi:nil="true" nilReason="inapplicable"></start_date_time>
+      <stop_date_time xsi:nil="true" nilReason="inapplicable"></stop_date_time>
+    </Time_Coordinates>
+    <Investigation_Area>
+      <name>Mars 2020: Perseverance Rover</name>
+      <type>Mission</type>
+      <Internal_Reference>
+        <lid_reference>urn:nasa:pds:context:investigation:mission.mars2020</lid_reference>
+        <reference_type>data_to_investigation</reference_type>
+      </Internal_Reference>
+    </Investigation_Area>
+        <Observing_System>
+      <Observing_System_Component>
+        <name>Perseverance</name>
+        <type>Host</type>
+        <Internal_Reference>
+          <lid_reference>urn:nasa:pds:context:instrument_host:spacecraft.mars2020</lid_reference>
+          <reference_type>is_instrument_host</reference_type>
+        </Internal_Reference>
+      </Observing_System_Component>
+      <Observing_System_Component>
+        <name>Planetary Instrument for X-ray Lithochemistry (PIXL)</name>
+        <type>Instrument</type>
+        <Internal_Reference>
+          <lid_reference>urn:nasa:pds:context:instrument:mars2020.pixl</lid_reference>
+          <reference_type>is_instrument</reference_type>
+        </Internal_Reference>
+      </Observing_System_Component>
+    </Observing_System>
+    <Target_Identification>
+      <name>Mars</name>
+      <type>Planet</type>
+      <Internal_Reference>
+        <lid_reference>urn:nasa:pds:context:target:planet.mars</lid_reference>
+        <reference_type>data_to_target</reference_type>
+      </Internal_Reference>
+    </Target_Identification>
+  </Observation_Area>
+    <File_Area_Observational>
+        <File>
+            <file_name>target_summary.csv</file_name>
+        </File>
+        <Header>
+            <name>Column Headings</name>
+            <offset unit="byte">0</offset>
+            <object_length unit="byte">57</object_length>
+            <parsing_standard_id>PDS DSV 1</parsing_standard_id>
+            <description>Comma-separated names of columns in the data table.</description>
+        </Header>
+        <Table_Delimited>
+            <offset unit="byte">57</offset>
+            <parsing_standard_id>PDS DSV 1</parsing_standard_id>
+            <records>114</records>
+            <record_delimiter>Carriage-Return Line-Feed</record_delimiter>
+            <field_delimiter>Comma</field_delimiter>
+            <Record_Delimited>
+                <fields>5</fields>
+                <groups>0</groups>
+                <Field_Delimited>
+                  <name>Sol</name>
+                  <field_number>1</field_number>
+                  <data_type>ASCII_Integer</data_type>
+                  <description>Sol of data acquisition</description>
+                </Field_Delimited>
+                <Field_Delimited>
+                  <name>PIXL RTT</name>
+                  <field_number>2</field_number>
+                  <data_type>ASCII_Integer</data_type>
+                  <description>Round-trip tracking number of acquired data</description>
+                </Field_Delimited>
+                <Field_Delimited>
+                  <name>Target Name</name>
+                  <field_number>3</field_number>
+                  <data_type>ASCII_String</data_type>
+                  <description>Name of target</description>
+                </Field_Delimited>
+                <Field_Delimited>
+                  <name>Target Type</name>
+                  <field_number>4</field_number>
+                  <data_type>ASCII_String</data_type>
+                  <description>Geologic type of target</description>
+                </Field_Delimited>
+                <Field_Delimited>
+                  <name>Sample Preparation</name>
+                  <field_number>5</field_number>
+                  <data_type>ASCII_String</data_type>
+                  <description>State of sample when analyzed</description>
+                </Field_Delimited>
+            </Record_Delimited>
+    </Table_Delimited>
+  </File_Area_Observational>
+</Product_Observational>

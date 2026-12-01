@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "version": "2.0",
+  "implementation_complete": true,
+  "scope": "Integrated, source-linked workspaces for the requested instrument suite, with local quantitative products, published evidence, orbital grids and regional product metadata. This is not a mirror of every full-resolution instrument archive.",
+  "deployment_note": "Deployment is verified independently through GitHub Actions and live-site checks; this file alone is not proof of deployment.",
+  "coverage": [
+    {
+      "id": "chemcam",
+      "label": "Curiosity · ChemCam LIBS",
+      "availability": "Imported measurements",
+      "coverage": "30,797 science records; sols 13–4843",
+      "units_and_basis": "Archived oxide wt%; prediction errors and shot spread remain separate.",
+      "spatial_support": "Rover-position proxies; target footprints are not inferred.",
+      "page": "./?mission=chemcam",
+      "source": "https://pds-geosciences.wustl.edu/missions/msl/chemcam.htm"
+    },
+    {
+      "id": "supercam_libs",
+      "label": "Perseverance · SuperCam LIBS",
+      "availability": "Imported measurements",
+      "coverage": "11,600 science records; sols 12–1859",
+      "units_and_basis": "Archived oxide wt%; values are not renormalized.",
+      "spatial_support": "Rover localisation from exact site/drive joins; not laser footprints.",
+      "page": "./",
+      "source": "https://pds-geosciences.wustl.edu/missions/mars2020/supercam.htm"
+    },
+    {
+      "id": "raman",
+      "label": "SuperCam Raman",
+      "availability": "Published evidence + acquisition metadata",
+      "coverage": "8 curated mineral records; 166 acquisition groups",
+      "units_and_basis": "Published identifications and acquisition records; no quantitative mineral abundance.",
+      "spatial_support": "Contextual LIBS associations at matching rover proxies; acquisition does not imply detection.",
+      "page": "fusion.html",
+      "source": "https://doi.org/10.1029/2025JE008943"
+    },
+    {
+      "id": "sherloc",
+      "label": "Perseverance · SHERLOC",
+      "availability": "Published evidence",
+      "coverage": "6 curated evidence records",
+      "units_and_basis": "Original published detection, candidate and unresolved-signal categories retained.",
+      "spatial_support": "Rover proxies; fluorescence is not a unique organic or biological identification.",
+      "page": "fusion.html",
+      "source": "https://pds-geosciences.wustl.edu/missions/mars2020/sherloc.htm"
+    },
+    {
+      "id": "sam",
+      "label": "Curiosity · SAM",
+      "availability": "Published evidence",
+      "coverage": "4 curated evidence records",
+      "units_and_basis": "Published organic detections; no inferred concentrations or biological score.",
+      "spatial_support": "Sample collection and SAM experiment sols are distinguished; context is not sample equivalence.",
+      "page": "gale-fusion.html",
+      "source": "https://pds-geosciences.wustl.edu/missions/msl/sam.htm"
+    },
+    {
+      "id": "apxs",
+      "label": "Curiosity, Spirit & Opportunity · APXS",
+      "availability": "Imported measurements",
+      "coverage": "4 original product tables; 1,318 Curiosity comparison records",
+      "units_and_basis": "Original major-element oxides and trace concentrations; per-field units and precision errors retained.",
+      "spatial_support": "Curiosity comparison is by recorded sol. Native coordinates are retained without an unverified CRS conversion.",
+      "page": "gale-fusion.html",
+      "source": "https://pds-geosciences.wustl.edu/missions/msl/apxs.htm"
+    },
+    {
+      "id": "chemin",
+      "label": "Curiosity · CheMin XRD",
+      "availability": "Imported measurements",
+      "coverage": "66 original mineral-table products, including processing variants",
+      "units_and_basis": "Reported phase percentages and errors retain their product-specific basis; crystalline, amorphous and bulk fractions are not combined.",
+      "spatial_support": "Analysis sol can follow sample collection. Product counts are not independent sample counts.",
+      "page": "gale-fusion.html",
+      "source": "https://pds-geosciences.wustl.edu/missions/msl/chemin.htm"
+    },
+    {
+      "id": "pixl",
+      "label": "Perseverance · PIXL combined-detector point compositions",
+      "availability": "Imported measurements",
+      "coverage": "114 imported products / 114 selected available; 215,650 table rows",
+      "units_and_basis": "Published oxide and selected element concentrations in weight percent, with reported absolute errors. Combined-detector RQC products only; separate detector RQA/RQB products are available at PDS. Each row is a PIXL motion-counter point within one scan, not a separate rock sample. Values are unchanged and not renormalized. Point locations are not geodetic coordinates.",
+      "spatial_support": "A numerical zero is preserved as reported; it is not converted to an elemental absence statement. Inspect the product description and error fields.",
+      "page": "rover-sensors.html",
+      "source": "https://pds-geosciences.wustl.edu/m2020/urn-nasa-pds-mars2020_pixl/data_oxides_pmc/"
+    },
+    {
+      "id": "dan",
+      "label": "Curiosity · DAN active and passive averaged neutron counts",
+      "availability": "Imported measurements",
+      "coverage": "1,453 imported products / 1,453 selected available; 108,801 table rows",
+      "units_and_basis": "Published science-derived active (RAA) and passive (RAP) neutron count tables. Counts, backgrounds, errors, normalizations, time bins and source start/end coordinates are retained independently. These products do not supply hydrogen or water abundance; no inversion to weight percent is performed. Their coverage differs from the larger reduced-data archive.",
+      "spatial_support": "Rows are time bins or acquisition averages. The labelled sol identifies product context; an averaging interval can span several sols. Read the source field definitions before combining counts or applying normalization. Source coordinates describe observation endpoints, not an inferred subsurface sample position.",
+      "page": "rover-sensors.html",
+      "source": "https://pds-geosciences.wustl.edu/msl/msl-m-dan-3_4-rdr-v1/msldan_1xxx/data/"
+    },
+    {
+      "id": "mb",
+      "label": "Spirit and Opportunity · Mössbauer relative Fe phase fractions",
+      "availability": "Imported measurements",
+      "coverage": "2 imported products / 2 selected available; 241 table rows",
+      "units_and_basis": "Percentage of total iron assigned to Fe-bearing phases from f-factor-corrected spectral peak areas, plus Fe3+/total Fe ratios and absolute errors. These are not whole-rock mineral weight percentages. Parent-phase totals and component subspectra overlap and must not be added together. Rows can include alternate fits and poor-statistics observations; counts do not represent unique samples.",
+      "spatial_support": "The PDS labels define zero as a doublet or sextet not used in the least-squares fit; it is not a confirmed absence of that mineral. Sample preparation and sol are encoded in the original sample name and documented in the label.",
+      "page": "rover-sensors.html",
+      "source": "https://pds-geosciences.wustl.edu/mer/mer1_mer2-m-mb-5-fe-abundance-v1/mermb_2xxx/data/"
+    },
+    {
+      "id": "tes",
+      "label": "Orbital · TES",
+      "availability": "Imported quantitative grids",
+      "coverage": "13 numerical layers; 710,242 valid grid values across layers",
+      "units_and_basis": "Layer-specific units, uncertainty, missing-value definitions and original source metadata are displayed in the inspector.",
+      "spatial_support": "Global orbital pixels have much larger spatial support than rover observations; sampling a grid cell is contextual only.",
+      "page": "orbital.html",
+      "source": "https://tes.mars.asu.edu/mineral_map/TES_mineral_maps_1_ppd.isis"
+    },
+    {
+      "id": "grs",
+      "label": "Orbital · GRS",
+      "availability": "Imported quantitative grids",
+      "coverage": "6 numerical layers; 11,216 valid grid values across layers",
+      "units_and_basis": "Layer-specific units, uncertainty, missing-value definitions and original source metadata are displayed in the inspector.",
+      "spatial_support": "Global orbital pixels have much larger spatial support than rover observations; sampling a grid cell is contextual only.",
+      "page": "orbital.html",
+      "source": "https://pds-geosciences.wustl.edu/ody/ody-m-grs-5-elements-v1/odgm_xxxx/data/unsmoothed/5x5/cl_5x5.tab"
+    },
+    {
+      "id": "crism",
+      "label": "Orbital · CRISM",
+      "availability": "Published site catalog + product footprints",
+      "coverage": "40 imported regional product footprints; shared hydrated-site catalog (1,855 entries)",
+      "units_and_basis": "Published site classifications and metadata; full spectral cubes, thermal values and radar echoes are accessed at the original archive.",
+      "spatial_support": "A product footprint describes observation coverage. It is not a compositional, temperature, ice or groundwater detection.",
+      "page": "orbital.html",
+      "source": "https://ode.rsl.wustl.edu/mars/"
+    },
+    {
+      "id": "omega",
+      "label": "Orbital · OMEGA",
+      "availability": "Published site catalog + product footprints",
+      "coverage": "75 imported regional product footprints; shared hydrated-site catalog (1,855 entries)",
+      "units_and_basis": "Published site classifications and metadata; full spectral cubes, thermal values and radar echoes are accessed at the original archive.",
+      "spatial_support": "A product footprint describes observation coverage. It is not a compositional, temperature, ice or groundwater detection.",
+      "page": "orbital.html",
+      "source": "https://ode.rsl.wustl.edu/mars/"
+    },
+    {
+      "id": "themis",
+      "label": "Orbital · THEMIS",
+      "availability": "Product footprints + source access",
+      "coverage": "75 imported regional product footprints",
+      "units_and_basis": "Published site classifications and metadata; full spectral cubes, thermal values and radar echoes are accessed at the original archive.",
+      "spatial_support": "A product footprint describes observation coverage. It is not a compositional, temperature, ice or groundwater detection.",
+      "page": "orbital.html",
+      "source": "https://ode.rsl.wustl.edu/mars/"
+    },
+    {
+      "id": "sharad",
+      "label": "Orbital · SHARAD",
+      "availability": "Product footprints + source access",
+      "coverage": "75 imported regional product footprints",
+      "units_and_basis": "Published site classifications and metadata; full spectral cubes, thermal values and radar echoes are accessed at the original archive.",
+      "spatial_support": "A product footprint describes observation coverage. It is not a compositional, temperature, ice or groundwater detection.",
+      "page": "orbital.html",
+      "source": "https://ode.rsl.wustl.edu/mars/"
+    },
+    {
+      "id": "marsis",
+      "label": "Orbital · MARSIS",
+      "availability": "Product footprints + source access",
+      "coverage": "40 imported regional product footprints",
+      "units_and_basis": "Published site classifications and metadata; full spectral cubes, thermal values and radar echoes are accessed at the original archive.",
+      "spatial_support": "A product footprint describes observation coverage. It is not a compositional, temperature, ice or groundwater detection.",
+      "page": "orbital.html",
+      "source": "https://ode.rsl.wustl.edu/mars/"
+    },
+    {
+      "id": "geology",
+      "label": "Published regional and global geology",
+      "availability": "Published interpretation layers",
+      "coverage": "Jezero polygons and mapped traces, Glen Torridon raster, Utopia units; 1 global map raster",
+      "units_and_basis": "Original mapping-unit interpretations retain their publication scale and date.",
+      "spatial_support": "A mapped unit beneath a rover proxy is regional context; it does not establish the sampled target's lithology.",
+      "page": "orbital.html",
+      "source": "https://pubs.usgs.gov/sim/3292/"
+    }
+  ],
+  "summary": {
+    "workspaces": 7,
+    "coverage_entries": 18,
+    "science_libs_records": 42397,
+    "evidence_records": 184,
+    "gale_context_sols": 871,
+    "additional_rover_products": 1569,
+    "orbital_numeric_layers": 19
+  },
+  "source_snapshot_sha256": {
+    "data/chemcam.json": "f9588d4db3ca52dc876f4b4afa651ca05aa0ce188e8271cf9e8b63ac7c8a8e97",
+    "data/supercam.json": "1e0d4a92d73ff8b58ce9be182ddafa2261cae1feccd5bf0416ff970e653b48ae",
+    "data/spectroscopy.json": "3ed97d68fb87bfe82eaf81a453a9e8c84026c41944a9e233697e9c7f6a505123",
+    "Mar-to-gis/fusion-data.json": "966e19da5963134be8e06066f9087a0c444c4f6b00bee3556bc981d3e59ad566",
+    "Mar-to-gis/gale-fusion.json": "9b7a192ccedaa009dbcc7c7a1c365e007382051928650e6f591c8d87e88cfe99",
+    "Mar-to-gis/rover-sensors.json": "9585d41b8733397d3064e6169d723c516645ba13839fd6fa1d029976ef2ee651",
+    "Mar-to-gis/orbital-manifest.json": "f9775993488589fc62fc628daabd74b70f1e56dc90ac2e12c23d0aefbdb8bdeb",
+    "Mar-to-gis/archive-data/apxs/manifest.json": "b7d03c58f5058c418c9336f295b59bbe2b5bf2113f9759e719b5198d20a88c57",
+    "Mar-to-gis/archive-data/chemin/manifest.json": "7343b41d5ff54d5ba26056799431892f4a75f75bac577df8bebfdf3798e44d1a"
+  },
+  "pages": [
+    "index.html",
+    "fusion.html",
+    "gale-fusion.html",
+    "rover-sensors.html",
+    "orbital.html",
+    "archive.html",
+    "coverage.html"
+  ]
+}

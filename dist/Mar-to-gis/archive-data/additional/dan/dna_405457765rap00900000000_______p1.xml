@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+
+<?xml-model href="https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1J00.sch" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<?xml-model href="https://pds.nasa.gov/pds4/mission/msl/v1/PDS4_MSL_1J00_1100.sch" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+
+<Product_Observational xmlns="http://pds.nasa.gov/pds4/pds/v1" 
+    xmlns:msl="http://pds.nasa.gov/pds4/mission/msl/v1"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:schemaLocation="http://pds.nasa.gov/pds4/pds/v1  https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1J00.xsd
+    http://pds.nasa.gov/pds4/mission/msl/v1 https://pds.nasa.gov/pds4/mission/msl/v1/PDS4_MSL_1J00_1100.xsd">
+  <Identification_Area>
+    <logical_identifier>urn:nasa:pds:msl_dan_derived:data_science_derived:dna_405457765rap00900000000_______p1</logical_identifier>
+    <version_id>1.0</version_id>
+    <title>MSL DAN derived science product: dna_405457765rap00900000000_______p1</title>
+    <information_model_version>1.19.0.0</information_model_version>
+    <product_class>Product_Observational</product_class>
+    <Modification_History>
+      <Modification_Detail>
+        <modification_date>2024-06-15</modification_date>
+        <version_id>1.0</version_id>
+        <description>Initial PDS4 version of this product</description>
+      </Modification_Detail>
+    </Modification_History>
+  </Identification_Area>
+  <Observation_Area>
+    <Time_Coordinates>
+      <start_date_time>2012-11-06T08:13:29.000Z</start_date_time>
+      <stop_date_time>2012-11-06T08:13:29.000Z</stop_date_time>
+    </Time_Coordinates>
+    <Investigation_Area>
+        <name>MARS SCIENCE LABORATORY</name>
+        <type>Mission</type>
+        <Internal_Reference>
+            <lid_reference>urn:nasa:pds:context:investigation:mission.mars_science_laboratory</lid_reference>
+            <reference_type>data_to_investigation</reference_type>
+        </Internal_Reference>
+    </Investigation_Area>
+    <Observing_System>
+      <name>DAN</name>
+      <Observing_System_Component>
+          <name>MARS SCIENCE LABORATORY</name>
+          <type>Host</type>
+          <Internal_Reference>
+              <lid_reference>urn:nasa:pds:context:instrument_host:spacecraft.msl</lid_reference>
+              <reference_type>is_instrument_host</reference_type>
+          </Internal_Reference>
+      </Observing_System_Component>
+      <Observing_System_Component>
+          <name>DYNAMIC ALBEDO OF NEUTRONS</name>
+          <type>Instrument</type>
+          <Internal_Reference>
+              <lid_reference>urn:nasa:pds:context:instrument:dan.msl</lid_reference>
+              <reference_type>is_instrument</reference_type>
+          </Internal_Reference>
+      </Observing_System_Component>
+    </Observing_System>
+    <Target_Identification>
+        <name>Mars</name>
+        <type>Planet</type>
+        <Internal_Reference>
+            <lid_reference>urn:nasa:pds:context:target:planet.mars</lid_reference>
+            <reference_type>data_to_target</reference_type>
+        </Internal_Reference>
+    </Target_Identification>
+    <Mission_Area>
+      <msl:MSL_Parameters>
+        <msl:Observation_Information>
+          <msl:release_number>0002</msl:release_number>
+          <msl:product_type>DAN_RDR_AP</msl:product_type>
+          <msl:product_version_id>1.0</msl:product_version_id>
+          <msl:spacecraft_clock_start>405461404.026319</msl:spacecraft_clock_start>
+          <msl:spacecraft_clock_stop>405461404.026319</msl:spacecraft_clock_stop>
+          <msl:sol_number>90</msl:sol_number>
+        </msl:Observation_Information>
+      </msl:MSL_Parameters>
+    </Mission_Area>
+  </Observation_Area>
+  <File_Area_Observational>
+    <File>
+      <file_name>dna_405457765rap00900000000_______p1.dat</file_name>
+      <local_identifier>rdr_ap_data_table</local_identifier>
+      <creation_date_time>2013-05-21T14:22:54.503</creation_date_time>
+    </File>
+    <Table_Binary>
+      <offset unit="byte">0</offset>
+      <records>1</records>
+      <description>This table contains converted neutron averaged counts data
+            during neutron passive operations
+            as observed by the Mars Science Laboratory (MSL) Dynamic Albedo of
+            Neutron Detector (DAN). Detailed descriptions for the parameters
+            defined below are contained in the DAN RDR SIS document.</description>
+      <Record_Binary>
+        <fields>19</fields>
+        <groups>0</groups>
+        <record_length unit="byte">122</record_length>
+        <Field_Binary>
+          <name>START_DAN_TIME</name>
+          <field_number>1</field_number>
+          <field_location unit="byte">1</field_location>
+          <data_type>UnsignedMSB4</data_type>
+          <field_length unit="byte">4</field_length>
+          <unit>ms</unit>
+          <description>DAN time at beginning of average.</description>
+        </Field_Binary>
+        <Field_Binary>
+          <name>END_DAN_TIME</name>
+          <field_number>2</field_number>
+          <field_location unit="byte">5</field_location>
+          <data_type>UnsignedMSB4</data_type>
+          <field_length unit="byte">4</field_length>
+          <unit>ms</unit>
+          <description>DAN time at end of average.</description>
+        </Field_Binary>
+        <Field_Binary>
+          <name>START_UTC</name>
+          <field_number>3</field_number>
+          <field_location unit="byte">9</field_location>
+          <data_type>ASCII_String</data_type>
+          <field_length unit="byte">23</field_length>
+          <description>UTC time at the start of the collection interval,
+            stored as yyyy-mm-ddThh:mm:ss.sss.</description>
+        </Field_Binary>
+        <Field_Binary>
+          <name>END_UTC</name>
+          <field_number>4</field_number>
+          <field_location unit="byte">32</field_location>
+          <data_type>ASCII_String</data_type>
+          <field_length unit="byte">23</field_length>
+          <description>UTC time at the end of the collection interval,
+            stored as yyyy-mm-ddThh:mm:ss.sss.</description>
+        </Field_Binary>
+        <Field_Binary>
+          <name>BEGIN_LATITUDE</name>
+          <field_number>5</field_number>
+          <field_location unit="byte">55</field_location>
+          <data_type>IEEE754MSBSingle</data_type>
+          <field_length unit="byte">4</field_length>
+          <unit>degrees</unit>
+          <description>Latitude in Mars fixed coordinates at the beginning of the frame, in degrees.</description>
+        </Field_Binary>
+        <Field_Binary>
+          <name>BEGIN_LONGITUDE</name>
+          <field_number>6</field_number>
+          <field_location unit="byte">59</field_location>
+          <data_type>IEEE754MSBSingle</data_type>
+          <field_length unit="byte">4</field_length>
+          <unit>degrees</unit>
+          <description>Easting Longitude in Mars fixed coordinates at the beginning of the frame, in degrees.</description>
+        </Field_Binary>
+        <Field_Binary>
+          <name>END_LATITUDE</name>
+          <field_number>7</field_number>
+          <field_location unit="byte">63</field_location>
+          <data_type>IEEE754MSBSingle</data_type>
+          <field_length unit="byte">4</field_length>
+          <unit>degrees</unit>
+          <description>Latitude in Mars fixed coordinates at the end of the frame, in degrees.</description>
+        </Field_Binary>
+        <Field_Binary>
+          <name>END_LONGITUDE</name>
+          <field_number>8</field_number>
+          <field_location unit="byte">67</field_location>
+          <data_type>IEEE754MSBSingle</data_type>
+          <field_length unit="byte">4</field_length>
+          <unit>degrees</unit>
+          <description>Easting Longitude in Mars fixed coordinates at the end of the frame, in degrees.</description>
+        </Field_Binary>
+        <Field_Binary>
+          <name>COLLECTION_DURATION</name>
+          <field_number>9</field_number>
+          <field_location unit="byte">71</field_location>
+          <data_type>UnsignedMSB4</data_type>
+          <field_length unit="byte">4</field_length>
+          <unit>s</unit>
+          <description>Value of collection time register, length of time in seconds.</description>
+        </Field_Binary>
+        <Field_Binary>
+          <name>CTN_AVERAGE</name>
+          <field_number>10</field_number>
+          <field_location unit="byte">75</field_location>
+          <data_type>IEEE754MSBSingle</data_type>
+          <field_length unit="byte">4</field_length>
+          <unit>counts</unit>
+          <description>Average Counts in CTN detector over duration.</description>
+        </Field_Binary>
+        <Field_Binary>
+          <name>CTN_BKGD</name>
+          <field_number>11</field_number>
+          <field_location unit="byte">79</field_location>
+          <data_type>IEEE754MSBSingle</data_type>
+          <field_length unit="byte">4</field_length>
+          <unit>counts</unit>
+          <description>Background counts for CTN detector (counts).</description>
+        </Field_Binary>
+        <Field_Binary>
+          <name>CTN_ERROR</name>
+          <field_number>12</field_number>
+          <field_location unit="byte">83</field_location>
+          <data_type>IEEE754MSBSingle</data_type>
+          <field_length unit="byte">4</field_length>
+          <unit>counts</unit>
+          <description>Error in CTN detector over duration.</description>
+        </Field_Binary>
+        <Field_Binary>
+          <name>CTN_NORM</name>
+          <field_number>13</field_number>
+          <field_location unit="byte">87</field_location>
+          <data_type>IEEE754MSBSingle</data_type>
+          <field_length unit="byte">4</field_length>
+          <unit>counts</unit>
+          <description>Normalization for CTN detector over duration.</description>
+        </Field_Binary>
+        <Field_Binary>
+          <name>CETN_AVERAGE</name>
+          <field_number>14</field_number>
+          <field_location unit="byte">91</field_location>
+          <data_type>IEEE754MSBSingle</data_type>
+          <field_length unit="byte">4</field_length>
+          <unit>counts</unit>
+          <description>Average Counts in CETN detector over duration.</description>
+        </Field_Binary>
+        <Field_Binary>
+          <name>CETN_BKGD</name>
+          <field_number>15</field_number>
+          <field_location unit="byte">95</field_location>
+          <data_type>IEEE754MSBSingle</data_type>
+          <field_length unit="byte">4</field_length>
+          <unit>counts</unit>
+          <description>Background counts for CETN detector (counts).</description>
+        </Field_Binary>
+        <Field_Binary>
+          <name>CETN_ERROR</name>
+          <field_number>16</field_number>
+          <field_location unit="byte">99</field_location>
+          <data_type>IEEE754MSBSingle</data_type>
+          <field_length unit="byte">4</field_length>
+          <unit>counts</unit>
+          <description>Error in CETN detector over duration.</description>
+        </Field_Binary>
+        <Field_Binary>
+          <name>CETN_NORM</name>
+          <field_number>17</field_number>
+          <field_location unit="byte">103</field_location>
+          <data_type>IEEE754MSBSingle</data_type>
+          <field_length unit="byte">4</field_length>
+          <unit>counts</unit>
+          <description>Normalization for CETN detector over duration.</description>
+        </Field_Binary>
+        <Field_Binary>
+          <name>START_LST</name>
+          <field_number>18</field_number>
+          <field_location unit="byte">107</field_location>
+          <data_type>ASCII_String</data_type>
+          <field_length unit="byte">8</field_length>
+          <description>Local solar time at start of period, 'hh:mm:ss'.</description>
+        </Field_Binary>
+        <Field_Binary>
+          <name>END_LST</name>
+          <field_number>19</field_number>
+          <field_location unit="byte">115</field_location>
+          <data_type>ASCII_String</data_type>
+          <field_length unit="byte">8</field_length>
+          <description>Local solar time at end of period, 'hh:mm:ss'.</description>
+        </Field_Binary>
+      </Record_Binary>
+    </Table_Binary>
+  </File_Area_Observational>
+  <File_Area_Observational_Supplemental>
+    <File>
+      <file_name>dna_405457765rap00900000000_______p1.lbl</file_name>
+    </File>
+    <Stream_Text>
+      <offset unit="byte">0</offset>
+      <parsing_standard_id>PDS3</parsing_standard_id>
+      <description>PDS3 label</description>
+      <record_delimiter>Carriage-Return Line-Feed</record_delimiter>
+    </Stream_Text>
+  </File_Area_Observational_Supplemental>
+</Product_Observational>
