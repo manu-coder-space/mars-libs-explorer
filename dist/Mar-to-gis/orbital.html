@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d1721"><title>Orbital context · Mar-to-gis</title><link rel="stylesheet" href="orbital.css"><link rel="stylesheet" href="./navigation.css"><script defer src="./navigation.js"></script></head>
+<body>
+<header><div><a class="brand" href="./">Mar-to-gis</a><span class="subtitle">Orbital context</span></div><nav aria-label="Workspace"><a href="./">Rover GIS</a><a href="fusion.html">Evidence fusion</a><a href="gale-fusion.html">Gale multisensor</a><a href="archive.html">Science archive</a></nav></header>
+<main>
+<section class="intro"><div><p class="eyebrow">Mars, at the scale of an orbit</p><h1>Global composition &amp; regional coverage</h1><p>Inspect published TES mineral models and GRS elemental bins alongside geological context, hydrated-mineral detections and orbital product footprints.</p></div><p id="status" role="status" aria-live="polite">Loading verified orbital snapshot…</p></section>
+<div class="layout">
+<section class="map-panel" aria-labelledby="map-title"><h2 id="map-title">Map &amp; cell inspector</h2>
+<div class="controls"><label>Layer<select id="layer" disabled></select></label><label>View<select id="region"><option value="global">Global Mars</option><option value="jezero">Jezero / Perseverance</option><option value="gale">Gale / Curiosity</option><option value="utopia">Utopia / Zhurong</option></select></label></div>
+<div class="toggles"><label><input type="checkbox" id="geology"> Geological background</label><label><input type="checkbox" id="hydrated"> Hydrated sites</label><label><input type="checkbox" id="footprints"> Product footprints</label></div>
+<div class="canvas-wrap"><canvas id="map" width="1000" height="500" tabindex="0" aria-label="Mars context map. Click to inspect; arrow keys move the selected coordinate by one grid cell. Coordinate entry is available below."></canvas></div>
+<div class="map-toolbar"><button id="zoom-in" type="button" aria-label="Zoom in">＋ Zoom</button><button id="zoom-out" type="button" aria-label="Zoom out">− Zoom</button><button id="reset" type="button">Reset view</button><span id="extent"></span></div>
+<div id="legend" aria-live="polite"></div><p class="small" id="layer-note"></p>
+<form id="coordinate-form" class="coordinate-form"><label>East longitude (°)<input id="lon" type="number" min="-180" max="360" step="any" value="77.44" required></label><label>Latitude (°)<input id="lat" type="number" min="-90" max="90" step="any" value="18.44" required></label><button type="submit">Inspect coordinate</button></form>
+<div id="cell" class="cell" aria-live="polite">Choose a coordinate to inspect its source cell.</div>
+<div class="actions"><button id="compare" type="button">Compare 19 numeric layers here</button><button id="export-point" type="button">Export inspected point</button><button id="export-grid" type="button">Export layer CSV</button></div>
+<div id="comparison" class="table-wrap"></div>
+</section>
+<aside>
+<section class="card"><h2>Read the layers at their own scale</h2><ul><li><strong>TES:</strong> published 1° spectral mixture model. Fractions are not whole-rock mineral wt%.</li><li><strong>GRS:</strong> unsmoothed 5° elemental bins, with two separate reported error columns. These are regional averages.</li><li><strong>Hydrated sites:</strong> published OMEGA/CRISM detections; neither abundance nor a complete survey of all Mars.</li><li><strong>Footprints:</strong> a bounded archive sample for Jezero, Gale and Utopia. Coverage alone does not identify minerals or subsurface materials.</li></ul><p>Rover region marks are reference locations. A map cell around a rover is orbital context, not a measurement of the rover's rock sample.</p></section>
+<section class="card"><h2>Selected source</h2><div id="source"></div><details><summary>Global geological legend</summary><div id="geology-legend"></div></details><p class="small">Mars coordinates are explicitly retained. These exports must not be interpreted as Earth WGS84 data.</p></section>
+<section class="card"><h2>Imported coverage</h2><div id="coverage"></div><p><a href="orbital-manifest.json">Full provenance manifest</a></p><p class="small">Pinned scientific snapshot. Full spectral cubes and radar volumes open from their original archives on demand. No numerical values are reconstructed from browse-image colors.</p></section>
+</aside>
+</div>
+<section class="catalog card"><div class="section-heading"><div><p class="eyebrow">Source observations</p><h2>Orbital products</h2></div><button id="export-footprints" type="button">Export displayed footprints</button></div><p id="catalog-note"></p><div class="controls"><label>Instrument<select id="instrument"><option value="all">All five instruments</option><option>CRISM</option><option>OMEGA</option><option>THEMIS</option><option>SHARAD</option><option>MARSIS</option></select></label><label>Product search<input id="search" type="search" placeholder="Product ID or description"></label></div><div class="table-wrap"><table><thead><tr><th>Instrument</th><th>Region</th><th>Product</th><th>Acquired (UTC)</th><th>Type</th></tr></thead><tbody id="products"></tbody></table></div><div id="product-detail" class="cell" aria-live="polite">Select a product to inspect its coverage and original files.</div></section>
+<footer>Sources: NASA PDS Geosciences Node · Arizona State University TES · ESA OMEGA · NASA Trek / USGS SIM 3292. Original authorship and archive provenance are retained.</footer>
+</main><script src="orbital.js"></script>
+</body></html>

@@ -274,7 +274,8 @@ async function init(){
   let prior=null,restoreProblem='';
   try{const text=localStorage.getItem(WORKSPACE_KEY);if(text){if(text.length>MAX_WORKSPACE_BYTES)throw new Error('The saved workspace exceeds 16 MB.');prior=validateWorkspace(JSON.parse(text));}}
   catch(error){restoreProblem='The browser workspace was not restored: '+error.message;}
-  let ok=false;if(prior){restoringWorkspace=true;S.custom=prior.custom_layers;ok=await switchMission(prior.mission,prior);restoringWorkspace=false;if(ok)toast(restoredMessage(prior));else restoreProblem='Saved workspace settings could not be applied. Opened the default Jezero view.';}
+  const requested=new URLSearchParams(location.search).get('mission');
+  let ok=false;if(requested&&Object.hasOwn(MISSIONS,requested)){S.custom=prior?.custom_layers||[];ok=await switchMission(requested,prior?.mission===requested?prior:null);}else if(prior){restoringWorkspace=true;S.custom=prior.custom_layers;ok=await switchMission(prior.mission,prior);restoringWorkspace=false;if(ok)toast(restoredMessage(prior));else restoreProblem='Saved workspace settings could not be applied. Opened the default Jezero view.';}
   if(restoreProblem)S.localSaveBlocked=true;
   if(!ok){S.custom=[];await switchMission('supercam');}
   if(restoreProblem)toast(restoreProblem+' The previous local save is retained; Save workspace replaces it.');await updateStatus();
@@ -282,6 +283,6 @@ async function init(){
 
 }
 // Expose a read-only status for reproducible diagnostics, not raw browser evaluation hooks.
-window.MarToGIS={version:'1.0.0',getSummary:()=>({mission:S.mission,records:S.filtered.length,locations:S.groups.length,lines:sourceLines().length,selection:S.selection,snapshot:S.data?.packaging?.source_data_sha256||null})};
+window.MarToGIS={version:'2.0.0',getSummary:()=>({mission:S.mission,records:S.filtered.length,locations:S.groups.length,lines:sourceLines().length,selection:S.selection,snapshot:S.data?.packaging?.source_data_sha256||null})};
 init();
 })();

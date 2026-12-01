@@ -94,6 +94,7 @@ def build():
         rows.append({
             "id":e["id"],"mission":mission,"target":e.get("target") or e.get("title"),
             "sol":e.get("sol"),"method":e.get("method"),"category":e.get("category"),
+            "sol_kind":e.get("sol_kind"),"sols":e.get("sols") or [e.get("sol")],
             "evidence_status":e.get("evidence_status"),"summary":e.get("summary"),
             "minerals":e.get("minerals",[]),"source_url":e.get("source_url"),
             "location_kind":e.get("location_kind"),"lat":e.get("lat"),"lon":e.get("lon"),
@@ -107,7 +108,7 @@ def build():
     return {"schema":1,"reference_radius_m":R,"geology_source":"https://doi.org/10.3133/sim3464",
             "geology_note":"Pre-landing clipped Jezero map, 1:75,000; Gale has no polygon unit join.",
             "spectroscopy_sha256":sha(spath),"archive_versions":versions,
-            "note":"Evidence-level association at the same rover site/drive with position agreement <=1 m; same sol/sequence preferred. Not target-footprint or specimen equivalence. No interpolation or independent confirmation assumed.",
+            "note":"Evidence-level association at the same rover site/drive with position agreement <=1 m; matching recorded sol/sequence preferred. The 1 m threshold checks consistency of archived coordinates, not positional accuracy. SAM collection sols and analysis sols retain their original meaning. These associations do not establish target-footprint or specimen equivalence, simultaneity, or independent confirmation. No interpolation is applied.",
             "records":rows}
 
 def verify(data):

@@ -128,3 +128,47 @@ This check deliberately validates the reviewed snapshot's expected classificatio
 - NASA PDS ChemCam archive: <https://pds-geosciences.wustl.edu/missions/msl/chemcam.htm>.
 - NASA PDS SuperCam archive: <https://pds-geosciences.wustl.edu/missions/mars2020/supercam.htm>.
 - Imagery, individual spectroscopy papers and archive provenance are linked in the application's **Sources & methods** panel and shared `dist/data/geography.json`, `dist/data/spectroscopy.json` and mission metadata. Original authorship, mission credits and dataset terms remain with the sources.
+
+## Version 2.0 multisensor workspaces
+
+The shared navigation now connects seven workspaces: geological map, spectroscopy/LIBS evidence, Gale temporal comparison, additional rover measurements, orbital context, original APXS/CheMin products, and an automatically generated **Data coverage** ledger. The ledger is built from the actual bundled manifests and records exact source snapshot hashes. Its implementation-complete field describes this integrated scope; deployment must also be confirmed in GitHub Actions and on the live site.
+
+| Workspace | Imported content and scientific basis |
+| --- | --- |
+| Spectroscopy & LIBS | Curated Raman, SHERLOC and SAM evidence plus Raman acquisition metadata, linked to available LIBS records by verified rover-position context. SAM collection and experiment sols remain explicit. |
+| Gale comparison | Original Curiosity APXS measurements, CheMin phase-table products, ChemCam science summaries and curated SAM evidence by recorded sol. Source preparation, duplicate flags, errors, product revisions and table descriptions remain available. |
+| PIXL / DAN / Mössbauer | PIXL combined-detector RQC point compositions and reported errors; DAN science-derived active/passive neutron-count products and source coordinates; Spirit and Opportunity relative iron phase fractions. Original PDS products and labels are retained. |
+| Orbital layers | Thirteen quantitative TES mineral-model grids and six GRS elemental/water-equivalent-hydrogen grids; the global USGS SIM 3292 geological map; published OMEGA/CRISM hydrated-mineral sites; sampled regional CRISM, OMEGA, THEMIS, SHARAD and MARSIS product footprints with original archive access. |
+| Data coverage | Counts, units, spatial support, provenance and limitations compiled from the current local snapshots. Imported measurements, published interpretations and acquisition metadata are identified separately. |
+
+**Coverage and units are intentionally explicit.** PIXL's combined-detector selection does not include the separate A/B detector products. Its scan points are not independent rock samples or geodetic target positions. DAN products supply neutron counts, errors and normalizations; this release does not invert them to hydrogen or water abundance. Mössbauer phase percentages refer to total iron, not whole-rock mineral mass. Its zero entries have the original fit-specific meaning. Source footer notes are retained separately from observation counts.
+
+TES is a coarse global mineral-model context layer. Its native file lacks a self-contained map origin; the displayed registration is explicitly qualified and checked against an official external map reference. GRS values retain separate uncertainty fields, missing-value sentinels and negative background-subtracted estimates. GRS elemental Fe is distinct from LIBS total iron expressed as FeO. Water-equivalent hydrogen is not a direct map of ice or groundwater.
+
+The orbital product catalog is a **bounded regional sample**, up to 25 returned products per instrument and rover region, with its query limits and possible truncation recorded. The hydrated-site catalog is a published occurrence catalog, not a complete coverage or absence map. Full spectral cubes, thermal products and radar profiles are accessed through the original product links rather than copied into this static site. Footprints establish acquisition coverage only. No chemistry, temperature or water value is invented from them or from browse-image colors.
+
+The global geological raster is a rendered published interpretation with its original scale and legend. It does not provide an automatic unit assignment to rover targets. Regional map limitations described earlier still apply.
+
+### Reproduce the multisensor release
+
+The additional snapshots are pinned. The existing daily LIBS/source-check schedule continues; it does not automatically promote new interpretations or refresh all supplementary instrument collections. An intentional new rover snapshot uses `--refresh`; the normal build and verification use the stored original products. Initial deployment obtains the official products when no snapshot exists and publishes only after all checks succeed.
+
+```sh
+python scripts/build_rover_sensors.py --restore  # recover missing files from the reviewed manifest
+# Use --refresh only for an intentional new source snapshot.
+python scripts/build_orbital_layers.py          # use stored source snapshots; download missing originals
+python scripts/build_evidence_fusion.py
+python scripts/build_gale_fusion.py
+python scripts/build_multisensor_release.py
+python scripts/build_rover_sensors.py --verify
+python scripts/build_orbital_layers.py --verify
+python scripts/build_evidence_fusion.py --verify
+python scripts/build_gale_fusion.py --verify
+python scripts/check_gale_fusion.py
+python scripts/build_multisensor_release.py --verify
+python scripts/check_multisensor_site.py
+```
+
+For a browser regression run, install Python Playwright and provide an installed Chromium executable to `python scripts/check_multisensor_site.py --browser /path/to/chrome`. The script serves the complete site locally and checks desktop and phone layouts, all seven workspaces, instrument switching, filtering, detailed inspection and provenance-bearing downloads. `--base-url` runs the same journeys against the deployed site.
+
+The supplementary builders verify hashes, declared product structure and retained source records. The refresh path stages and validates new rover products before replacing the accepted snapshot. Failed candidates do not establish a new accepted release. The workflow saves and deploys the validated generated files together with the corresponding interfaces.

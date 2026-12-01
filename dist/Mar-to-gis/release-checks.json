@@ -1,0 +1,109 @@
+{
+  "status": "passed",
+  "static_pages": 7,
+  "browser_journeys": [
+    {
+      "page": "index.html",
+      "viewport": "desktop",
+      "status": "passed"
+    },
+    {
+      "page": "fusion.html",
+      "viewport": "desktop",
+      "status": "passed"
+    },
+    {
+      "page": "gale-fusion.html",
+      "viewport": "desktop",
+      "status": "passed"
+    },
+    {
+      "page": "rover-sensors.html",
+      "viewport": "desktop",
+      "status": "passed"
+    },
+    {
+      "page": "orbital.html",
+      "viewport": "desktop",
+      "status": "passed"
+    },
+    {
+      "page": "archive.html",
+      "viewport": "desktop",
+      "status": "passed"
+    },
+    {
+      "page": "coverage.html",
+      "viewport": "desktop",
+      "status": "passed"
+    },
+    {
+      "page": "index.html",
+      "viewport": "phone",
+      "status": "passed"
+    },
+    {
+      "page": "fusion.html",
+      "viewport": "phone",
+      "status": "passed"
+    },
+    {
+      "page": "gale-fusion.html",
+      "viewport": "phone",
+      "status": "passed"
+    },
+    {
+      "page": "rover-sensors.html",
+      "viewport": "phone",
+      "status": "passed"
+    },
+    {
+      "page": "orbital.html",
+      "viewport": "phone",
+      "status": "passed"
+    },
+    {
+      "page": "archive.html",
+      "viewport": "phone",
+      "status": "passed"
+    },
+    {
+      "page": "coverage.html",
+      "viewport": "phone",
+      "status": "passed"
+    }
+  ],
+  "schema": 1,
+  "scope": "Local pre-deployment browser acceptance, desktop 1440px and phone 390px; live deployment verified separately.",
+  "checked_at_utc": "2026-12-01T00:12:55.751942+00:00",
+  "source_snapshot_sha256": {
+    "data/chemcam.json": "f9588d4db3ca52dc876f4b4afa651ca05aa0ce188e8271cf9e8b63ac7c8a8e97",
+    "data/supercam.json": "1e0d4a92d73ff8b58ce9be182ddafa2261cae1feccd5bf0416ff970e653b48ae",
+    "data/spectroscopy.json": "3ed97d68fb87bfe82eaf81a453a9e8c84026c41944a9e233697e9c7f6a505123",
+    "Mar-to-gis/fusion-data.json": "966e19da5963134be8e06066f9087a0c444c4f6b00bee3556bc981d3e59ad566",
+    "Mar-to-gis/gale-fusion.json": "9b7a192ccedaa009dbcc7c7a1c365e007382051928650e6f591c8d87e88cfe99",
+    "Mar-to-gis/rover-sensors.json": "9585d41b8733397d3064e6169d723c516645ba13839fd6fa1d029976ef2ee651",
+    "Mar-to-gis/orbital-manifest.json": "f9775993488589fc62fc628daabd74b70f1e56dc90ac2e12c23d0aefbdb8bdeb",
+    "Mar-to-gis/archive-data/apxs/manifest.json": "b7d03c58f5058c418c9336f295b59bbe2b5bf2113f9759e719b5198d20a88c57",
+    "Mar-to-gis/archive-data/chemin/manifest.json": "7343b41d5ff54d5ba26056799431892f4a75f75bac577df8bebfdf3798e44d1a"
+  },
+  "interface_sha256": {
+    "Mar-to-gis/analysis.js": "6562eac2d85a4224da0948891c3d3d362333cd91ac78ff8a31444179d5c11f60",
+    "Mar-to-gis/archive.html": "271161bd12a75ee9e046fcd13f84ff543f2732e393f6c86b7769eb357bc054dd",
+    "Mar-to-gis/coverage.html": "edce56f5f2cdd0bc6bfac8a018d12fb94df37380feb14c98fff55960ac65b502",
+    "Mar-to-gis/fusion.html": "cedd8819b38eb6b435218cdb9b3bff6996c998fc618ecbfae69bb072160851bb",
+    "Mar-to-gis/gale-fusion.html": "821580fe38853cbf7ba33ed8310f3bf6254a35d2ecd91eeb4209697ba8466745",
+    "Mar-to-gis/gis.css": "3320e5cdfb88b8d8643775f0ab893ad78c90757ce7a349139007c4820640e995",
+    "Mar-to-gis/gis.js": "3fe8be560ca31e8f72425cc820bbc9fa1081649990ca151fc8329af9fc70c021",
+    "Mar-to-gis/index.html": "fc7898adb1a57855a4d11d5dee68026a19c4872f126ccd3d0eb19aa2be144435",
+    "Mar-to-gis/map.js": "c4f541293921bd79881bd0bbd4ed8c62a9eeb5d80e7ea1e5b2f27064e767c470",
+    "Mar-to-gis/navigation.css": "e8dff5c96b072cfa8799f78848e9f54dc3ad80717977325ec7def3746932b1e7",
+    "Mar-to-gis/navigation.js": "8526d051842d84f3eb1b5b4c06d7128abc0892a0bd11aebedc954fdacaeed256",
+    "Mar-to-gis/orbital.css": "232a27687cbca177697ce611a8ece06be52e98a2b743deeaf57c63f1775e2c1b",
+    "Mar-to-gis/orbital.html": "ae9bc64c545fbb2c24649e10d09eccb4521cac0f22aa3f0862f2f12aa24ad79d",
+    "Mar-to-gis/orbital.js": "2c437584b44a33b680d072e2915f7fb78a3b4113c9e473f8f323a7a223f6fad6",
+    "Mar-to-gis/rover-sensors.css": "d0d1fd92aa5ec40b933d0c119823b42e34f8adffcdafacfcc787d42fc17b2f85",
+    "Mar-to-gis/rover-sensors.html": "ff061de675fc2248fe25fd2811bafcd0f70a71e473c3fbb2088781ce4d8f54e0",
+    "Mar-to-gis/rover-sensors.js": "ec3a18d359e709277269ef5da076d71101f56d05909a408749c0dc9e4baa171f"
+  }
+}

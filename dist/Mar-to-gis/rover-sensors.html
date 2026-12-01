@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rover measurements · Mar-to-gis</title>
+  <meta name="description" content="Explore source-labelled PIXL point chemistry, DAN neutron counts and MER Mössbauer relative iron phase measurements.">
+  <link rel="stylesheet" href="rover-sensors.css">
+  <script defer src="rover-sensors.js"></script>
+<link rel="stylesheet" href="./navigation.css"><script defer src="./navigation.js"></script></head>
+<body>
+<header class="top"><a class="brand" href="./">Mar-to-gis <span>Rover measurements</span></a><nav aria-label="Project"><a href="./">GIS</a><a href="fusion.html">Evidence fusion</a><a href="gale-fusion.html">Gale comparison</a><a href="orbital.html">Orbital layers</a><a href="archive.html">Science archive</a></nav></header>
+<main>
+  <div class="intro"><p class="eyebrow">PIXL · DAN · MÖSSBAUER</p><h1>Inspect the measurements.</h1><p class="lede">Point chemistry, neutron counts and iron phase fractions, with original PDS products, field definitions and reported errors.</p></div>
+  <p id="status" class="status" role="status">Loading the verified collection index…</p>
+  <section class="controls" aria-label="Choose measurements">
+    <label>Instrument<select id="instrument" disabled></select></label>
+    <label>Find a product<input id="search" type="search" placeholder="Target, sol or product name" disabled></label>
+    <label class="wide">Observation / product<select id="product" disabled></select></label>
+  </section>
+  <section class="context" aria-labelledby="group-title"><div><h2 id="group-title">Source collection</h2><p id="basis"></p><p id="zero-note" class="note"></p></div><div id="counts" class="counts"></div></section>
+  <section id="observation" hidden>
+    <div class="product-head"><div><h2 id="product-title"></h2><p id="product-context" class="muted"></p></div><div class="downloads"><a id="source" target="_blank" rel="noopener">PDS source ↗</a><a id="original" download>Original product</a><a id="label" download>PDS label</a><button id="export" type="button">Export decoded JSON</button></div></div>
+    <details id="source-description" class="source-description"><summary>Read the source table description</summary><p id="description"></p></details>
+    <details id="source-notes" class="source-description" hidden><summary>Read the source table notes</summary><ul id="source-note-list"></ul></details>
+    <div class="quantity"><label>Quantity<select id="quantity"></select></label><p id="quantity-description" class="muted"></p></div>
+    <figure><canvas id="plot" width="1100" height="340" role="img" aria-label="Selected quantity across all rows in this product"></canvas><figcaption id="plot-caption"></figcaption></figure>
+    <section aria-label="Measurement table"><div class="table-toolbar"><label>Find a row<input id="row-search" type="search" placeholder="Point identifier or sample name"></label><p id="row-count" class="muted"></p><div class="paging"><button id="previous" type="button">← Previous</button><span id="page"></span><button id="next" type="button">Next →</button></div></div><div class="table-wrap"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div></section>
+    <section id="details" class="details" aria-label="Selected measurement details" hidden><h3 id="detail-title"></h3><p class="muted">Original field names and definitions. Values are preserved; the original product and label remain authoritative.</p><div class="table-wrap"><table><thead><tr><th>Field</th><th>Value</th><th>Unit / definition</th></tr></thead><tbody id="detail-rows"></tbody></table></div></section>
+    <details class="provenance"><summary>Provenance and coordinate limits</summary><p id="provenance"></p><p id="geography"></p></details>
+  </section>
+  <footer>Source collections: <a href="https://pds-geosciences.wustl.edu/missions/mars2020/pixl.htm" target="_blank" rel="noopener">PIXL</a> · <a href="https://pds-geosciences.wustl.edu/missions/msl/dan.htm" target="_blank" rel="noopener">DAN</a> · <a href="https://pds-geosciences.wustl.edu/missions/mer/mer_fe_abundance.htm" target="_blank" rel="noopener">MER relative Fe abundance</a>. Each instrument retains its measurement basis.</footer>
+</main>
+</body></html>

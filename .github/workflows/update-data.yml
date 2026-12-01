@@ -17,6 +17,11 @@ on:
       - 'scripts/rebuild_archive_snapshots.py'
       - 'scripts/build_evidence_fusion.py'
       - 'scripts/build_gale_fusion.py'
+      - 'scripts/build_rover_sensors.py'
+      - 'scripts/build_orbital_layers.py'
+      - 'scripts/build_multisensor_release.py'
+      - 'scripts/check_gale_fusion.py'
+      - 'scripts/check_multisensor_site.py'
       - 'MAR_TO_GIS.md'
       - 'mars-part-01.zip'
       - 'mars-part-02.zip'
@@ -263,10 +268,28 @@ jobs:
             fi
           fi
           python scripts/rebuild_archive_snapshots.py --verify
+      - name: Build pinned multisensor snapshots
+        env:
+          CHECK_ONLY: ${{ inputs.check_only }}
+        run: |
+          if [[ "$CHECK_ONLY" == "true" ]]; then
+            python scripts/build_rover_sensors.py --verify
+            python scripts/build_orbital_layers.py --verify
+          else
+            if [[ ! -f dist/Mar-to-gis/archive-data/additional/manifest.json ]]; then
+              python scripts/build_rover_sensors.py --refresh
+            elif [[ ! -f dist/Mar-to-gis/rover-sensors.json ]]; then
+              python scripts/build_rover_sensors.py --restore
+            else
+              python scripts/build_rover_sensors.py
+            fi
+            python scripts/build_orbital_layers.py
+          fi
       - name: Build evidence fusion
         run: |
           python scripts/build_evidence_fusion.py
           python scripts/build_gale_fusion.py
+          python scripts/build_multisensor_release.py
       - name: Verify the complete candidate bundle
         run: |
           python scripts/validate_bundle.py
@@ -275,6 +298,11 @@ jobs:
           python scripts/check_gis_sources.py
           python scripts/build_evidence_fusion.py --verify
           python scripts/build_gale_fusion.py --verify
+          python scripts/check_gale_fusion.py
+          python scripts/build_rover_sensors.py --verify
+          python scripts/build_orbital_layers.py --verify
+          python scripts/build_multisensor_release.py --verify
+          python scripts/check_multisensor_site.py
           node --check dist/Mar-to-gis/gis.js
           node --check dist/Mar-to-gis/map.js
           python scripts/validate_context.py

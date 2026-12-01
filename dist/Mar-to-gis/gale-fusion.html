@@ -1,12 +1,129 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mar-to-gis 2.0 · Gale multisensor comparison</title><style>
-:root{color-scheme:dark}body{font:15px/1.5 system-ui;background:#14232b;color:#eee;margin:0}main{max-width:1200px;margin:auto;padding:20px}a{color:#e8a06a}section{background:#1d3039;border:1px solid #52656e;border-radius:8px;padding:16px;margin:16px 0}label{display:block;margin:8px 0}select,input,button{font:inherit;padding:8px;background:#14232b;color:inherit;border:1px solid #87959a;border-radius:5px;max-width:100%}table{border-collapse:collapse;text-align:left;width:100%}td,th{padding:7px;border-bottom:1px solid #52656e;vertical-align:top}.scroll{overflow:auto;max-height:440px}p,small{color:#bdcdd3}button{cursor:pointer}h3{margin-top:24px}svg{width:100%;max-height:310px}summary{cursor:pointer}#detail{overflow-wrap:anywhere}
-</style></head><body><main><a href="./">Geological GIS</a> · <a href="./fusion.html">Evidence fusion</a> · <a href="./archive.html">Science archive</a><h1>Gale multisensor comparison</h1><p>Compare Curiosity's APXS elemental chemistry, ChemCam LIBS, CheMin XRD and published SAM evidence by acquisition sol. This is temporal context, not a claim of same-sample identity or spatial colocation.</p><section><p id="status" role="status">Loading validated records…</p><label>Filter <select id="kind"><option value="">All sols</option><option value="apxs">APXS + LIBS</option><option value="chemin">CheMin + LIBS</option><option value="both">APXS + CheMin</option><option value="sam">SAM evidence</option></select></label><label>Search sol or APXS target <input id="search" type="search"></label><label>Select sol <select id="sol"></select></label><button id="export">Export selected sol JSON</button></section><section id="detail"><h2>Instrument results</h2></section></main><script>
-"use strict";const $=id=>document.getElementById(id);let data=null,current=null;function add(p,t,v){const e=document.createElement(t);if(v!==undefined)e.textContent=v;p.append(e);return e}function link(p,url,label){if(url&&url.startsWith("https://")){const a=add(p,"a",label);a.href=url}}function table(p,heads,rows){const wrap=add(p,"div");wrap.className="scroll";const t=add(wrap,"table"),h=add(t,"tr");heads.forEach(x=>add(h,"th",x));rows.forEach(r=>{const tr=add(t,"tr");r.forEach(x=>add(tr,"td",x==null?"—":String(x)))})}
-function render(){if(!data)return;const q=$("search").value.trim().toLowerCase(),k=$("kind").value,prev=$("sol").value;const rows=data.sols.filter(r=>(!k||k==="both"&&r.apxs.length&&r.chemin.length||k==="sam"&&r.sam.length||["apxs","chemin"].includes(k)&&r[k].length&&r.chemcam.n)&&(!q||String(r.sol).includes(q)||r.apxs.some(p=>(p.target||"").toLowerCase().includes(q))));$("sol").replaceChildren();for(const r of rows){const o=add($("sol"),"option","Sol "+r.sol+" · APXS "+r.apxs.length+" / XRD "+r.chemin.length+" / LIBS "+r.chemcam.n);o.value=r.sol}if(rows.some(r=>String(r.sol)===prev))$("sol").value=prev;show()}
-function show(){const d=$("detail");d.replaceChildren();current=data.sols.find(r=>String(r.sol)===$("sol").value);if(!current){add(d,"p","No matching sol.");return}const r=current;add(d,"h2","Sol "+r.sol);add(d,"p",data.association);add(d,"h3","ChemCam LIBS · "+r.chemcam.n+" records");table(d,["Oxide","LIBS median wt%","Valid records"],Object.entries(r.chemcam.oxides).map(([k,v])=>[k,v?.median,v?.n]));const pos=add(d,"details");add(pos,"summary","ChemCam rover-position proxies and source IDs");table(pos,["Latitude","East longitude","Location kind"],r.chemcam.positions.map(p=>[p.lat,p.lon,p.kind]));add(pos,"p",r.chemcam.ids.join(", "));
-add(d,"h3","APXS · "+r.apxs.length+" original analyses");const ox=["SiO2","TiO2","Al2O3","FeOT","MgO","CaO","Na2O","K2O"];table(d,["Target","Quality","Preparation",...ox],r.apxs.map(p=>[p.target,p.quality,p.preparation,...ox.map(k=>p.oxides[k])]));for(const p of r.apxs){const dt=add(d,"details");add(dt,"summary",(p.target||"APXS")+" · "+p.id);add(dt,"p",[p.strat_group,p.formation,p.member].filter(Boolean).join(" / "));table(dt,["Oxide","Archive wt%","Reported error"],ox.map(k=>[k,p.oxides[k],p.reported_errors[k]]));link(dt,p.source,"Original APXS table")}
-add(d,"h3","CheMin XRD · "+r.chemin.length+" products");for(const p of r.chemin){const dt=add(d,"details");dt.open=true;add(dt,"summary",p.id);add(dt,"p",p.description);table(dt,["Mineral","Reported wt%","Reported error"],p.minerals.map(m=>[m.mineral,m.reported_percent,m.reported_error]));link(dt,p.source,"Original XRD table");const a=add(dt,"a"," · Local PDS label");a.href="./archive-data/chemin/"+encodeURIComponent(p.label_file)}
-add(d,"h3","SAM evidence");for(const p of r.sam){add(d,"p",p.target+" · "+p.summary);link(d,p.source_url,"Published source")}if(!r.sam.length)add(d,"p","No curated SAM evidence on this sol.")}
-for(const k of ["kind","search"])$(k).addEventListener("input",render);$("sol").addEventListener("change",show);$("export").addEventListener("click",()=>{if(!current)return;const u=URL.createObjectURL(new Blob([JSON.stringify({...data,sols:[current]},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download="gale-sol-"+current.sol+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
-(async()=>{try{const r=await fetch("./gale-fusion.json");if(!r.ok)throw Error("HTTP "+r.status);data=await r.json();if(data.schema!==1)throw Error("Invalid schema");$("status").textContent=data.sols.length+" sols · "+data.sols.reduce((n,r)=>n+r.apxs.length,0)+" APXS records · "+data.sols.reduce((n,r)=>n+r.chemin.length,0)+" CheMin products";render()}catch(e){$("status").textContent="Unavailable: "+e.message}})();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mar-to-gis 2.0 · Gale multisensor comparison</title>
+<style>
+:root{color-scheme:dark;--bg:#14232b;--panel:#1d3039;--line:#52656e;--text:#eef3f5;--muted:#c2d0d6;--accent:#f2b583}*{box-sizing:border-box}body{font:15px/1.55 system-ui;background:var(--bg);color:var(--text);margin:0}main{max-width:1200px;margin:auto;padding:24px}a{color:var(--accent);text-underline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:10px 20px}section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin:20px 0}label{display:block;min-width:0}select,input,button{font:inherit;padding:10px;background:var(--bg);color:inherit;border:1px solid #87959a;border-radius:5px;max-width:100%;min-height:44px}select,input{display:block;width:100%;margin-top:5px}button{cursor:pointer;margin-top:16px}button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:16px}.wide{grid-column:1/-1}table{border-collapse:collapse;text-align:left;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px}caption{text-align:left;font-weight:600;padding:8px 0}.scroll{overflow:auto;max-height:440px;max-width:100%;margin:12px 0}.scroll:focus-visible{outline:2px solid var(--accent)}p,small{color:var(--muted)}h1{line-height:1.2;font-size:clamp(28px,5vw,40px);margin:28px 0 12px}h2{line-height:1.25}h3{margin-top:30px;border-bottom:1px solid var(--line);padding-bottom:8px}summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}details{border-top:1px solid var(--line);padding:4px 0;overflow-wrap:anywhere}.notice{border-left:3px solid var(--accent);padding:8px 12px;background:#263741}.sources{display:flex;gap:10px 20px;flex-wrap:wrap;padding:8px 0}.meta{font-size:13px;color:var(--muted)}#detail{overflow-wrap:anywhere}#status{margin-top:0}.raw td:first-child{font-weight:600;width:40%}.empty{padding:12px 0}.sam{border-left:3px solid #96c8b9;padding-left:15px;margin:18px 0}@media(max-width:600px){main{padding:14px}section{padding:14px}.filters{grid-template-columns:1fr}button{width:100%}td,th{padding:7px}nav{font-size:14px}}
+</style>
+<link rel="stylesheet" href="./navigation.css"><script defer src="./navigation.js"></script></head>
+<body>
+<main>
+<nav aria-label="Mar-to-gis"><a href="./">Geological GIS</a><a href="./fusion.html">Evidence fusion</a><a href="./archive.html">Science archive</a></nav>
+<h1>Gale multisensor comparison</h1>
+<p>Explore Curiosity’s APXS chemistry, ChemCam LIBS, CheMin XRD and published SAM evidence by recorded sol. Every instrument retains its own measurement identity, uncertainty and source.</p>
+<p class="notice">A shared sol provides temporal context. SAM entries explicitly distinguish sample collection from experiment date. Instruments on the same sol may have examined different targets.</p>
+<section aria-label="Choose observations">
+<p id="status" role="status" aria-live="polite">Loading validated records…</p>
+<div class="filters">
+<label>Instrument coverage<select id="kind"><option value="">All sols</option><option value="apxs">APXS + LIBS</option><option value="chemin">CheMin + LIBS</option><option value="both">APXS + CheMin</option><option value="sam">SAM evidence</option></select></label>
+<label>Search sol or target<input id="search" type="search" placeholder="e.g. 279 or Cumberland"></label>
+<label class="wide">Select sol<select id="sol" aria-describedby="matches"></select></label>
+</div>
+<p id="matches" class="meta" role="status" aria-live="polite"></p>
+<button id="export" disabled>Export selected sol JSON</button>
+</section>
+<section id="detail" aria-label="Selected sol results"><h2>Instrument results</h2></section>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const OXIDES = ["SiO2","TiO2","Al2O3","FeOT","MgO","CaO","Na2O","K2O"];
+let data = null, current = null;
+const display = value => value === null || value === undefined || value === "" ? "—" : String(value);
+function add(parent, tag, value) {const element = document.createElement(tag);if(value !== undefined)element.textContent = value;parent.append(element);return element;}
+function link(parent,url,label) {if(url && url.startsWith("https://")){const element=add(parent,"a",label);element.href=url;return element;}}
+function table(parent,heads,rows,caption) {
+  if(!rows.length){add(parent,"p","No records in this selection.").className="empty";return;}
+  const wrap=add(parent,"div");wrap.className="scroll";wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label",caption||heads.join(", "));
+  const element=add(wrap,"table");if(caption)add(element,"caption",caption);
+  const head=add(add(element,"thead"),"tr");heads.forEach(value=>{const cell=add(head,"th",value);cell.scope="col";});
+  const body=add(element,"tbody");rows.forEach(row=>{const tr=add(body,"tr");row.forEach(value=>add(tr,"td",display(value)));});
+}
+function productDetails(parent,record,instrument) {
+  const product=data.products[record.source_file];if(!product)return;
+  add(parent,"p","PDS label version "+display(product.version_id)+" · "+product.logical_identifier).className="meta";
+  for(const warning of product.warnings||[])add(parent,"p",warning).className="notice";
+  const sources=add(parent,"div");sources.className="sources";link(sources,record.source,"Original table");link(sources,product.label_source,"Original PDS label");
+  const csv=add(sources,"a","Local CSV");csv.href="./archive-data/"+instrument+"/"+encodeURIComponent(product.file);
+  const label=add(sources,"a","Local PDS label");label.href="./archive-data/"+instrument+"/"+encodeURIComponent(product.label_file);
+  add(parent,"p","CSV SHA-256: "+product.sha256).className="meta";
+}
+function rawDetails(parent,columns,caption) {const detail=add(parent,"details");add(detail,"summary",caption);table(detail,["Archive column","Original value"],Object.entries(columns||{}),"Unmodified source fields");}
+function render() {
+  if(!data)return;
+  const query=$("search").value.trim().toLowerCase(),kind=$("kind").value,previous=$("sol").value;
+  const rows=data.sols.filter(row=>{
+    const coverage=!kind || kind==="both"&&row.apxs.length&&row.chemin.length || kind==="sam"&&row.sam.length || ["apxs","chemin"].includes(kind)&&row[kind].length&&row.chemcam.n;
+    const matching=!query || String(row.sol).includes(query) || [...row.apxs,...row.sam].some(p=>(p.target||"").toLowerCase().includes(query)) || row.chemin.some(p=>p.description.toLowerCase().includes(query));
+    return coverage&&matching;
+  });
+  $("sol").replaceChildren();
+  for(const row of rows){const option=add($("sol"),"option","Sol "+row.sol+" · APXS "+row.apxs.length+" / XRD "+row.chemin.length+" / LIBS "+row.chemcam.n+(row.sam.length?" / SAM "+row.sam.length:""));option.value=row.sol;}
+  if(rows.some(row=>String(row.sol)===previous))$("sol").value=previous;
+  $("matches").textContent=rows.length+" matching sols";
+  show();
+}
+function show() {
+  const detail=$("detail");detail.replaceChildren();current=data.sols.find(row=>String(row.sol)===$("sol").value);$("export").disabled=!current;
+  if(!current){add(detail,"h2","No matching sol");add(detail,"p","Change the coverage filter or search to show observations.");return;}
+  const row=current;
+  add(detail,"h2","Sol "+row.sol);add(detail,"p",data.association);
+  add(detail,"h3","ChemCam LIBS · "+row.chemcam.n+" science records");
+  add(detail,"p","Median of finite, nonnegative concentrations on this sol; values are not renormalized. Different targets may contribute. "+row.chemcam.quality_flagged_count+" records carry source quality flags. These flags and uncertainty fields remain available in the LIBS explorer.");
+  if(row.chemcam.n)table(detail,["Oxide","LIBS median wt%","Valid records"],Object.entries(row.chemcam.oxides).map(([key,value])=>[key,value?.median,value?.n]),"ChemCam sol-level context");
+  else add(detail,"p","No archived ChemCam science records on this sol. This does not establish absence of a constituent.");
+  add(detail,"p","FeOT denotes total iron expressed as FeO; it does not establish oxidation state or mineral identity.").className="meta";
+  if(row.chemcam.n){const positions=add(detail,"details");add(positions,"summary","ChemCam rover-position proxies and source IDs");table(positions,["Latitude","East longitude","Location kind"],row.chemcam.positions.map(p=>[p.lat,p.lon,p.kind]),"Rover positions, not laser-hit coordinates");add(positions,"p",row.chemcam.ids.join(", "));}
+  add(detail,"h3","APXS · "+row.apxs.length+" archived records");
+  if(row.apxs.length){
+    add(detail,"p","Each record is shown separately in wt%. The archive FeO column is labeled FeOT here for comparison. Reported errors are precision errors described by the PDS label, not a complete accuracy budget. Repeated targets, archive duplicate flags and low-quality records are retained.");
+    table(detail,["Target","Quality","Preparation","Duplicate flag",...OXIDES],row.apxs.map(p=>[p.target,p.quality,p.preparation,p.duplicate_measurement,...OXIDES.map(k=>p.source_columns[(k==="FeOT"?"FeO":k)+"_pct"])]),"APXS individual records · wt%");
+    for(const record of row.apxs){
+      const item=add(detail,"details");add(item,"summary",(record.target||"APXS")+" · "+record.id);
+      add(item,"p",[record.strat_group,record.formation,record.member].filter(Boolean).join(" / ")||"No stratigraphic fields reported.");
+      add(item,"p","Measurement-start sol "+row.sol+" · LMST "+display(record.measurement_start)+" · source duplicate flag: "+display(record.duplicate_measurement)+" · "+record.same_sol_target_record_count+" records share this target name and sol. A repeated name does not establish an independent sample.").className="meta";
+      table(item,["Oxide","Archive wt%","Reported precision error (wt%)"],OXIDES.map(key=>{const column=key==="FeOT"?"FeO":key;return[key,record.source_columns[column+"_pct"],record.source_columns[column+"_err"]];}),"APXS concentrations and reported errors");
+      add(item,"p","Native easting/northing fields are retained in the source fields. Their coordinate reference is not resolved here, so they are not converted or used to claim colocation.").className="meta";
+      productDetails(item,record,"apxs");rawDetails(item,record.source_columns,"All original APXS fields, including trace elements and qualifiers");
+      add(item,"p","Record "+record.source_row+" is a 1-based CSV record number including the header, not a physical line number.").className="meta";
+    }
+  }else add(detail,"p","No APXS records in these archived supplements on this sol.");
+  add(detail,"h3","CheMin XRD · "+row.chemin.length+" archived products");
+  if(row.chemin.length)add(detail,"p","Product variants and reanalyses are retained separately and do not represent independent samples. Percentages retain their published table basis; no whole-sample rescaling or combination with separately reported clay/amorphous fractions is applied. Read each product description before comparing abundances.");
+  for(const record of row.chemin){
+    const item=add(detail,"details");item.open=true;add(item,"summary",record.id);add(item,"p","Archived acquisition sol "+row.sol+"; sample collection may be earlier.").className="meta";
+    add(item,"p",record.description);
+    const errorBasis=data.products[record.source_file]?.fields?.ERROR?.description;
+    if(errorBasis)add(item,"p","Error definition: "+errorBasis).className="meta";
+    table(item,["Mineral","Archive wt%","Reported analytical error"],record.minerals.map(m=>[m.mineral,m.source_columns.PERCENT,m.source_columns.ERROR]),"CheMin reported mineral abundances");
+    productDetails(item,record,"chemin");
+  }
+  if(!row.chemin.length)add(detail,"p","No CheMin product with this archived acquisition sol.");
+  add(detail,"h3","SAM published evidence · "+row.sam.length+" records");
+  for(const record of row.sam){
+    const item=add(detail,"article");item.className="sam";add(item,"h4",record.target+" · "+record.method);
+    const basis=record.sol_kind==="sample_collection"?"Sample-collection sol "+row.sol+". This is not the SAM experiment date.":record.sol_kind==="SAM_experiment"?"SAM experiment sol "+row.sol+".":"Recorded sol "+row.sol+" · "+record.sol_kind;
+    add(item,"p",basis).className="notice";add(item,"p",record.summary);if(record.organic_interpretation)add(item,"p",record.organic_interpretation);
+    link(item,record.source_url,"Published source");
+  }
+  if(!row.sam.length)add(detail,"p","No curated SAM evidence is assigned to this sol. The curated selection is not exhaustive.");
+}
+for(const key of ["kind","search"])$(key).addEventListener("input",render);
+$("sol").addEventListener("change",show);
+$("export").addEventListener("click",()=>{
+  if(!current)return;
+  const filenames=new Set([...current.apxs,...current.chemin].map(p=>p.source_file));
+  const products=Object.fromEntries(Object.entries(data.products).filter(([key])=>filenames.has(key)));
+  const url=URL.createObjectURL(new Blob([JSON.stringify({...data,products,sols:[current]},null,2)],{type:"application/json"}));
+  const anchor=document.createElement("a");anchor.href=url;anchor.download="gale-sol-"+current.sol+".json";anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+(async()=>{try{
+  const response=await fetch("./gale-fusion.json");if(!response.ok)throw Error("HTTP "+response.status);data=await response.json();
+  if(data.schema!==2||!Array.isArray(data.sols)||!data.products)throw Error("Invalid or outdated data schema");
+  $("status").textContent=data.sols.length+" sols · "+data.sols.reduce((n,r)=>n+r.apxs.length,0)+" APXS records · "+data.sols.reduce((n,r)=>n+r.chemin.length,0)+" CheMin products · "+data.sols.reduce((n,r)=>n+r.sam.length,0)+" curated SAM records";render();
+}catch(error){$("status").textContent="Unavailable: "+error.message;$("export").disabled=true;}})();
+</script>
+</body>
+</html>

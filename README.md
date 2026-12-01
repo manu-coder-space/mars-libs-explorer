@@ -317,3 +317,7 @@ independent explorer, not an official NASA, CNSA, USGS or instrument-team produc
 ## Automatic source checks and data updates
 
 The GitHub workflow stages new NASA data in a fresh copy, checks the chemistry, provenance, positions and Raman catalogue, and commits only a validated result. Last checked and last accepted data update are recorded separately. Failures preserve the previous science bundle, and historical revisions or changed scientific interpretations are held for review. The operating guide describes the exact source and retry behavior. A downloaded ZIP remains a snapshot until its workflow is uploaded and enabled in GitHub.
+
+### Multisensor Mar-to-gis 2.0
+
+Open the [geological workbench](https://manu-coder-space.github.io/mars-libs-explorer/Mar-to-gis/) or its [data coverage ledger](https://manu-coder-space.github.io/mars-libs-explorer/Mar-to-gis/coverage.html) for the integrated rover and orbital workspaces. Quantitative measurements, published evidence and acquisition footprints retain separate units, provenance and spatial limits. [Methods and reproduction](MAR_TO_GIS.md#version-20-multisensor-workspaces) describe the imported coverage and validation pipeline.
