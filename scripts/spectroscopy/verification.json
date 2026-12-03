@@ -547,7 +547,7 @@
       "is_calibration": false
     }
   ],
-  "output_sha256": "3ed97d68fb87bfe82eaf81a453a9e8c84026c41944a9e233697e9c7f6a505123",
+  "output_sha256": "c31ed1b06b698588f9d927a8cf0700f60aee69ba698ec742c6a6e4f442970cfd",
   "output_bytes": 664788,
   "all_finite_coordinates": true
 }
