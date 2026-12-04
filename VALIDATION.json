@@ -1,12 +1,12 @@
 [
   {
     "mission": "chemcam",
-    "measurements": 31175,
-    "science_measurements": 30797,
+    "measurements": 31717,
+    "science_measurements": 31339,
     "calibration_measurements": 378,
-    "geolocated_science_measurements": 30722,
+    "geolocated_science_measurements": 31264,
     "sol_min": 13,
-    "sol_max": 4843,
+    "sol_max": 4967,
     "rmi_images": 10,
     "rmi_matched_spots": 78,
     "rmi_unmatched_spots": 0,

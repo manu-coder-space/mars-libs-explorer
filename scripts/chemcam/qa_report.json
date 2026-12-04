@@ -1,31 +1,31 @@
 {
   "summary": {
-    "point_count": 31175,
-    "science_point_count": 30797,
+    "point_count": 31717,
+    "science_point_count": 31339,
     "calibration_point_count": 378,
     "min_sol": 13,
-    "max_sol": 4843,
-    "target_count": 4341,
-    "geolocated_science_point_count": 30722,
-    "geolocated_science_location_count": 1182,
+    "max_sol": 4967,
+    "target_count": 4450,
+    "geolocated_science_point_count": 31264,
+    "geolocated_science_location_count": 1214,
     "unlocated_science_point_count": 75,
     "rmi_target_count": 10,
     "rmi_point_count": 78,
-    "moc_file_count": 42,
-    "log_row_count": 123514,
+    "moc_file_count": 43,
+    "log_row_count": 126045,
     "quality_flag_counts": {
-      "archive_saturation_note": 1423,
+      "archive_saturation_note": 1432,
       "rover_waypoint_exact_join_missing": 76,
       "onboard_calibration_target": 378,
       "archive_heterogeneity_note": 768,
-      "target_distance_above_3p5_m_review_distance_bias": 3399,
-      "outside_testset_minmax": 2053,
-      "oxide_total_outside_80_to_120_review": 1587,
+      "target_distance_above_3p5_m_review_distance_bias": 3404,
+      "outside_testset_minmax": 2058,
+      "oxide_total_outside_80_to_120_review": 1588,
       "archive_ignore_note": 30,
       "archive_continuum_note": 2
     }
   },
-  "source_file_count": 111,
+  "source_file_count": 113,
   "source_bytes_sha256_verified": true,
   "moc_row_counts_match_labels": true,
   "duplicate_product_ids": 0,
@@ -33,7 +33,7 @@
   "ambiguous_waypoint_keys": [],
   "download_failures": [],
   "rmi_failures": [],
-  "json_bytes": 55159876,
+  "json_bytes": 56105278,
   "moc_file_reports": [
     {
       "file": "moc_0000_0089.csv",
@@ -1395,6 +1395,39 @@
       "product_version": "1",
       "product_creation_time": "2026-06-17T09:41:00",
       "release_id": "0042",
+      "calibration_header": "sPDL Tool v2.5 (Last edited 5 January 2021)",
+      "testset_ranges": {
+        "Min": {
+          "SiO2": 0.11,
+          "TiO2": 0.0,
+          "Al2O3": 0.02,
+          "FeOT": 0.0179962,
+          "MgO": 0.01,
+          "CaO": 0.01,
+          "Na2O": 0.0,
+          "K2O": 0.0,
+          "MnO": 0.003
+        },
+        "Max": {
+          "SiO2": 84.9,
+          "TiO2": 3.575,
+          "Al2O3": 32.1395,
+          "FeOT": 49.0576,
+          "MgO": 45.9258,
+          "CaO": 35.67,
+          "Na2O": 6.77789,
+          "K2O": 8.88,
+          "MnO": 125.8
+        }
+      }
+    },
+    {
+      "file": "moc_4844_4967.csv",
+      "rows": 542,
+      "declared_rows": 542,
+      "product_version": "1",
+      "product_creation_time": "2026-10-26T09:41:00",
+      "release_id": "0043",
       "calibration_header": "sPDL Tool v2.5 (Last edited 5 January 2021)",
       "testset_ranges": {
         "Min": {

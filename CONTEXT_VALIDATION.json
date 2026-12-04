@@ -13,10 +13,10 @@
   "html_ids": 129,
   "imagery_coverage": {
     "chemcam": {
-      "science_points": 30797,
+      "science_points": 31339,
       "unlocated_science_points": 75,
-      "geolocated_science_points": 30722,
-      "inside_imagery_bounds": 30722,
+      "geolocated_science_points": 31264,
+      "inside_imagery_bounds": 31264,
       "outside_imagery_bounds": 0,
       "outside_examples": []
     },

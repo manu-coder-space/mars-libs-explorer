@@ -1,11 +1,11 @@
 {
-  "prepared_at_utc": "2026-12-03T15:17:33+00:00",
+  "prepared_at_utc": "2026-12-04T14:07:28+00:00",
   "validation": "passed",
   "changes": {
     "chemcam": {
       "before": 31175,
-      "after": 31175,
-      "new_records": 0,
+      "after": 31717,
+      "new_records": 542,
       "removed_ids": [],
       "revised_historical_ids": []
     },
@@ -20,12 +20,12 @@
   "missions": [
     {
       "mission": "chemcam",
-      "measurements": 31175,
-      "science_measurements": 30797,
+      "measurements": 31717,
+      "science_measurements": 31339,
       "calibration_measurements": 378,
-      "geolocated_science_measurements": 30722,
+      "geolocated_science_measurements": 31264,
       "sol_min": 13,
-      "sol_max": 4843,
+      "sol_max": 4967,
       "rmi_images": 10,
       "rmi_matched_spots": 78,
       "rmi_unmatched_spots": 0,
@@ -75,10 +75,10 @@
     "html_ids": 129,
     "imagery_coverage": {
       "chemcam": {
-        "science_points": 30797,
+        "science_points": 31339,
         "unlocated_science_points": 75,
-        "geolocated_science_points": 30722,
-        "inside_imagery_bounds": 30722,
+        "geolocated_science_points": 31264,
+        "inside_imagery_bounds": 31264,
         "outside_imagery_bounds": 0,
         "outside_examples": []
       },
