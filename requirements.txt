@@ -10,3 +10,6 @@ pyproj>=3.5
 libarchive-c
 # The full geography rebuild includes Zhurong GIS and also needs system GDAL ogr2ogr.
 # See scripts/geography/README.md; ogr2ogr is not installed by this file.
+
+# Open geology analysis snapshot builder
+pandas>=2.0

@@ -1,0 +1,1 @@
+GeoAgent[ollama] @ git+https://github.com/opengeos/GeoAgent.git@3dbca09bb422e16ff3cd2c4ab2cd165ee2b11dfd

@@ -10,7 +10,8 @@
     ['rover-sensors.html', 'PIXL / DAN / Mössbauer'],
     ['orbital.html', 'Orbital layers'],
     ['archive.html', 'Original products'],
-    ['coverage.html', 'Data coverage']
+    ['coverage.html', 'Data coverage'],
+    ['open-geology.html', 'Open geology analysis']
   ];
   const nav = document.createElement('nav');
   nav.className = 'science-navigation';

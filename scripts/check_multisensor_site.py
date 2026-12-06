@@ -22,7 +22,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 GIS = DIST / "Mar-to-gis"
-PAGES = ["index.html", "fusion.html", "gale-fusion.html", "rover-sensors.html", "orbital.html", "archive.html", "coverage.html"]
+PAGES = ["index.html", "fusion.html", "gale-fusion.html", "rover-sensors.html", "orbital.html", "archive.html", "coverage.html", "open-geology.html"]
 
 
 class Page(HTMLParser):
@@ -111,7 +111,7 @@ def browser_checks(executable, base, screenshot_dir=None):
             page.on("response", lambda r: failed.append(f"{r.status} {r.url}") if r.status >= 400 and r.url.startswith(base) else None)
             for name in PAGES:
                 page.goto(base + ("" if name == "index.html" else name), wait_until="networkidle", timeout=90000)
-                assert page.locator(".science-navigation a").count() == 7, f"Navigation missing on {name}"
+                assert page.locator(".science-navigation a").count() == len(PAGES), f"Navigation missing on {name}"
                 if name == "index.html":
                     page.wait_for_function("window.MarToGIS?.getSummary().records > 0")
                     assert page.locator("#error").is_hidden()
@@ -182,6 +182,11 @@ def browser_checks(executable, base, screenshot_dir=None):
                     assert page.locator("#rows tr").count() > 50
                     page.locator("#rows button").first.click()
                     page.wait_for_function("document.getElementById('preview').textContent.includes('MINERAL')")
+                elif name == "open-geology.html":
+                    page.locator("#instrument").select_option("supercam")
+                    assert "paired measurements" in page.locator("#chem").inner_text()
+                    page.locator("#target").select_option(index=1)
+                    assert "nm" in page.locator("#band").inner_text()
                 elif name == "coverage.html":
                     page.wait_for_function("!document.getElementById('download').disabled")
                     assert page.locator("#rows tr").count() >= 17

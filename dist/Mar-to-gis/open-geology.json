@@ -1,0 +1,623 @@
+{
+  "chemistry": {
+    "chemcam": {
+      "points": 31339,
+      "pairs": [
+        {
+          "a": "SiO2",
+          "b": "TiO2",
+          "n": 31339,
+          "rho": 0.53511
+        },
+        {
+          "a": "SiO2",
+          "b": "Al2O3",
+          "n": 31339,
+          "rho": 0.67776
+        },
+        {
+          "a": "SiO2",
+          "b": "FeOT",
+          "n": 31339,
+          "rho": -0.07542
+        },
+        {
+          "a": "SiO2",
+          "b": "MgO",
+          "n": 31339,
+          "rho": -0.21602
+        },
+        {
+          "a": "SiO2",
+          "b": "CaO",
+          "n": 31339,
+          "rho": -0.65801
+        },
+        {
+          "a": "SiO2",
+          "b": "Na2O",
+          "n": 31339,
+          "rho": 0.53142
+        },
+        {
+          "a": "SiO2",
+          "b": "K2O",
+          "n": 31339,
+          "rho": 0.68215
+        },
+        {
+          "a": "SiO2",
+          "b": "MnO",
+          "n": 31339,
+          "rho": -0.55304
+        },
+        {
+          "a": "TiO2",
+          "b": "Al2O3",
+          "n": 31339,
+          "rho": 0.40825
+        },
+        {
+          "a": "TiO2",
+          "b": "FeOT",
+          "n": 31339,
+          "rho": 0.30561
+        },
+        {
+          "a": "TiO2",
+          "b": "MgO",
+          "n": 31339,
+          "rho": -0.14328
+        },
+        {
+          "a": "TiO2",
+          "b": "CaO",
+          "n": 31339,
+          "rho": -0.42777
+        },
+        {
+          "a": "TiO2",
+          "b": "Na2O",
+          "n": 31339,
+          "rho": 0.38911
+        },
+        {
+          "a": "TiO2",
+          "b": "K2O",
+          "n": 31339,
+          "rho": 0.47411
+        },
+        {
+          "a": "TiO2",
+          "b": "MnO",
+          "n": 31339,
+          "rho": -0.3126
+        },
+        {
+          "a": "Al2O3",
+          "b": "FeOT",
+          "n": 31339,
+          "rho": 0.09205
+        },
+        {
+          "a": "Al2O3",
+          "b": "MgO",
+          "n": 31339,
+          "rho": -0.20281
+        },
+        {
+          "a": "Al2O3",
+          "b": "CaO",
+          "n": 31339,
+          "rho": -0.39154
+        },
+        {
+          "a": "Al2O3",
+          "b": "Na2O",
+          "n": 31339,
+          "rho": 0.70869
+        },
+        {
+          "a": "Al2O3",
+          "b": "K2O",
+          "n": 31339,
+          "rho": 0.63929
+        },
+        {
+          "a": "Al2O3",
+          "b": "MnO",
+          "n": 31339,
+          "rho": -0.29628
+        },
+        {
+          "a": "FeOT",
+          "b": "MgO",
+          "n": 31339,
+          "rho": 0.19776
+        },
+        {
+          "a": "FeOT",
+          "b": "CaO",
+          "n": 31339,
+          "rho": -0.24093
+        },
+        {
+          "a": "FeOT",
+          "b": "Na2O",
+          "n": 31339,
+          "rho": 0.14425
+        },
+        {
+          "a": "FeOT",
+          "b": "K2O",
+          "n": 31339,
+          "rho": 0.17313
+        },
+        {
+          "a": "FeOT",
+          "b": "MnO",
+          "n": 31339,
+          "rho": 0.15826
+        },
+        {
+          "a": "MgO",
+          "b": "CaO",
+          "n": 31339,
+          "rho": -0.11881
+        },
+        {
+          "a": "MgO",
+          "b": "Na2O",
+          "n": 31339,
+          "rho": -0.16358
+        },
+        {
+          "a": "MgO",
+          "b": "K2O",
+          "n": 31339,
+          "rho": -0.19502
+        },
+        {
+          "a": "MgO",
+          "b": "MnO",
+          "n": 31339,
+          "rho": 0.46836
+        },
+        {
+          "a": "CaO",
+          "b": "Na2O",
+          "n": 31339,
+          "rho": -0.38322
+        },
+        {
+          "a": "CaO",
+          "b": "K2O",
+          "n": 31339,
+          "rho": -0.57313
+        },
+        {
+          "a": "CaO",
+          "b": "MnO",
+          "n": 31339,
+          "rho": 0.41465
+        },
+        {
+          "a": "Na2O",
+          "b": "K2O",
+          "n": 31339,
+          "rho": 0.48442
+        },
+        {
+          "a": "Na2O",
+          "b": "MnO",
+          "n": 31339,
+          "rho": -0.16436
+        },
+        {
+          "a": "K2O",
+          "b": "MnO",
+          "n": 31339,
+          "rho": -0.36268
+        }
+      ],
+      "source": "data/chemcam.json",
+      "archive": {
+        "dataset_id": "MSL-M-CHEMCAM-LIBS-4/5-RDR-V1.0",
+        "latest_moc_file": "moc_4844_4967.csv",
+        "calibration_headers": [
+          "sPDL Tool v2.5 (Last edited 5 January 2021)"
+        ]
+      }
+    },
+    "supercam": {
+      "points": 11600,
+      "pairs": [
+        {
+          "a": "SiO2",
+          "b": "TiO2",
+          "n": 11600,
+          "rho": 0.08187
+        },
+        {
+          "a": "SiO2",
+          "b": "Al2O3",
+          "n": 11600,
+          "rho": 0.16137
+        },
+        {
+          "a": "SiO2",
+          "b": "FeOT",
+          "n": 11600,
+          "rho": -0.34504
+        },
+        {
+          "a": "SiO2",
+          "b": "MgO",
+          "n": 11600,
+          "rho": -0.21057
+        },
+        {
+          "a": "SiO2",
+          "b": "CaO",
+          "n": 11600,
+          "rho": -0.21061
+        },
+        {
+          "a": "SiO2",
+          "b": "Na2O",
+          "n": 11600,
+          "rho": 0.10509
+        },
+        {
+          "a": "SiO2",
+          "b": "K2O",
+          "n": 11600,
+          "rho": 0.20495
+        },
+        {
+          "a": "TiO2",
+          "b": "Al2O3",
+          "n": 11600,
+          "rho": 0.61792
+        },
+        {
+          "a": "TiO2",
+          "b": "FeOT",
+          "n": 11600,
+          "rho": -0.33253
+        },
+        {
+          "a": "TiO2",
+          "b": "MgO",
+          "n": 11600,
+          "rho": -0.5796
+        },
+        {
+          "a": "TiO2",
+          "b": "CaO",
+          "n": 11600,
+          "rho": 0.4763
+        },
+        {
+          "a": "TiO2",
+          "b": "Na2O",
+          "n": 11600,
+          "rho": 0.44101
+        },
+        {
+          "a": "TiO2",
+          "b": "K2O",
+          "n": 11600,
+          "rho": 0.2173
+        },
+        {
+          "a": "Al2O3",
+          "b": "FeOT",
+          "n": 11600,
+          "rho": -0.60921
+        },
+        {
+          "a": "Al2O3",
+          "b": "MgO",
+          "n": 11600,
+          "rho": -0.6736
+        },
+        {
+          "a": "Al2O3",
+          "b": "CaO",
+          "n": 11600,
+          "rho": 0.49048
+        },
+        {
+          "a": "Al2O3",
+          "b": "Na2O",
+          "n": 11600,
+          "rho": 0.6926
+        },
+        {
+          "a": "Al2O3",
+          "b": "K2O",
+          "n": 11600,
+          "rho": 0.40315
+        },
+        {
+          "a": "FeOT",
+          "b": "MgO",
+          "n": 11600,
+          "rho": 0.53682
+        },
+        {
+          "a": "FeOT",
+          "b": "CaO",
+          "n": 11600,
+          "rho": -0.335
+        },
+        {
+          "a": "FeOT",
+          "b": "Na2O",
+          "n": 11600,
+          "rho": -0.3951
+        },
+        {
+          "a": "FeOT",
+          "b": "K2O",
+          "n": 11600,
+          "rho": -0.47409
+        },
+        {
+          "a": "MgO",
+          "b": "CaO",
+          "n": 11600,
+          "rho": -0.50651
+        },
+        {
+          "a": "MgO",
+          "b": "Na2O",
+          "n": 11600,
+          "rho": -0.54363
+        },
+        {
+          "a": "MgO",
+          "b": "K2O",
+          "n": 11600,
+          "rho": -0.43132
+        },
+        {
+          "a": "CaO",
+          "b": "Na2O",
+          "n": 11600,
+          "rho": 0.45378
+        },
+        {
+          "a": "CaO",
+          "b": "K2O",
+          "n": 11600,
+          "rho": -0.02745
+        },
+        {
+          "a": "Na2O",
+          "b": "K2O",
+          "n": 11600,
+          "rho": 0.33087
+        }
+      ],
+      "source": "data/supercam.json",
+      "archive": "16.0"
+    }
+  },
+  "swir": {
+    "source": "https://zenodo.org/records/16809501",
+    "spectra": [
+      {
+        "id": "zhurong-swir:Sol21_target1",
+        "target": "Sol21_target1",
+        "sol": 21,
+        "center_nm": 1960.0,
+        "depth": 0.095023
+      },
+      {
+        "id": "zhurong-swir:Sol21_target2",
+        "target": "Sol21_target2",
+        "sol": 21,
+        "center_nm": 1960.0,
+        "depth": 0.088635
+      },
+      {
+        "id": "zhurong-swir:Sol32_target1",
+        "target": "Sol32_target1",
+        "sol": 32,
+        "center_nm": 1965.0,
+        "depth": 0.061566
+      },
+      {
+        "id": "zhurong-swir:Sol32_target2",
+        "target": "Sol32_target2",
+        "sol": 32,
+        "center_nm": 1950.0,
+        "depth": 0.05944
+      },
+      {
+        "id": "zhurong-swir:Sol43_target1",
+        "target": "Sol43_target1",
+        "sol": 43,
+        "center_nm": 1955.0,
+        "depth": 0.060417
+      },
+      {
+        "id": "zhurong-swir:Sol43_target2",
+        "target": "Sol43_target2",
+        "sol": 43,
+        "center_nm": 1950.0,
+        "depth": 0.059847
+      },
+      {
+        "id": "zhurong-swir:Sol47_target1",
+        "target": "Sol47_target1",
+        "sol": 47,
+        "center_nm": 1955.0,
+        "depth": 0.050593
+      },
+      {
+        "id": "zhurong-swir:Sol47_target2",
+        "target": "Sol47_target2",
+        "sol": 47,
+        "center_nm": 1950.0,
+        "depth": 0.049401
+      },
+      {
+        "id": "zhurong-swir:Sol58_target1",
+        "target": "Sol58_target1",
+        "sol": 58,
+        "center_nm": 1920.0,
+        "depth": 0.061242
+      },
+      {
+        "id": "zhurong-swir:Sol58_target2",
+        "target": "Sol58_target2",
+        "sol": 58,
+        "center_nm": 1920.0,
+        "depth": 0.058891
+      },
+      {
+        "id": "zhurong-swir:Sol65_target1",
+        "target": "Sol65_target1",
+        "sol": 65,
+        "center_nm": 1955.0,
+        "depth": 0.062962
+      },
+      {
+        "id": "zhurong-swir:Sol65_target2",
+        "target": "Sol65_target2",
+        "sol": 65,
+        "center_nm": 1960.0,
+        "depth": 0.06316
+      },
+      {
+        "id": "zhurong-swir:Sol79_target1",
+        "target": "Sol79_target1",
+        "sol": 79,
+        "center_nm": 1955.0,
+        "depth": 0.066476
+      },
+      {
+        "id": "zhurong-swir:Sol79_target2",
+        "target": "Sol79_target2",
+        "sol": 79,
+        "center_nm": 1940.0,
+        "depth": 0.06716
+      },
+      {
+        "id": "zhurong-swir:Sol92_target1",
+        "target": "Sol92_target1",
+        "sol": 92,
+        "center_nm": 1955.0,
+        "depth": 0.053222
+      },
+      {
+        "id": "zhurong-swir:Sol92_target2",
+        "target": "Sol92_target2",
+        "sol": 92,
+        "center_nm": 1950.0,
+        "depth": 0.051151
+      },
+      {
+        "id": "zhurong-swir:Sol100_target1",
+        "target": "Sol100_target1",
+        "sol": 100,
+        "center_nm": 1955.0,
+        "depth": 0.070102
+      },
+      {
+        "id": "zhurong-swir:Sol100_target2",
+        "target": "Sol100_target2",
+        "sol": 100,
+        "center_nm": 1955.0,
+        "depth": 0.067785
+      },
+      {
+        "id": "zhurong-swir:Sol103_target1",
+        "target": "Sol103_target1",
+        "sol": 103,
+        "center_nm": 1950.0,
+        "depth": 0.055885
+      },
+      {
+        "id": "zhurong-swir:Sol103_target2",
+        "target": "Sol103_target2",
+        "sol": 103,
+        "center_nm": 1920.0,
+        "depth": 0.051244
+      },
+      {
+        "id": "zhurong-swir:Sol110_target1",
+        "target": "Sol110_target1",
+        "sol": 110,
+        "center_nm": 1915.0,
+        "depth": 0.058662
+      },
+      {
+        "id": "zhurong-swir:Sol110_target2",
+        "target": "Sol110_target2",
+        "sol": 110,
+        "center_nm": 1950.0,
+        "depth": 0.052145
+      },
+      {
+        "id": "zhurong-swir:Sol205_target1",
+        "target": "Sol205_target1",
+        "sol": 205,
+        "center_nm": 1920.0,
+        "depth": 0.069274
+      },
+      {
+        "id": "zhurong-swir:Sol205_target2",
+        "target": "Sol205_target2",
+        "sol": 205,
+        "center_nm": 1920.0,
+        "depth": 0.063282
+      },
+      {
+        "id": "zhurong-swir:Sol228_target1",
+        "target": "Sol228_target1",
+        "sol": 228,
+        "center_nm": 1950.0,
+        "depth": 0.051594
+      },
+      {
+        "id": "zhurong-swir:Sol228_target2",
+        "target": "Sol228_target2",
+        "sol": 228,
+        "center_nm": 1915.0,
+        "depth": 0.054116
+      },
+      {
+        "id": "zhurong-swir:Sol256_target1",
+        "target": "Sol256_target1",
+        "sol": 256,
+        "center_nm": 1925.0,
+        "depth": 0.05659
+      },
+      {
+        "id": "zhurong-swir:Sol256_target2",
+        "target": "Sol256_target2",
+        "sol": 256,
+        "center_nm": 1925.0,
+        "depth": 0.063409
+      },
+      {
+        "id": "zhurong-swir:Sol276_target1",
+        "target": "Sol276_target1",
+        "sol": 276,
+        "center_nm": 1950.0,
+        "depth": 0.056018
+      },
+      {
+        "id": "zhurong-swir:Sol276_target2",
+        "target": "Sol276_target2",
+        "sol": 276,
+        "center_nm": 1945.0,
+        "depth": 0.057474
+      }
+    ]
+  }
+}
