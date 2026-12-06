@@ -11,20 +11,20 @@ const rockColors = {
   'Mafic and ultramafic rocks':'#9dadc3',
   'Coarse clastic metasedimentary rocks':'#d9b18e'
 };
-for(const [unit,color] of Object.entries(rockColors)){
+for(const [unit,color] of Object.entries({...rockColors,'Other mapped bedrock':'#b8a294'})){
   const label=node('div',unit),chip=node('i','');
   chip.style.background=color;label.prepend(chip);$('lithologies').append(label);
 }
 $('import-trigger').onkeydown=e=>{
   if(e.key==='Enter'||e.key===' '){e.preventDefault();$('files').click();}
 };
-const map = L.map('map',{preferCanvas:true}).fitBounds([[48.44,-81.30],[48.52,-81.16]]);
+const map = L.map('map',{preferCanvas:true,zoomSnap:0.25}).setView([50,-85],5);
 map.attributionControl.addAttribution('Ontario Geological Survey');
 L.control.scale({imperial:false}).addTo(map);
 const groups = [], reports = [], rasters = [];
 let globalRecords = [];
 let globalLocation = "";
-let selected = {lat:48.48,lng:-81.23}, ring, pin, register=[], brief={}, revision=0, snapshot;
+let selected = null, ring, pin, register=[], brief={}, revision=0, snapshot;
 const safeURL = value => /^https?:\/\//i.test(value||'') ? value : '';
 function link(text, url) {
   if (!safeURL(url)) return node('span',text);
@@ -45,6 +45,7 @@ function addLayer(name, features, source, category, visible=true) {
   const check=document.createElement('input');check.type='checkbox';check.checked=visible;
   const dot=node('span','');dot.className='swatch';dot.style.background=color;
   wrap.append(check,dot,node('span',name),node('small',features.length.toLocaleString()));$('layers').append(wrap);
+  g.control=wrap;g.check=check;
   check.onchange=()=>{if(check.checked)layer.addTo(map);else map.removeLayer(layer);};
   return layer;
 }
@@ -87,7 +88,17 @@ function renderRows(){
   $('rows').replaceChildren(...rows);
 }
 async function interpret(){
+  if(!selected)return;
   const rev=++revision,radius=Number($('radius').value);
+  $('export').disabled=true;
+  $('save-site').disabled=true;
+  brief={};register=[];renderRows();
+  $('site-facts').replaceChildren();$('distribution').replaceChildren();$('brief').replaceChildren();$('guided').replaceChildren();
+  $('site-status').textContent='Retrieving evidence for this location…';
+  const coverage=await province.site(selected,radius,rev);
+  if(rev!==revision)return;
+  $('site-status').textContent=coverage.status;
+  $('export').disabled=false;$('save-site').disabled=false;
   $('answer').textContent='';
   if(ring)ring.remove();if(pin)pin.remove();
   ring=L.circle(selected,{radius:radius*1000,color:'#174d41',weight:1,dashArray:'5 5',interactive:false,fill:false}).addTo(map);
@@ -116,12 +127,13 @@ async function interpret(){
   const counts={};for(const r of records)counts[r.layer]=(counts[r.layer]||0)+1;
   const units=[...new Set(records.filter(r=>r.layer==='Bedrock'&&r.km===0).map(r=>r.name))];
   const occurrence=records.find(r=>r.layer==='Occurrences'), fault=records.find(r=>r.layer==='Faults');
-  const messages=[units.length?'Mapped host at site: '+units.join('; '):'No mapped bedrock unit at the selected point.',
+  const missing=new Set(coverage.missing||[]);
+  const messages=[missing.has('Bedrock')?'Bedrock survey unavailable for this request.':units.length?'Mapped host at site: '+units.join('; '):'No mapped bedrock unit at the selected point.',
     occurrence?'Nearest inventory record: '+occurrence.name+' ('+occurrence.id+'), '+occurrence.km.toFixed(2)+' km; reported commodities: '+(occurrence.attributes.PRIMARY_COMMODITIES||'unspecified')+'.':'No inventory occurrence in the loaded search area.',
-    fault?'Nearest mapped fault: '+fault.km.toFixed(2)+' km (record '+fault.id+').':'No loaded fault inside the radius.',
+    missing.has('Faults')?'Fault survey unavailable for this request.':fault?'Nearest mapped fault: '+fault.km.toFixed(2)+' km (record '+fault.id+').':'No loaded fault inside the radius.',
     ...Object.entries(counts).filter(([n])=>!['Occurrences','Faults','Bedrock'].includes(n)).map(([n,k])=>n+': '+k+' intersecting records.'),
     ...samples.map(s=>s.source+': '+(s.error||s.value+' (band 1)'))];
-  brief={site:{latitude:selected.lat,longitude:selected.lng},radius_km:radius,snapshot,counts,mapped_units:units,interpretation:messages,
+  brief={coverage,site:{latitude:selected.lat,longitude:selected.lng},radius_km:radius,snapshot:province.date,counts,mapped_units:units,interpretation:messages,
     limitations:'Spatial association only. An occurrence, survey footprint or drill collar alone does not establish grade, continuity or economic viability. Hidden map layers still contribute to analysis.',
     global_geology:globalRecords,raster_samples:samples,project_reports:reports.map(r=>r.name),records};
   for(const layer of groups.filter(g=>!colors[g.name])){
@@ -183,19 +195,17 @@ $('files').onchange=async e=>{for(const f of e.target.files){try{await importFil
   e.target.value='';selected=map.getCenter();await interpret();};
 $('search').oninput=renderRows;$('radius').onchange=interpret;
 $('reset').onclick=()=>{map.fitBounds([[48.44,-81.30],[48.52,-81.16]]);selected={lat:48.48,lng:-81.23};interpret();};
-map.on('click',e=>{selected=e.latlng.wrap();interpret();});
+map.on('click',e=>{const ll=e.latlng.wrap();selectSite(ll.lat,ll.lng,map.getZoom()<9?11:null);});
 $('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({...brief,saved_targets:savedSites},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='earth-site-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
-async function start(){
-  const response=await fetch('timmins.json.gz');if(!response.ok)throw Error('Cannot open the Ontario archive');
-  const data=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
-  snapshot=data.retrieved;
-  for(const n of ['Bedrock','Assessment footprints','Faults','Dikes','Drill collars','Occurrences']){
-    const g=data.layers[n];addLayer(n,g.features,g.source,n,n!=='Assessment footprints');
-  }
-  $('summary').textContent=data.title+' · '+groups.reduce((s,g)=>s+g.features.length,0).toLocaleString()+' records · '+snapshot;
-  await interpret();
+const province=makeOntarioAtlas({map,groups,addLayer,selectSite,readSelected:()=>selected,currentRevision:()=>revision});
+function selectSite(lat,lng,zoom){
+  selected={lat,lng};
+  if(zoom)map.setView([lat,lng],zoom);
+  interpret();
 }
-start().catch(e=>{$('summary').textContent=e.message+' · You can still import project files.';});
+$('extent').onclick=()=>province.overview();
+$('export').disabled=true;$('save-site').disabled=true;
+province.start().catch(err=>{$('summary').textContent='Province inventory unavailable: '+err.message;});
 if(location.hostname==='127.0.0.1'){
   $('ask').hidden=false;
   $('ask').onsubmit=async e=>{e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;
@@ -215,6 +225,7 @@ $('locate').onclick=()=>{
   selected={lat,lng};map.setView([lat,lng],12);interpret();
 };
 $('world').onclick=async()=>{
+  if(!selected){$('global').textContent='Select a site on the map first.';return;}
   const key=selected.lat+','+selected.lng;
   const url='https://macrostrat.org/api/v2/geologic_units/map?'+new URLSearchParams({lat:selected.lat,lng:selected.lng,format:'json'});
   $('global').textContent='Checking mapped units…';
@@ -230,12 +241,12 @@ $('world').onclick=async()=>{
 
 const savedSites=[];
 function showTargets(){
-  const ordered=savedSites.slice().sort((a,b)=>a.radius-b.radius||($('order').value==='occurrence'?(a.nearest??Infinity)-(b.nearest??Infinity):a.drills-b.drills));
+  const ordered=savedSites.slice().sort((a,b)=>a.radius-b.radius||($('order').value==='occurrence'?(a.nearest??Infinity)-(b.nearest??Infinity):(a.drills??Infinity)-(b.drills??Infinity)));
   $('targets').replaceChildren(...ordered.map(s=>{
     const tr=document.createElement('tr'),open=node('button',s.name);
     open.onclick=()=>{selected={lat:s.lat,lng:s.lon};$('radius').value=String(s.radius);map.setView([s.lat,s.lon],13);interpret();};
     tr.insertCell().append(open);
-    for(const v of [s.radius+' km',s.nearest===null?'No record':s.nearest.toFixed(2)+' km',s.drills,s.types.join(', ')])tr.insertCell().textContent=v;
+    for(const v of [s.radius+' km',s.nearest===null?'No record':s.nearest.toFixed(2)+' km',s.drills??'Unavailable',s.types.join(', ')])tr.insertCell().textContent=v;
     return tr;
   }));
 }
@@ -246,7 +257,7 @@ $('save-site').onclick=()=>{
   if(savedSites.some(s=>s.name===name)){$('target-status').textContent='Choose a distinct site name.';return;}
   const nearest=register.find(r=>r.layer==='Occurrences');
   savedSites.push({name,lat:selected.lat,lon:selected.lng,radius:brief.radius_km,nearest:nearest?.km??null,occurrence_id:nearest?.id??null,
-    drills:brief.counts['Drill collars']||0,types:Object.keys(brief.counts)});
+    drills:brief.coverage?.missing?.includes('Drill collars')||brief.coverage?.outside?null:(brief.counts['Drill collars']||0),types:Object.keys(brief.counts)});
   $('site-name').value='';$('target-status').textContent='Targets grouped by radius. Counts reflect the loaded Ontario inventory; outside coverage they are incomplete.';
   showTargets();
 };

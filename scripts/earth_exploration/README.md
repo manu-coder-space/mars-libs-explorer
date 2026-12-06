@@ -19,3 +19,8 @@ Run `python scripts/earth_exploration/build.py`. The builder retrieves all inter
 
 ## Learning from project measurements
 In **Learn from labelled samples**, load a CSV with unique id, group, label and named numeric predictors. Use consistent units across rows. Define groups by separate spatial blocks or campaigns before looking at outcomes. Hold out entire groups to limit spatial or campaign leakage. The transparent nearest-centroid baseline fits its standardization and class means inside each training fold. Review balanced accuracy, positive and negative recall, and the individual held-out predictions before using the final fit to rank unlabelled candidates. Complete-case, finite predictors are required. The user supplies labels and measurement features; reserve estimates, calibrated probabilities, automatic deposit discovery, and worldwide training labels are outside the scope of this model.
+
+## Ontario overview
+The opening map includes the Ontario Mineral Inventory for all nine reporting districts. Run `python scripts/earth_exploration/province.py` to refresh the locally searchable snapshot. Commodity colours are display groups; every occurrence keeps its reported commodities. Choosing a district fits the map to that district's recorded occurrences rather than a jurisdictional boundary.
+
+Selecting a site queries the provincial survey service by envelope for drill collars, assessment footprints, fault lines, dikes, bedrock and Quaternary geology. The site analysis then uses its selected radius. Availability and geological coverage vary by layer. The Timmins extract supplies a local fallback within its footprint. Source failures are recorded in the exported coverage object. The Ontario outline is for orientation.
