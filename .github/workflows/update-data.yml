@@ -9,6 +9,8 @@ on:
       - 'SCHEDULED_UPDATES.md'
       - 'dist/docs/**'
       - 'dist/Mar-to-gis/**'
+      - 'dist/earth-exploration/**'
+      - 'scripts/earth_exploration/**'
       - 'dist/index.html'
       - 'dist/mars-libs.html'
       - 'scripts/check_gis.cjs'

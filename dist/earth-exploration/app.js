@@ -240,3 +240,25 @@ function explain(){
   }
 }
 $('prompt').onchange=explain;
+let lastModel;
+$('learning').onsubmit=async event=>{
+  event.preventDefault();lastModel=null;$('model-download').hidden=true;$('ranking').replaceChildren();
+  try{
+    const file=$('training-file').files[0];
+    const parsed=Papa.parse(await file.text(),{header:true,skipEmptyLines:'greedy',transformHeader:h=>h.trim()});
+    if(parsed.errors.length)throw Error(parsed.errors[0].message);
+    if(!['id','label','group'].every(k=>parsed.meta.fields.includes(k)))throw Error('Include id, label and group columns.');
+    const predictors=$('predictors').value.split(',').map(k=>k.trim()).filter(Boolean);
+    const result=trainScreening(parsed.data,predictors);
+    result.source=file.name;lastModel=result;
+    $('model-status').textContent=result.training_rows+' labelled samples · '+result.groups+' held-out groups · balanced accuracy '+(100*result.balanced_accuracy).toFixed(1)+'% · '+result.ranked.length+' candidates. '+result.method;
+    const list=document.createElement('ol');
+    for(const r of result.ranked.slice(0,20))list.append(node('li',r.id+' · '+r.group+' · score '+r.score.toFixed(3)));
+    $('ranking').append(list);$('model-download').hidden=false;
+  }catch(err){$('model-status').textContent=err.message;}
+};
+$('model-download').onclick=()=>{
+  if(!lastModel)return;
+  const u=URL.createObjectURL(new Blob([JSON.stringify(lastModel,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=u;a.download='earth-model-validation.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+};
