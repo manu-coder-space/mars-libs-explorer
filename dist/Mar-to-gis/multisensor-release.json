@@ -187,7 +187,7 @@
     }
   ],
   "summary": {
-    "workspaces": 7,
+    "workspaces": 8,
     "coverage_entries": 18,
     "science_libs_records": 42939,
     "evidence_records": 184,
@@ -202,6 +202,7 @@
     "Mar-to-gis/fusion-data.json": "4431bd56ef5bbab9bf6c8a0523b520867a6226b2e846584fc356745e55357ee5",
     "Mar-to-gis/gale-fusion.json": "d12db86ed68b676a1d67bb5e94473180fb36d4c4f14ca328365e0a50c615394b",
     "Mar-to-gis/rover-sensors.json": "9585d41b8733397d3064e6169d723c516645ba13839fd6fa1d029976ef2ee651",
+    "Mar-to-gis/open-geology.json": "008e370238685d0984c692c94b949ccbdb6037273b7a72c7858398653cf54c35",
     "Mar-to-gis/orbital-manifest.json": "f9775993488589fc62fc628daabd74b70f1e56dc90ac2e12c23d0aefbdb8bdeb",
     "Mar-to-gis/archive-data/apxs/manifest.json": "b7d03c58f5058c418c9336f295b59bbe2b5bf2113f9759e719b5198d20a88c57",
     "Mar-to-gis/archive-data/chemin/manifest.json": "7343b41d5ff54d5ba26056799431892f4a75f75bac577df8bebfdf3798e44d1a"
@@ -213,6 +214,7 @@
     "rover-sensors.html",
     "orbital.html",
     "archive.html",
-    "coverage.html"
+    "coverage.html",
+    "open-geology.html"
   ]
 }

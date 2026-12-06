@@ -619,5 +619,359 @@
         "depth": 0.057474
       }
     ]
+  },
+  "jezero": {
+    "Njf": {
+      "name": "Jezero floor unit",
+      "points": 1040,
+      "sequences": 129,
+      "oxides": {
+        "SiO2": {
+          "n": 1040,
+          "median_wt_pct": 47.775000000000006
+        },
+        "TiO2": {
+          "n": 1040,
+          "median_wt_pct": 0.52
+        },
+        "Al2O3": {
+          "n": 1040,
+          "median_wt_pct": 8.344999999999999
+        },
+        "FeOT": {
+          "n": 1040,
+          "median_wt_pct": 13.67
+        },
+        "MgO": {
+          "n": 1040,
+          "median_wt_pct": 2.175
+        },
+        "CaO": {
+          "n": 1040,
+          "median_wt_pct": 4.25
+        },
+        "Na2O": {
+          "n": 1040,
+          "median_wt_pct": 2.635
+        },
+        "K2O": {
+          "n": 1040,
+          "median_wt_pct": 0.77
+        }
+      },
+      "example_ids": [
+        "supercam:scam_0012_0668002890_477_cl1_scam15210_maaz_________________01p",
+        "supercam:scam_0015_0668272463_966_cl1_scam15218_tselchee_____________01p",
+        "supercam:scam_0015_0668272508_963_cl1_scam15218_tselchee_____________02p"
+      ]
+    },
+    "Nle": {
+      "name": "Lower etched unit",
+      "points": 969,
+      "sequences": 114,
+      "oxides": {
+        "SiO2": {
+          "n": 969,
+          "median_wt_pct": 45.32
+        },
+        "TiO2": {
+          "n": 969,
+          "median_wt_pct": 0.32
+        },
+        "Al2O3": {
+          "n": 969,
+          "median_wt_pct": 4.44
+        },
+        "FeOT": {
+          "n": 969,
+          "median_wt_pct": 21.77
+        },
+        "MgO": {
+          "n": 969,
+          "median_wt_pct": 10.87
+        },
+        "CaO": {
+          "n": 969,
+          "median_wt_pct": 3.87
+        },
+        "Na2O": {
+          "n": 969,
+          "median_wt_pct": 1.58
+        },
+        "K2O": {
+          "n": 969,
+          "median_wt_pct": 0.23
+        }
+      },
+      "example_ids": [
+        "supercam:scam_0170_0682026146_745_cl1_scam01170_lattes_______________01p",
+        "supercam:scam_0170_0682026345_821_cl1_scam01170_lattes_______________02p",
+        "supercam:scam_0170_0682026533_806_cl1_scam01170_lattes_______________03p"
+      ]
+    },
+    "NHjf2": {
+      "name": "Jezero fan 2 unit",
+      "points": 2869,
+      "sequences": 315,
+      "oxides": {
+        "SiO2": {
+          "n": 2869,
+          "median_wt_pct": 45.88
+        },
+        "TiO2": {
+          "n": 2869,
+          "median_wt_pct": 0.29
+        },
+        "Al2O3": {
+          "n": 2869,
+          "median_wt_pct": 4.94
+        },
+        "FeOT": {
+          "n": 2869,
+          "median_wt_pct": 20.79
+        },
+        "MgO": {
+          "n": 2869,
+          "median_wt_pct": 16.7
+        },
+        "CaO": {
+          "n": 2869,
+          "median_wt_pct": 3.15
+        },
+        "Na2O": {
+          "n": 2869,
+          "median_wt_pct": 1.4
+        },
+        "K2O": {
+          "n": 2869,
+          "median_wt_pct": 0.26
+        }
+      },
+      "example_ids": [
+        "supercam:scam_0421_0704313596_618_cl1_scam05421_king_salmon__________01p",
+        "supercam:scam_0421_0704313752_589_cl1_scam05421_king_salmon__________02p",
+        "supercam:scam_0421_0704313907_592_cl1_scam05421_king_salmon__________03p"
+      ]
+    },
+    "cr": {
+      "name": "Crater rim unit",
+      "points": 2906,
+      "sequences": 339,
+      "oxides": {
+        "SiO2": {
+          "n": 2906,
+          "median_wt_pct": 47.69
+        },
+        "TiO2": {
+          "n": 2906,
+          "median_wt_pct": 0.28
+        },
+        "Al2O3": {
+          "n": 2906,
+          "median_wt_pct": 8.225000000000001
+        },
+        "FeOT": {
+          "n": 2906,
+          "median_wt_pct": 13.79
+        },
+        "MgO": {
+          "n": 2906,
+          "median_wt_pct": 10.665
+        },
+        "CaO": {
+          "n": 2906,
+          "median_wt_pct": 4
+        },
+        "Na2O": {
+          "n": 2906,
+          "median_wt_pct": 2.12
+        },
+        "K2O": {
+          "n": 2906,
+          "median_wt_pct": 0.4
+        }
+      },
+      "example_ids": [
+        "supercam:scam_0760_0734408380_788_cl1_scam05760_aegis_0760a__________01p",
+        "supercam:scam_0760_0734408605_743_cl1_scam05760_aegis_0760a__________02p",
+        "supercam:scam_0760_0734408826_788_cl1_scam05760_aegis_0760a__________03p"
+      ]
+    },
+    "Nue": {
+      "name": "Upper etched unit",
+      "points": 1857,
+      "sequences": 205,
+      "oxides": {
+        "SiO2": {
+          "n": 1857,
+          "median_wt_pct": 44.25
+        },
+        "TiO2": {
+          "n": 1857,
+          "median_wt_pct": 0.04
+        },
+        "Al2O3": {
+          "n": 1857,
+          "median_wt_pct": 4
+        },
+        "FeOT": {
+          "n": 1857,
+          "median_wt_pct": 21.9
+        },
+        "MgO": {
+          "n": 1857,
+          "median_wt_pct": 17.74
+        },
+        "CaO": {
+          "n": 1857,
+          "median_wt_pct": 2.41
+        },
+        "Na2O": {
+          "n": 1857,
+          "median_wt_pct": 1.48
+        },
+        "K2O": {
+          "n": 1857,
+          "median_wt_pct": 0.31
+        }
+      },
+      "example_ids": [
+        "supercam:scam_0910_0747720882_683_cl1_scam02910_aegis_0910a__________01p",
+        "supercam:scam_0910_0747721131_654_cl1_scam02910_aegis_0910a__________02p",
+        "supercam:scam_0910_0747721376_650_cl1_scam02910_aegis_0910a__________03p"
+      ]
+    },
+    "Aeb": {
+      "name": "Eolian bedform unit",
+      "points": 459,
+      "sequences": 54,
+      "oxides": {
+        "SiO2": {
+          "n": 459,
+          "median_wt_pct": 46.29
+        },
+        "TiO2": {
+          "n": 459,
+          "median_wt_pct": 0.53
+        },
+        "Al2O3": {
+          "n": 459,
+          "median_wt_pct": 6.52
+        },
+        "FeOT": {
+          "n": 459,
+          "median_wt_pct": 16.63
+        },
+        "MgO": {
+          "n": 459,
+          "median_wt_pct": 9.78
+        },
+        "CaO": {
+          "n": 459,
+          "median_wt_pct": 3.42
+        },
+        "Na2O": {
+          "n": 459,
+          "median_wt_pct": 1.76
+        },
+        "K2O": {
+          "n": 459,
+          "median_wt_pct": 0.42
+        }
+      },
+      "example_ids": [
+        "supercam:scam_1145_0768577903_792_cl1_scam01145_aegis_1144a__________01p",
+        "supercam:scam_1145_0768578116_822_cl1_scam01145_aegis_1144a__________02p",
+        "supercam:scam_1145_0768578323_842_cl1_scam01145_aegis_1144a__________03p"
+      ]
+    },
+    "Nnp1": {
+      "name": "Nili Planum 1 unit",
+      "points": 1485,
+      "sequences": 173,
+      "oxides": {
+        "SiO2": {
+          "n": 1485,
+          "median_wt_pct": 47.79
+        },
+        "TiO2": {
+          "n": 1485,
+          "median_wt_pct": 0.34
+        },
+        "Al2O3": {
+          "n": 1485,
+          "median_wt_pct": 8.29
+        },
+        "FeOT": {
+          "n": 1485,
+          "median_wt_pct": 14.73
+        },
+        "MgO": {
+          "n": 1485,
+          "median_wt_pct": 11.49
+        },
+        "CaO": {
+          "n": 1485,
+          "median_wt_pct": 3.92
+        },
+        "Na2O": {
+          "n": 1485,
+          "median_wt_pct": 2.03
+        },
+        "K2O": {
+          "n": 1485,
+          "median_wt_pct": 0.28
+        }
+      },
+      "example_ids": [
+        "supercam:scam_1248_0777723222_667_cl1_scam01248_aegis_1247a__________01p",
+        "supercam:scam_1248_0777723417_902_cl1_scam01248_aegis_1247a__________02p",
+        "supercam:scam_1248_0777723802_647_cl1_scam01248_aegis_1247a__________04p"
+      ]
+    },
+    "su": {
+      "name": "Smooth unit, undivided",
+      "points": 15,
+      "sequences": 2,
+      "oxides": {
+        "SiO2": {
+          "n": 15,
+          "median_wt_pct": 50.72
+        },
+        "TiO2": {
+          "n": 15,
+          "median_wt_pct": 0.5
+        },
+        "Al2O3": {
+          "n": 15,
+          "median_wt_pct": 15.02
+        },
+        "FeOT": {
+          "n": 15,
+          "median_wt_pct": 11.19
+        },
+        "MgO": {
+          "n": 15,
+          "median_wt_pct": 10.75
+        },
+        "CaO": {
+          "n": 15,
+          "median_wt_pct": 3.34
+        },
+        "Na2O": {
+          "n": 15,
+          "median_wt_pct": 3.3
+        },
+        "K2O": {
+          "n": 15,
+          "median_wt_pct": 0.06
+        }
+      },
+      "example_ids": [
+        "supercam:scam_1348_0786597381_023_cl1_scam03348_aegis_1347a__________01p",
+        "supercam:scam_1348_0786597550_022_cl1_scam03348_aegis_1347a__________02p",
+        "supercam:scam_1348_0786597709_991_cl1_scam03348_aegis_1347a__________03p"
+      ]
+    }
   }
 }

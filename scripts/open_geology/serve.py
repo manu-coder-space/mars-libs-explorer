@@ -34,7 +34,14 @@ def evidence_tools():
             return {"available_sols": sorted(sols)}
         return {"association": gale["association"], "record": sols[sol], "source": "gale-fusion.json"}
 
-    return [oxide_pairs, zhurong_absorptions, gale_sol]
+    @tool
+    def jezero_mapped_units() -> dict:
+        """Compare SuperCam oxide medians by SIM 3464 geological unit at the rover proxy, with sample counts and example record IDs."""
+        return {"sources": ["data/supercam.json", "data/geology/jezero-units.geojson"],
+                "basis": "Rover position at acquisition; remote laser targets may lie in a different unit.",
+                "units": evidence["jezero"]}
+
+    return [oxide_pairs, zhurong_absorptions, gale_sol, jezero_mapped_units]
 
 
 class Handler(SimpleHTTPRequestHandler):

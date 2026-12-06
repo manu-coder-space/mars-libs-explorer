@@ -123,12 +123,12 @@ def build():
         "Original mapping-unit interpretations retain their publication scale and date.",
         "A mapped unit beneath a rover proxy is regional context; it does not establish the sampled target's lithology.",
         "orbital.html" if geology else "./", "https://pubs.usgs.gov/sim/3292/")
-    pages = ["index.html", "fusion.html", "gale-fusion.html", "rover-sensors.html", "orbital.html", "archive.html", "coverage.html"]
+    pages = ["index.html", "fusion.html", "gale-fusion.html", "rover-sensors.html", "orbital.html", "archive.html", "coverage.html", "open-geology.html"]
     for name in pages:
         assert (GIS / name).is_file(), f"Missing workspace: {name}"
     paths = [DIST / "data/chemcam.json", DIST / "data/supercam.json", DIST / "data/spectroscopy.json",
              GIS / "fusion-data.json", GIS / "gale-fusion.json", GIS / "rover-sensors.json",
-             GIS / "orbital-manifest.json", GIS / "archive-data/apxs/manifest.json",
+             GIS / "open-geology.json", GIS / "orbital-manifest.json", GIS / "archive-data/apxs/manifest.json",
              GIS / "archive-data/chemin/manifest.json"]
     return {
         "schema": 1, "version": "2.0", "implementation_complete": True,

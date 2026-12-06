@@ -23,6 +23,22 @@ async function loadEvidence() {
   instrument.onchange = selectInstrument;
   pair.onchange = showPair;
   target.onchange = showBand;
+  const unitOxide = element('unit-oxide');
+  const oxides = [...new Set(Object.values(data.jezero).flatMap(group => Object.keys(group.oxides)))];
+  unitOxide.replaceChildren(...oxides.map(name => new Option(name)));
+  function showUnits() {
+    const rows = Object.entries(data.jezero).map(([code, group]) => {
+      const stat = group.oxides[unitOxide.value];
+      const row = document.createElement('tr');
+      for (const value of [code + ' · ' + group.name, stat?.n ?? 0, stat?.median_wt_pct?.toFixed(2) ?? '—']) {
+        row.insertCell().textContent = value;
+      }
+      return row;
+    });
+    element('units').replaceChildren(...rows);
+  }
+  unitOxide.onchange = showUnits;
+  showUnits();
   selectInstrument();
   showBand();
   element('source').href = data.swir.source;

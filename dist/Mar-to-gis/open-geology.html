@@ -1,8 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Open geology analysis · Mars-to-GIS</title><link rel="stylesheet" href="navigation.css">
-<style>body{margin:0;color:#17353d;background:#f5f6f2;font:16px/1.55 system-ui}main{max-width:58rem;margin:auto;padding:1rem}section{background:white;padding:1rem 1.4rem;margin:1rem 0;border:1px solid #bdcbca;border-radius:.4rem}select,button,textarea{font:inherit;padding:.4rem}textarea{width:95%}output{display:block;margin:.8rem 0;font-weight:600;white-space:pre-wrap}h1,h2{line-height:1.2}label{display:inline-block;margin-right:.5rem}a{color:#154d66}</style></head><body>
+<style>body{margin:0;color:#17353d;background:#f5f6f2;font:16px/1.55 system-ui}main{max-width:58rem;margin:auto;padding:1rem}section{background:white;padding:1rem 1.4rem;margin:1rem 0;border:1px solid #bdcbca;border-radius:.4rem}select,button,textarea{font:inherit;padding:.4rem}textarea{width:95%}output{display:block;margin:.8rem 0;font-weight:600;white-space:pre-wrap}td,th{text-align:left;padding:.35rem .6rem;border-bottom:1px solid #d5dfdd}h1,h2{line-height:1.2}label{display:inline-block;margin-right:.5rem}a{color:#154d66}</style></head><body>
 <main><h1>Open geology analysis</h1><p id="status" role="status">Loading rover measurements…</p>
+<section><h2>Compare Jezero mapped units</h2><label>Oxide <select id="unit-oxide"></select></label>
+<p>Each SuperCam science point is assigned the mapped unit beneath the rover position. The laser target may lie across a contact. Medians use available measurements, including flagged points.</p>
+<table><thead><tr><th>SIM 3464 unit</th><th>Valid points</th><th>Median wt%</th></tr></thead><tbody id="units"></tbody></table></section>
 <section><h2>LIBS oxide associations</h2><label>Instrument <select id="instrument"></select></label><label>Oxide pair <select id="pair"></select></label><output id="chem"></output>
 <p>EIS Toolkit Spearman correlations across science analysis points. Repeated points can represent one target. Compositional closure, flags and geology can influence these associations. Calibration points are excluded.</p></section>
 <section><h2>Zhurong spectral absorptions</h2><label>SWIR target <select id="target"></select></label><output id="band"></output><p>PyGMI upper-hull continuum removal on calibrated reflectance. Depth is 1 − reflectance / continuum. A single minimum is insufficient for mineral identification.</p><a id="source">Published spectral dataset</a></section>

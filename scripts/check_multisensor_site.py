@@ -183,6 +183,8 @@ def browser_checks(executable, base, screenshot_dir=None):
                     page.locator("#rows button").first.click()
                     page.wait_for_function("document.getElementById('preview').textContent.includes('MINERAL')")
                 elif name == "open-geology.html":
+                    page.locator("#unit-oxide").select_option("CaO")
+                    assert page.locator("#units tr").count() > 1
                     page.locator("#instrument").select_option("supercam")
                     assert "paired measurements" in page.locator("#chem").inner_text()
                     page.locator("#target").select_option(index=1)

@@ -1,5 +1,6 @@
 """Build reproducible spectral and geochemical evidence for the static site."""
 import json
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -52,4 +53,6 @@ def spectral():
 
 if __name__ == "__main__":
     evidence = dict(chemistry={k: chemistry(k) for k in ("chemcam", "supercam")}, swir=spectral())
+    evidence["jezero"] = json.loads(subprocess.check_output(["node", Path(__file__).with_name("jezero.cjs")]))
+    assert sum(group["points"] for group in evidence["jezero"].values()) == evidence["chemistry"]["supercam"]["points"]
     OUTPUT.write_text(json.dumps(evidence, indent=2, allow_nan=False) + "\n")
