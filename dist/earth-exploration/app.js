@@ -32,14 +32,14 @@ function link(text, url) {
 }
 function describe(f) {
   const p=f.properties||{};
-  return String(p.NAME || p.UNITNAME_P || p.DIKE_TYPE || p.COMPANY_HOLE_IDENT || p.WORK_TYPE || p.FEATURE || p.name || p.target || p.id || p.OBJECTID || 'Observation');
+  return String(p.NAME || p.UNITNAME_P || p.DIKE_TYPE || p.COMPANY_HOLE_IDENT || p.WORK_TYPE || p.FEATURE || p.name || p.target || p.sample_id || p.Sample_ID || p.id || p.OBJECTID || 'Observation');
 }
-function addLayer(name, features, source, category, visible=true) {
+function addLayer(name, features, source, category, visible=true, imported=false) {
   const color=colors[name]||'#168479';
   const layer=L.geoJSON(features,{style:f=>({color:name==='Bedrock'?'#88937f':color,fillColor:name==='Bedrock'?(rockColors[f.properties?.UNITNAME_P]||color):color,weight:f.geometry.type.includes('Polygon')?.7:1.7,fillOpacity:name==='Bedrock'?.82:.05}),
     pointToLayer:(_,ll)=>L.circleMarker(ll,{radius:name==='Drill collars'?2.4:5.5,color:name==='Occurrences'?'#694113':color,fillColor:color,weight:1,fillOpacity:.84}),
     onEachFeature:(f,l)=>l.bindTooltip(node('span',describe(f)))});
-  const g={name,features,source,category,layer,active:true};groups.push(g);
+  const g={name,features,source,category,layer,imported,active:true};groups.push(g);
   if(visible) layer.addTo(map);
   const wrap=node('label',''); wrap.className='layer';
   const check=document.createElement('input');check.type='checkbox';check.checked=visible;
@@ -92,6 +92,7 @@ async function interpret(){
   const rev=++revision,radius=Number($('radius').value);
   $('export').disabled=true;
   $('save-site').disabled=true;
+  FieldPanel.loading();
   brief={};register=[];renderRows();
   $('site-facts').replaceChildren();$('distribution').replaceChildren();$('brief').replaceChildren();$('guided').replaceChildren();
   $('site-status').textContent='Retrieving evidence for this location…';
@@ -108,8 +109,9 @@ async function interpret(){
   for(const g of groups) for(const [i,f] of g.features.entries()){
     const km=distance(f.geometry,selected);if(km>radius)continue;
     const p=f.properties||{};
-    records.push({layer:g.name,category:g.category,id:String(p.MDI_IDENT??p.HOLE_IDENT??p.TECH_ID??p.OBJECTID??p.id??f.id??i+1),
-      name:describe(f),km,source:g.source,url:safeURL(p.INFO_LINK)||safeURL(g.source),attributes:p});
+    records.push({layer:g.name,category:g.category,id:String(p.MDI_IDENT??p.HOLE_IDENT??p.TECH_ID??p.OBJECTID??p.id??p.sample_id??p.sample_ID??p.Sample_ID??f.id??i+1),
+      name:describe(f),km,source:g.source,url:safeURL(p.INFO_LINK)||safeURL(p.source_url)||safeURL(g.source),
+      imported:g.imported,geometryType:f.geometry.type,coordinates:f.geometry.type==='Point'?f.geometry.coordinates.slice(0,2):null,attributes:p});
   }
   records.sort((a,b)=>a.km-b.km||a.layer.localeCompare(b.layer));
   const samples=[];
@@ -158,6 +160,8 @@ async function interpret(){
   $('brief').replaceChildren(...messages.map(m=>node('p',m)),node('small',brief.limitations));
   renderRows();
   explain();
+  FieldPanel.setSite(brief);
+  return brief;
 }
 function validGeometry(g){
   if(!g||!Array.isArray(g.coordinates))return false;
@@ -168,13 +172,12 @@ function validGeometry(g){
   if(one[g.type])return one[g.type](g.coordinates);
   const fn=one[g.type?.slice(5)];return !!fn&&g.type.startsWith('Multi')&&g.coordinates.length>0&&g.coordinates.every(fn);
 }
-async function importFile(file){
-  const category=$('kind').value;
+async function importFile(file,category=$('kind').value){
   if(/\.tiff?$/i.test(file.name)){
     const img=await (await GeoTIFF.fromArrayBuffer(await file.arrayBuffer())).getImage();
     const keys=img.getGeoKeys(),origin=img.getOrigin(),res=img.getResolution();
     if(keys.GeographicTypeGeoKey!==4326||keys.ProjectedCSTypeGeoKey||img.getFileDirectory().ModelTransformation||keys.GTRasterTypeGeoKey===2)throw Error('Use a north-up EPSG:4326 pixel-area GeoTIFF.');
-    const b=img.getBoundingBox();rasters.push({image:img,name:file.name,origin,res});map.fitBounds([[b[1],b[0]],[b[3],b[2]]]);return;
+    const b=img.getBoundingBox();rasters.push({image:img,name:file.name,origin,res});map.fitBounds([[b[1],b[0]],[b[3],b[2]]],{animate:false});return map.getCenter();
   }
   const text=await file.text();
   if(/\.(txt|md)$/i.test(file.name)){reports.push({name:file.name,text});return;}
@@ -188,11 +191,18 @@ async function importFile(file){
   }else{const obj=JSON.parse(text);if(obj.crs&&!/CRS84|4326/.test(JSON.stringify(obj.crs)))throw Error('Convert coordinates to WGS84 first.');
     features=obj.type==='FeatureCollection'?obj.features:obj.type==='Feature'?[obj]:[];}
   if(!features?.length||!features.every(f=>f.type==='Feature'&&validGeometry(f.geometry)))throw Error('Expected WGS84 point, line or polygon features.');
-  const layer=addLayer(file.name,features,file.name,category);map.fitBounds(layer.getBounds(),{maxZoom:14});
+  const layer=addLayer(file.name,features,file.name,category,true,true);
+  map.fitBounds(layer.getBounds(),{maxZoom:14,animate:false});
+  const center=layer.getBounds().getCenter();
+  const nearest=features.filter(f=>f.geometry.type==='Point').reduce((best,f)=>{
+    const km=distance(f.geometry,center);
+    return !best||km<best.km?{km,coordinates:f.geometry.coordinates}:best;
+  },null);
+  return nearest?L.latLng(nearest.coordinates[1],nearest.coordinates[0]):center;
 }
-$('files').onchange=async e=>{for(const f of e.target.files){try{await importFile(f);$('imports').append(node('div','Loaded '+f.name));}
+$('files').onchange=async e=>{await provinceReady;let focus;for(const f of e.target.files){try{focus=await importFile(f)||focus;$('imports').append(node('div','Loaded '+f.name));}
   catch(err){$('imports').append(node('div',f.name+' — '+err.message));}}
-  e.target.value='';selected=map.getCenter();await interpret();};
+  e.target.value='';selected=focus||selected||map.getCenter();await interpret();};
 $('search').oninput=renderRows;$('radius').onchange=interpret;
 $('reset').onclick=()=>{map.fitBounds([[48.44,-81.30],[48.52,-81.16]]);selected={lat:48.48,lng:-81.23};interpret();};
 map.on('click',e=>{const ll=e.latlng.wrap();selectSite(ll.lat,ll.lng,map.getZoom()<9?11:null);});
@@ -205,7 +215,49 @@ function selectSite(lat,lng,zoom){
 }
 $('extent').onclick=()=>province.overview();
 $('export').disabled=true;$('save-site').disabled=true;
-province.start().catch(err=>{$('summary').textContent='Province inventory unavailable: '+err.message;});
+const provinceReady=province.start().catch(err=>{$('summary').textContent='Province inventory unavailable: '+err.message;});
+const marathonSource='https://geochem.nrcan.gc.ca/cdogs/content/svy_ext/svy210215_e.ext.htm';
+$('field-example-source').href=marathonSource;
+$('field-example-source').target='_blank';
+$('field-example-source').rel='noopener';
+let exampleLayer;
+$('field-example').onclick=async () => {
+  const button=$('field-example'), message=$('field-message');
+  button.disabled=true;
+  try {
+    await provinceReady;
+    if(!exampleLayer){
+      const name='marathon-lake-sediment.csv';
+      const response=await fetch('examples/'+name);
+      if(!response.ok)throw Error('Could not retrieve the Marathon survey samples.');
+      await importFile(new File([await response.blob()],name),'Geochemistry');
+      exampleLayer=groups.at(-1);
+    }
+    selected={lat:48.8,lng:-86.375};
+    $('radius').value='3';
+    map.fitBounds(L.latLng(selected.lat,selected.lng).toBounds(6500),{animate:false});
+    const site=await interpret();
+    if(!site)return;
+    const hasOtherSamples=groups.some(group=>group!==exampleLayer && group.imported &&
+      ['Geochemistry','Field observations'].includes(group.category) &&
+      group.features.some(f=>distance(f.geometry,selected)<=3));
+    if(hasOtherSamples){
+      message.textContent='The Marathon area also contains your imported measurements. Choose the column, unit and threshold for the combined evidence below.';
+      return;
+    }
+    FieldPanel.applyPreset({
+      siteName:'Marathon area · lake-sediment zinc',commodity:'Zinc',column:'Zn_ppm',unit:'ppm',threshold:188,
+      thresholdBasis:'The Geological Survey of Canada reports 188 ppm as the 75th percentile for zinc across 82 analyses from the Marathon lake-sediment survey (package 435, suite 455, method 2181). This reconnaissance benchmark includes repeat analyses and observations from the selected area.',
+      fieldNotes:[
+        'Start with the catchment of sample 871050 (296 ppm Zn). Review the original field sheet for sample 871044 (302 ppm Zn): it carries a contamination code, Cp, whose meaning is unresolved. Leave that sample out of the decision until the field history or independent sampling resolves it.',
+        'Check inflows, drainage divides and glacial transport directions before choosing follow-up stations. Collect comparable lake sediment using the same size fraction, include duplicates and blanks, and sample reference catchments. Compare the repeat results with regional background before escalating to bedrock work.',
+        'For comparison, the highest copper result among these seven samples is 128 ppm, below the published survey 75th percentile of 137 ppm. The immediate follow-up rationale is specific to zinc.'
+      ]
+    });
+  } catch(error) {
+    message.textContent='Public example unavailable. '+error.message;
+  } finally {button.disabled=false;}
+};
 if(location.hostname==='127.0.0.1'){
   $('ask').hidden=false;
   $('ask').onsubmit=async e=>{e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;
