@@ -1,5 +1,9 @@
 # Mars LIBS Explorer
 
+## Earth mining exploration
+
+[Open Field Atlas](https://manu-coder-space.github.io/mars-libs-explorer/earth-exploration/) to interpret terrestrial geology, drill collars, occurrences, project measurements and survey footprints. [Data imports and local AI](scripts/earth_exploration/README.md).
+
 ## Mar-to-gis geological workspace
 
 Open **[Mar-to-gis](https://manu-coder-space.github.io/mars-libs-explorer/Mar-to-gis/)** for published geological units, contacts and structural landforms overlaid with rover chemistry and spectroscopy. Area selection, Mars distances, unit summaries, chemical plots, mapped-orientation roses and portable workspace exports are included. Read [MAR_TO_GIS.md](MAR_TO_GIS.md) for sources and scientific limits.
