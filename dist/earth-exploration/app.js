@@ -2,6 +2,22 @@
 const $ = id => document.getElementById(id);
 const node = (tag, text) => Object.assign(document.createElement(tag), {textContent:text});
 const colors = {'Bedrock':'#b8a294','Assessment footprints':'#81968b','Dikes':'#854b76','Faults':'#aa553e','Drill collars':'#447694','Occurrences':'#d28118'};
+const rockColors = {
+  'Felsic to intermediate metavolcanic rocks':'#eac594',
+  'Mafic to intermediate metavolcanic rocks':'#97b99c',
+  'Metasedimentary rocks':'#d6c7a8',
+  'Mafic to ultramafic metavolcanic rocks':'#79aa97',
+  'Foliated tonalite suite':'#deb2ac',
+  'Mafic and ultramafic rocks':'#9dadc3',
+  'Coarse clastic metasedimentary rocks':'#d9b18e'
+};
+for(const [unit,color] of Object.entries(rockColors)){
+  const label=node('div',unit),chip=node('i','');
+  chip.style.background=color;label.prepend(chip);$('lithologies').append(label);
+}
+$('import-trigger').onkeydown=e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();$('files').click();}
+};
 const map = L.map('map',{preferCanvas:true}).fitBounds([[48.44,-81.30],[48.52,-81.16]]);
 map.attributionControl.addAttribution('Ontario Geological Survey');
 L.control.scale({imperial:false}).addTo(map);
@@ -20,15 +36,15 @@ function describe(f) {
 }
 function addLayer(name, features, source, category, visible=true) {
   const color=colors[name]||'#168479';
-  const layer=L.geoJSON(features,{style:f=>({color,weight:f.geometry.type.includes('Polygon')?1:2,fillOpacity:name==='Bedrock'?.31:.05}),
-    pointToLayer:(_,ll)=>L.circleMarker(ll,{radius:name==='Drill collars'?3:5,color,weight:1,fillOpacity:.83}),
+  const layer=L.geoJSON(features,{style:f=>({color:name==='Bedrock'?'#88937f':color,fillColor:name==='Bedrock'?(rockColors[f.properties?.UNITNAME_P]||color):color,weight:f.geometry.type.includes('Polygon')?.7:1.7,fillOpacity:name==='Bedrock'?.82:.05}),
+    pointToLayer:(_,ll)=>L.circleMarker(ll,{radius:name==='Drill collars'?2.4:5.5,color:name==='Occurrences'?'#694113':color,fillColor:color,weight:1,fillOpacity:.84}),
     onEachFeature:(f,l)=>l.bindTooltip(node('span',describe(f)))});
   const g={name,features,source,category,layer,active:true};groups.push(g);
   if(visible) layer.addTo(map);
   const wrap=node('label',''); wrap.className='layer';
   const check=document.createElement('input');check.type='checkbox';check.checked=visible;
   const dot=node('span','');dot.className='swatch';dot.style.background=color;
-  wrap.append(check,dot,node('span',name+' ('+features.length+')'));$('layers').append(wrap);
+  wrap.append(check,dot,node('span',name),node('small',features.length.toLocaleString()));$('layers').append(wrap);
   check.onchange=()=>{if(check.checked)layer.addTo(map);else map.removeLayer(layer);};
   return layer;
 }
@@ -64,7 +80,9 @@ function renderRows(){
   const hits=register.filter(r=>JSON.stringify(r).toLowerCase().includes(term));
   $('count').textContent=hits.length+' matching records · showing '+Math.min(100,hits.length);
   const rows=hits.slice(0,100).map(r=>{const row=document.createElement('tr');
-    row.insertCell().textContent=r.layer;row.insertCell().textContent=r.name+' · '+r.id;
+    const label=node('span',r.layer);label.className='record-type';label.style.borderColor=colors[r.layer]||'#168479';row.insertCell().append(label);
+    const inspect=node('button',r.name),identifier=node('small',r.id);
+    inspect.className='record-open';identifier.className='record-id';inspect.onclick=()=>showRecord(r);row.insertCell().append(inspect,identifier);
     row.insertCell().textContent=r.km.toFixed(2)+' km';row.insertCell().append(link(r.url?'View source':r.source,r.url));return row;});
   $('rows').replaceChildren(...rows);
 }
@@ -113,6 +131,18 @@ async function interpret(){
       if(values.length)messages.push(layer.category+' · '+nearest.name+' ('+nearest.id+'): '+values.map(([k,v])=>k+' = '+v).join(', ')+'.');
     }
   }
+  const facts = [['Mapped bedrock',units.join('; ')||'No unit at point'],
+    ['Nearest occurrence',occurrence?occurrence.name+' · '+occurrence.km.toFixed(2)+' km':'None within radius']];
+  $('site-facts').replaceChildren(...facts.map(([title,value])=>{
+    const el=node('div','');el.append(node('small',title),node('strong',value));return el;
+  }));
+  const peak=Math.max(1,...Object.values(counts));
+  $('distribution').replaceChildren(...Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([name,n])=>{
+    const item=node('div',''),head=node('div',''),track=node('div',''),bar=node('i','');
+    item.className='stat';head.append(node('span',name),node('b',n.toLocaleString()));track.className='track';
+    bar.style.width=100*n/peak+'%';bar.style.background=colors[name]||'#168479';track.append(bar);item.append(head,track);return item;
+  }));
+  if(!records.length)$('distribution').textContent='No records within this radius.';
   $('brief').replaceChildren(...messages.map(m=>node('p',m)),node('small',brief.limitations));
   renderRows();
   explain();
@@ -262,3 +292,12 @@ $('model-download').onclick=()=>{
   const u=URL.createObjectURL(new Blob([JSON.stringify(lastModel,null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=u;a.download='earth-model-validation.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
 };
+
+function showRecord(record){
+  $('record-name').textContent=record.name;
+  $('record-summary').textContent=record.layer+' · '+record.id+' · '+record.km.toFixed(2)+' km';
+  const fields=Object.entries(record.attributes).filter(([k,v])=>v!=null&&String(v).trim()&&k!=='INFO_LINK');
+  $('record-attributes').replaceChildren(...fields.flatMap(([k,v])=>[node('dt',k.replaceAll('_',' ')),node('dd',typeof v==='object'?JSON.stringify(v):String(v))]));
+  $('record-source').replaceChildren(link(record.url?'Open original source':record.source,record.url));
+  $('record-dialog').showModal();
+}
