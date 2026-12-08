@@ -11,14 +11,14 @@
     "organic_candidate": 2,
     "luminescence_unresolved": 1
   },
-  "raman_archive_rows": 1536,
-  "raman_calibration_rows_excluded": 251,
-  "raman_science_products": 1285,
-  "raman_science_spectra": 1285,
-  "raman_acquisition_groups": 166,
-  "raman_located_groups": 166,
+  "raman_archive_rows": 1655,
+  "raman_calibration_rows_excluded": 262,
+  "raman_science_products": 1393,
+  "raman_science_spectra": 1393,
+  "raman_acquisition_groups": 180,
+  "raman_located_groups": 180,
   "raman_sol_min": 57,
-  "raman_sol_max": 1854,
+  "raman_sol_max": 1978,
   "calibration_source_rows_excluded": [
     23,
     68,
@@ -270,9 +270,20 @@
     60434,
     60435,
     64045,
-    64047
+    64047,
+    67103,
+    67105,
+    67106,
+    67108,
+    67109,
+    67929,
+    67930,
+    68906,
+    68908,
+    68909,
+    68911
   ],
-  "unique_acquisition_ids": 166,
+  "unique_acquisition_ids": 180,
   "unique_curated_ids": 18,
   "sherloc_label_count": 27,
   "sherloc_labels": [
@@ -547,7 +558,7 @@
       "is_calibration": false
     }
   ],
-  "output_sha256": "743cfb0253b907246316432ac44cb45e54677fe37196a0da9b4796c07e36f5d6",
-  "output_bytes": 664788,
+  "output_sha256": "1ddd2a77df954152db99df6f6644f875226b6dd1f1e7ad73153e4bd1bdc73a20",
+  "output_bytes": 717748,
   "all_finite_coordinates": true
 }

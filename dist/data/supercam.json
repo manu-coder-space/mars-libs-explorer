@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "mission": "Perseverance",
   "instrument": "SuperCam",
-  "generated_at_utc": "2026-12-05T13:59:29+00:00",
-  "archive_version": "16.0",
+  "generated_at_utc": "2026-12-08T23:54:07+00:00",
+  "archive_version": "17.0",
   "oxides": [
     "SiO2",
     "TiO2",
@@ -19,33 +19,33 @@
     "distance_m": "m"
   },
   "summary": {
-    "source_rows": 12130,
+    "source_rows": 13173,
     "exact_duplicate_source_rows_collapsed": 9,
-    "points": 12121,
-    "science_points": 11600,
-    "calibration_points": 521,
-    "geolocated_points": 12121,
-    "geolocated_science_points": 11600,
-    "target_sequences": 1352,
+    "points": 13164,
+    "science_points": 12614,
+    "calibration_points": 550,
+    "geolocated_points": 13164,
+    "geolocated_science_points": 12614,
+    "target_sequences": 1463,
     "sol_min": 12,
-    "sol_max": 1859,
+    "sol_max": 1978,
     "rmi_targets": 3,
     "rmi_points_with_composition": 20,
     "rmi_annotation_points": 21,
     "metadata_joins": {
       "exact_sol_sequence_sclk_fraction_point; target_filename_alias": 10,
-      "exact_normalized_cdr_product_id": 12111
+      "exact_normalized_cdr_product_id": 13154
     },
     "location_sources": {
-      "places_telemetry": 3194,
-      "places_best_interp": 8927
+      "places_telemetry": 3323,
+      "places_best_interp": 9841
     },
     "quality_flag_counts": {
-      "oxide_total_outside_80_120_review_band": 1206,
-      "calibration_target": 521,
-      "archive_comment": 1649,
-      "outside_training_range": 3902,
-      "archive_saturation_flag": 76,
+      "oxide_total_outside_80_120_review_band": 1300,
+      "calibration_target": 550,
+      "archive_comment": 1727,
+      "outside_training_range": 4192,
+      "archive_saturation_flag": 79,
       "archive_delivery_status_conflict": 6
     },
     "max_absolute_total_sum_difference_wt_pct": 1.4210854715202004e-14
@@ -142,120 +142,120 @@
       "id": "supercam_moc",
       "url": "https://pds-geosciences.wustl.edu/m2020/urn-nasa-pds-mars2020_supercam/data_derived_spectra/supercam_libs_moc.csv",
       "file": "raw/supercam_libs_moc.csv",
-      "bytes": 1998652,
-      "sha256": "fea407d53b7aaaeba44142e8a12c24a631b91dc733d166b175b922b5e1ddbcc2",
-      "retrieved_at_utc": "2026-12-05T13:59:17+00:00",
-      "http_last_modified": "Tue, 21 Jul 2026 19:50:59 GMT",
-      "http_etag": "\"7e5cc404a19dd1:0\"",
-      "last_checked_at_utc": "2026-12-05T13:59:17+00:00"
+      "bytes": 2170535,
+      "sha256": "0836978d68b229a8720587759ae22d83e56b835c6a95304da9c10ea082a9c003",
+      "retrieved_at_utc": "2026-12-08T23:54:00+00:00",
+      "http_last_modified": "Sun, 22 Nov 2026 16:13:28 GMT",
+      "http_etag": "\"486aad689c7add1:0\"",
+      "last_checked_at_utc": "2026-12-08T23:54:00+00:00"
     },
     {
       "id": "supercam_moc_label",
       "url": "https://pds-geosciences.wustl.edu/m2020/urn-nasa-pds-mars2020_supercam/data_derived_spectra/supercam_libs_moc.xml",
       "file": "raw/supercam_libs_moc.xml",
-      "bytes": 14764,
-      "sha256": "2ec4433e1f382be3d355442b68ae5209df8f5fffc75552c4f6d7cda5414d1966",
-      "retrieved_at_utc": "2026-12-05T13:59:17+00:00",
-      "http_last_modified": "Tue, 21 Jul 2026 19:50:59 GMT",
-      "http_etag": "\"1e20cb404a19dd1:0\"",
-      "last_checked_at_utc": "2026-12-05T13:59:17+00:00",
-      "version": "16.0",
+      "bytes": 15004,
+      "sha256": "6c453f8b9facbd4f5bfc7ce703a8872f5dfa4b46a50e544645efb9bbeece14aa",
+      "retrieved_at_utc": "2026-12-08T23:54:00+00:00",
+      "http_last_modified": "Sun, 22 Nov 2026 16:13:28 GMT",
+      "http_etag": "\"7674ac689c7add1:0\"",
+      "last_checked_at_utc": "2026-12-08T23:54:00+00:00",
+      "version": "17.0",
       "logical_identifier": "urn:nasa:pds:mars2020_supercam:data_derived_spectra:supercam_libs_moc"
     },
     {
       "id": "supercam_masterlist",
       "url": "https://pds-geosciences.wustl.edu/m2020/urn-nasa-pds-mars2020_supercam/data_observation_log/m2020_scam_masterlist.csv",
       "file": "raw/m2020_scam_masterlist.csv",
-      "bytes": 32739166,
-      "sha256": "e8b92dff90e18d008955c63911e34b3993c31983ada4cf1ae74157fb334a6751",
-      "retrieved_at_utc": "2026-12-05T13:59:18+00:00",
-      "http_last_modified": "Tue, 21 Jul 2026 19:50:59 GMT",
-      "http_etag": "\"7c81ca404a19dd1:0\"",
-      "last_checked_at_utc": "2026-12-05T13:59:18+00:00"
+      "bytes": 35342738,
+      "sha256": "c112abe20a04a81938b7f9d075afe955bf46ac4f5521c04063f4b5849d5084b2",
+      "retrieved_at_utc": "2026-12-08T23:54:00+00:00",
+      "http_last_modified": "Sun, 22 Nov 2026 16:13:28 GMT",
+      "http_etag": "\"b23aa689c7add1:0\"",
+      "last_checked_at_utc": "2026-12-08T23:54:00+00:00"
     },
     {
       "id": "supercam_masterlist_label",
       "url": "https://pds-geosciences.wustl.edu/m2020/urn-nasa-pds-mars2020_supercam/data_observation_log/m2020_scam_masterlist.xml",
       "file": "raw/m2020_scam_masterlist.xml",
-      "bytes": 27903,
-      "sha256": "3c55767c616115482b29f33a2c05a035d3c0e09064f14ec0f046482cfdf084ac",
-      "retrieved_at_utc": "2026-12-05T13:59:18+00:00",
-      "http_last_modified": "Tue, 21 Jul 2026 19:50:59 GMT",
-      "http_etag": "\"e67cab404a19dd1:0\"",
-      "last_checked_at_utc": "2026-12-05T13:59:18+00:00",
-      "version": "16.0",
+      "bytes": 28131,
+      "sha256": "47639199fb8f0e9639f8f7e688e863ca20dbc6d179c3e02786f86644ff251149",
+      "retrieved_at_utc": "2026-12-08T23:54:01+00:00",
+      "http_last_modified": "Sun, 22 Nov 2026 16:13:27 GMT",
+      "http_etag": "\"a69f42689c7add1:0\"",
+      "last_checked_at_utc": "2026-12-08T23:54:01+00:00",
+      "version": "17.0",
       "logical_identifier": "urn:nasa:pds:mars2020_supercam:data_observation_log:m2020_scam_masterlist"
     },
     {
       "id": "places_best_interp",
       "url": "https://pds-geosciences.wustl.edu/m2020/urn-nasa-pds-mars2020_rover_places/data_localizations/best_interp.csv",
       "file": "raw/best_interp.csv",
-      "bytes": 8684070,
-      "sha256": "58fbc62f2676195a00b40b2da53a797a70284a8d2344b288c999d325b7ccb4cc",
-      "retrieved_at_utc": "2026-12-05T13:59:19+00:00",
-      "http_last_modified": "Thu, 30 Jul 2026 23:55:30 GMT",
-      "http_etag": "\"085bbe67e20dd1:0\"",
-      "last_checked_at_utc": "2026-12-05T13:59:19+00:00"
+      "bytes": 9162090,
+      "sha256": "56553bbcf7e3a8aadaa07d7cff7fa574103380f0bd130841ef9bfa7d1e5d2d2e",
+      "retrieved_at_utc": "2026-12-08T23:54:01+00:00",
+      "http_last_modified": "Tue, 17 Nov 2026 19:59:57 GMT",
+      "http_etag": "\"805c3f38ce76dd1:0\"",
+      "last_checked_at_utc": "2026-12-08T23:54:01+00:00"
     },
     {
       "id": "places_best_interp_label",
       "url": "https://pds-geosciences.wustl.edu/m2020/urn-nasa-pds-mars2020_rover_places/data_localizations/best_interp.csv.xml",
       "file": "raw/best_interp.csv.xml",
       "bytes": 15890,
-      "sha256": "03a382042c73d7a7eaced1c32f64108ed42c07f2139bbcc815cb4ab882eac70b",
-      "retrieved_at_utc": "2026-12-05T13:59:20+00:00",
-      "http_last_modified": "Thu, 30 Jul 2026 23:55:31 GMT",
-      "http_etag": "\"801b54e77e20dd1:0\"",
-      "last_checked_at_utc": "2026-12-05T13:59:20+00:00",
-      "version": "16.0",
+      "sha256": "cdbcaf61d124805cdc7eb6ca6c756be5c5ca4c03fd3edaaa5521bd7be33ca8eb",
+      "retrieved_at_utc": "2026-12-08T23:54:01+00:00",
+      "http_last_modified": "Tue, 17 Nov 2026 19:59:57 GMT",
+      "http_etag": "\"805c3f38ce76dd1:0\"",
+      "last_checked_at_utc": "2026-12-08T23:54:01+00:00",
+      "version": "17.0",
       "logical_identifier": "urn:nasa:pds:mars2020_rover_places:data_localizations:best_interp.csv"
     },
     {
       "id": "places_best_tactical",
       "url": "https://pds-geosciences.wustl.edu/m2020/urn-nasa-pds-mars2020_rover_places/data_localizations/best_tactical.csv",
       "file": "raw/best_tactical.csv",
-      "bytes": 171404,
-      "sha256": "9da19e4f70287fe0d33ba716ff2169c10447c30c7a048583f730e4155226cde9",
-      "retrieved_at_utc": "2026-12-05T13:59:20+00:00",
-      "http_last_modified": "Thu, 30 Jul 2026 23:55:32 GMT",
-      "http_etag": "\"0b2ece77e20dd1:0\"",
-      "last_checked_at_utc": "2026-12-05T13:59:20+00:00"
+      "bytes": 178921,
+      "sha256": "d5c4b50140942b4dfce936c212a1b153b88677fa3c9fe1423231cd7e1ae73115",
+      "retrieved_at_utc": "2026-12-08T23:54:01+00:00",
+      "http_last_modified": "Tue, 17 Nov 2026 19:59:59 GMT",
+      "http_etag": "\"80897039ce76dd1:0\"",
+      "last_checked_at_utc": "2026-12-08T23:54:01+00:00"
     },
     {
       "id": "places_best_tactical_label",
       "url": "https://pds-geosciences.wustl.edu/m2020/urn-nasa-pds-mars2020_rover_places/data_localizations/best_tactical.csv.xml",
       "file": "raw/best_tactical.csv.xml",
       "bytes": 15898,
-      "sha256": "777074bc03a3f06be8241b85cd4448cbdac5bff4dfecc443de6757152d22ac79",
-      "retrieved_at_utc": "2026-12-05T13:59:20+00:00",
-      "http_last_modified": "Thu, 30 Jul 2026 23:55:32 GMT",
-      "http_etag": "\"0b2ece77e20dd1:0\"",
-      "last_checked_at_utc": "2026-12-05T13:59:20+00:00",
-      "version": "16.0",
+      "sha256": "443ba08837938130efeb20df8d75c5b745a79808c35afbb7f5ae4aef7e7a4388",
+      "retrieved_at_utc": "2026-12-08T23:54:01+00:00",
+      "http_last_modified": "Tue, 17 Nov 2026 19:59:59 GMT",
+      "http_etag": "\"80897039ce76dd1:0\"",
+      "last_checked_at_utc": "2026-12-08T23:54:01+00:00",
+      "version": "17.0",
       "logical_identifier": "urn:nasa:pds:mars2020_rover_places:data_localizations:best_tactical.csv"
     },
     {
       "id": "places_telemetry",
       "url": "https://pds-geosciences.wustl.edu/m2020/urn-nasa-pds-mars2020_rover_places/data_localizations/telemetry.csv",
       "file": "raw/telemetry.csv",
-      "bytes": 16105886,
-      "sha256": "8ac01f021f584273a6ce5025b53e79b53c8e9ea128523eb58a2576dececf84ca",
-      "retrieved_at_utc": "2026-12-05T13:59:21+00:00",
-      "http_last_modified": "Thu, 30 Jul 2026 23:55:34 GMT",
-      "http_etag": "\"0df1de97e20dd1:0\"",
-      "last_checked_at_utc": "2026-12-05T13:59:21+00:00"
+      "bytes": 17001493,
+      "sha256": "61b0963535816e00b5e708e15fb0bfdb5208e57c967b837de257ad767ae371c5",
+      "retrieved_at_utc": "2026-12-08T23:54:01+00:00",
+      "http_last_modified": "Tue, 17 Nov 2026 20:00:01 GMT",
+      "http_etag": "\"80b6a13ace76dd1:0\"",
+      "last_checked_at_utc": "2026-12-08T23:54:01+00:00"
     },
     {
       "id": "places_telemetry_label",
       "url": "https://pds-geosciences.wustl.edu/m2020/urn-nasa-pds-mars2020_rover_places/data_localizations/telemetry.csv.xml",
       "file": "raw/telemetry.csv.xml",
       "bytes": 15880,
-      "sha256": "f73ed4f2782613a6a3ffba2b6f3140c6897f371caa49264a26b4864c0e96b527",
-      "retrieved_at_utc": "2026-12-05T13:59:21+00:00",
-      "http_last_modified": "Thu, 30 Jul 2026 23:55:34 GMT",
-      "http_etag": "\"0df1de97e20dd1:0\"",
-      "last_checked_at_utc": "2026-12-05T13:59:21+00:00",
-      "version": "16.0",
+      "sha256": "ab53112044ced47e646d709e63283d9922d11e289642d33262a4bc6b9efa092f",
+      "retrieved_at_utc": "2026-12-08T23:54:01+00:00",
+      "http_last_modified": "Tue, 17 Nov 2026 20:00:01 GMT",
+      "http_etag": "\"80b6a13ace76dd1:0\"",
+      "last_checked_at_utc": "2026-12-08T23:54:01+00:00",
+      "version": "17.0",
       "logical_identifier": "urn:nasa:pds:mars2020_rover_places:data_localizations:telemetry.csv"
     },
     {
@@ -264,10 +264,10 @@
       "file": "raw/ascam_sol0015_scam15218_mos_fr08_aft_rgb_l___tselhchee____________p02.png",
       "bytes": 8907637,
       "sha256": "3ea837f1a2b31cae18517556291108999cd8fba7aab0196fa3cfed9704d8f27d",
-      "retrieved_at_utc": "2026-12-05T13:59:24+00:00",
+      "retrieved_at_utc": "2026-12-08T23:54:04+00:00",
       "http_last_modified": "Wed, 21 Jun 2023 22:04:11 GMT",
       "http_etag": "\"dcf05e4f8ca4d91:0\"",
-      "last_checked_at_utc": "2026-12-05T13:59:24+00:00"
+      "last_checked_at_utc": "2026-12-08T23:54:04+00:00"
     },
     {
       "id": "supercam-rmi-tselhchee-0015-label",
@@ -275,10 +275,10 @@
       "file": "raw/ascam_sol0015_scam15218_mos_fr08_aft_rgb_l___tselhchee____________p02.xml",
       "bytes": 3468,
       "sha256": "f4c1db207e50bad68b733846a2c2e0c0381b6745bb436460ed74aeb75d1c8807",
-      "retrieved_at_utc": "2026-12-05T13:59:24+00:00",
+      "retrieved_at_utc": "2026-12-08T23:54:04+00:00",
       "http_last_modified": "Wed, 21 Jun 2023 22:04:11 GMT",
       "http_etag": "\"186a594f8ca4d91:0\"",
-      "last_checked_at_utc": "2026-12-05T13:59:24+00:00",
+      "last_checked_at_utc": "2026-12-08T23:54:04+00:00",
       "version": "2.0",
       "logical_identifier": "urn:nasa:pds:mars2020_supercam:data_special_rmi:ascam_sol0015_scam15218_mos_fr08_aft_rgb_l___tselhchee____________p"
     },
@@ -288,10 +288,10 @@
       "file": "raw/ascam_sol0028_scam01028_mos_fr08_aft_rgb_lri_iina_________________p01.png",
       "bytes": 8265487,
       "sha256": "c81bcb2b0fcaa55ab49f80b1eeb14263d15dd9ca1a7a15aa90fef39a7f13e48d",
-      "retrieved_at_utc": "2026-12-05T13:59:27+00:00",
+      "retrieved_at_utc": "2026-12-08T23:54:05+00:00",
       "http_last_modified": "Wed, 02 Mar 2022 03:19:29 GMT",
       "http_etag": "\"14b3da53e42dd81:0\"",
-      "last_checked_at_utc": "2026-12-05T13:59:27+00:00"
+      "last_checked_at_utc": "2026-12-08T23:54:05+00:00"
     },
     {
       "id": "supercam-rmi-iina-0028-label",
@@ -299,10 +299,10 @@
       "file": "raw/ascam_sol0028_scam01028_mos_fr08_aft_rgb_lri_iina_________________p01.xml",
       "bytes": 3215,
       "sha256": "f08c302782e1df19e065962bc67457b9d72bd910214840f484351d5f0690b820",
-      "retrieved_at_utc": "2026-12-05T13:59:27+00:00",
+      "retrieved_at_utc": "2026-12-08T23:54:05+00:00",
       "http_last_modified": "Wed, 02 Mar 2022 03:19:29 GMT",
       "http_etag": "\"cec1e953e42dd81:0\"",
-      "last_checked_at_utc": "2026-12-05T13:59:27+00:00",
+      "last_checked_at_utc": "2026-12-08T23:54:05+00:00",
       "version": "2.0",
       "logical_identifier": "urn:nasa:pds:mars2020_supercam:data_special_rmi:ascam_sol0028_scam01028_mos_fr08_aft_rgb_lri_iina_________________p"
     },
@@ -312,10 +312,10 @@
       "file": "raw/ascam_sol0012_scam15210_mos_fr08_aft_rgb_l_______________________p01.png",
       "bytes": 4689068,
       "sha256": "0da8fdc508e79cd661565e6beedd22176a18044971e522db99ee15f21323bfd9",
-      "retrieved_at_utc": "2026-12-05T13:59:28+00:00",
+      "retrieved_at_utc": "2026-12-08T23:54:06+00:00",
       "http_last_modified": "Sun, 01 Aug 2021 20:54:31 GMT",
       "http_etag": "\"178406d1787d71:0\"",
-      "last_checked_at_utc": "2026-12-05T13:59:28+00:00"
+      "last_checked_at_utc": "2026-12-08T23:54:06+00:00"
     },
     {
       "id": "supercam-rmi-maaz-0012-label",
@@ -323,10 +323,10 @@
       "file": "raw/ascam_sol0012_scam15210_mos_fr08_aft_rgb_l_______________________p01.xml",
       "bytes": 2804,
       "sha256": "0e2692046af7b8fe12f988d6f5d7f25f2c799861fcdc3180768476707d9b8799",
-      "retrieved_at_utc": "2026-12-05T13:59:28+00:00",
+      "retrieved_at_utc": "2026-12-08T23:54:06+00:00",
       "http_last_modified": "Fri, 14 Nov 2025 07:15:35 GMT",
       "http_etag": "\"6830e9783655dc1:0\"",
-      "last_checked_at_utc": "2026-12-05T13:59:28+00:00",
+      "last_checked_at_utc": "2026-12-08T23:54:06+00:00",
       "version": "1.2",
       "logical_identifier": "urn:nasa:pds:mars2020_supercam:data_special_rmi:ascam_sol0012_scam15210_mos_fr08_aft_rgb_l_______________________p"
     }
@@ -578,7 +578,7 @@
     "data/supercam/traverse-007.json",
     "data/supercam/traverse-008.json"
   ],
-  "traverse_point_count": 35939,
+  "traverse_point_count": 37840,
   "point_files": [
     "data/supercam/points-001.json",
     "data/supercam/points-002.json",
@@ -587,43 +587,43 @@
     "data/supercam/points-005.json"
   ],
   "packaging": {
-    "source_data_sha256": "8ef84480d50ba9d0c6111a6b2805e1110f0f51411c1f0ffc748d8cd29803abf1",
-    "point_count": 12121,
+    "source_data_sha256": "5bb14b7e063be5d1434f666dc70496c918912d02e8bb2e0cd45dd3ef75be53f2",
+    "point_count": 13164,
     "chunks": [
       {
         "file": "data/supercam/points-001.json",
         "point_count": 3034,
-        "sha256": "6bc8f675d09dbbdedc2d277b460189ea19dca754bd1b3e61e8e83d34a04eeb0b",
+        "sha256": "f8962a38cd587bb69d6bbb24da25cc96fb68978e0439394804f340cce81480df",
         "bytes": 5998436,
-        "gzip_bytes": 365633
+        "gzip_bytes": 365636
       },
       {
         "file": "data/supercam/points-002.json",
         "point_count": 3020,
-        "sha256": "34deab035ca92231d1f0714349d685a847f10d99910d0e87b981a5f3c3ed2c41",
+        "sha256": "84121b951e628c9ec51e0225835024d2f66c1a7fbec73a12420e4ce5ee87a601",
         "bytes": 5999305,
-        "gzip_bytes": 361901
+        "gzip_bytes": 361915
       },
       {
         "file": "data/supercam/points-003.json",
         "point_count": 3023,
-        "sha256": "65d66cf8003692595de72c572e7e3b9d0221e11359dc6116d32d78fbc51f0b8f",
+        "sha256": "308c0287022fb1c8eb85642182b9030dac4b19a5d67adad6f566be212f12dc29",
         "bytes": 5999070,
-        "gzip_bytes": 362339
+        "gzip_bytes": 362325
       },
       {
         "file": "data/supercam/points-004.json",
         "point_count": 3024,
-        "sha256": "23f10c641fa98afc00457029ae901d945a91f8d34ec3e3c74b75aa9ed2879809",
+        "sha256": "09ca0b3675ec6bf4c08ade4ad963953de23cbfd8cba5a8b0637096ac192d5a40",
         "bytes": 5998270,
-        "gzip_bytes": 358506
+        "gzip_bytes": 358502
       },
       {
         "file": "data/supercam/points-005.json",
-        "point_count": 20,
-        "sha256": "e63ca36651fc8331b26fbaae381a1ed7214b9611551277d117c0c3a501992783",
-        "bytes": 39864,
-        "gzip_bytes": 3531
+        "point_count": 1063,
+        "sha256": "5b72566b0b27760d226836316c0b3bc49527669cbbbddadd21d41be7103668cf",
+        "bytes": 2113037,
+        "gzip_bytes": 127083
       }
     ],
     "chemistry_modified": false,

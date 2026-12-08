@@ -18,16 +18,16 @@
   },
   {
     "mission": "supercam",
-    "measurements": 12121,
-    "science_measurements": 11600,
-    "calibration_measurements": 521,
-    "geolocated_science_measurements": 11600,
+    "measurements": 13164,
+    "science_measurements": 12614,
+    "calibration_measurements": 550,
+    "geolocated_science_measurements": 12614,
     "sol_min": 12,
-    "sol_max": 1859,
+    "sol_max": 1978,
     "rmi_images": 3,
     "rmi_matched_spots": 20,
     "rmi_unmatched_spots": 1,
-    "traverse_points": 35939,
+    "traverse_points": 37840,
     "traverse_chunk_sha256": {
       "data/supercam/traverse-001.json": "160c4eb9e3b2c86830cdb2cf3a18be54809463c9a5a5a6d9342d44fae324dc02",
       "data/supercam/traverse-002.json": "8f4bdb36bb142bad2e8277b50f920ebc6ee623a04cf7c9b786fec7f36243e3df",
@@ -36,7 +36,7 @@
       "data/supercam/traverse-005.json": "a1a9dd4cd8afaad8a19aa6e853966dd3fe4683bb9aadaefe5812418d349c9de4",
       "data/supercam/traverse-006.json": "b9f4e7d352f0fa1212b85fa95e482bfb981992c340b8073ec71a0f124df2532c",
       "data/supercam/traverse-007.json": "0f43cdccfd888f87be3320c04198d0a166a6d9bf522d0889468da1429f7ff33a",
-      "data/supercam/traverse-008.json": "6fbfe13edc71fe1b25676a3876f18ba2a0a18b46e14a1353eb67371776d98ed4"
+      "data/supercam/traverse-008.json": "baeb38b2b89721bed16781a0fe7dbe9a5badbafd5f16b7876c0302db1b8a3252"
     },
     "checks": "passed"
   }

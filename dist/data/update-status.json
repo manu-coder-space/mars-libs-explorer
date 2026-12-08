@@ -1,13 +1,40 @@
 {
-  "last_checked_at_utc": "2026-12-07T14:22:44+00:00",
-  "last_data_update_at_utc": "2026-12-05T13:59:50+00:00",
-  "last_result": "unchanged",
-  "message": "No new NASA data require ingestion.",
+  "last_checked_at_utc": "2026-12-08T23:53:52+00:00",
+  "last_data_update_at_utc": "2026-12-08T23:54:23+00:00",
+  "last_result": "updated",
+  "message": "New public archive data passed validation.",
   "source_errors": [],
-  "review_required": [],
+  "review_required": [
+    {
+      "id": "perseverance_waypoints",
+      "group": "geography",
+      "kind": "waypoints",
+      "url": "https://mars.nasa.gov/mmgis-maps/M20/Layers/json/M20_waypoints.json",
+      "action": "review_context",
+      "essential": false,
+      "status": "changed",
+      "fingerprint": "6c02507d8cdd9ddb6c06f664ab3e22e5a4db1e6b012df5ec51e18a9aba4ded25",
+      "baseline_fingerprint": "0d4d2c3971b399764dfd3bbbc55d0af34a497a07f28d55dc60a8ed8942c5d7a6",
+      "baseline_origin": "previous_successful_check",
+      "http_not_modified": false
+    },
+    {
+      "id": "sherloc_processed_inventory",
+      "group": "spectroscopy",
+      "kind": "sol_inventory",
+      "url": "https://pds-geosciences.wustl.edu/m2020/urn-nasa-pds-mars2020_sherloc/data_processed/",
+      "action": "review_evidence",
+      "essential": false,
+      "status": "changed",
+      "fingerprint": "3c2e38ad44f40229b52318abfc2e50a995f930118d3e87c614c3db7c2c2e520e",
+      "baseline_fingerprint": "49b855c6d7c00830ccd4131badc43ab1f999e447fb1fe5b0f891c70b36f7dde3",
+      "baseline_origin": "previous_successful_check",
+      "http_not_modified": false
+    }
+  ],
   "check_summary": {
-    "unchanged": 111,
-    "changed": 0,
+    "unchanged": 98,
+    "changed": 13,
     "new": 0,
     "initialized": 0,
     "error": 0
@@ -19,7 +46,7 @@
   },
   "schema_version": "1.0",
   "backend": "github-actions",
-  "last_finished_at_utc": "2026-12-07T14:22:44+00:00",
+  "last_finished_at_utc": "2026-12-08T23:54:24+00:00",
   "setup_verification": {
     "source_checks": 109,
     "outcome": "unchanged",

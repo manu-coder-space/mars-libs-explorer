@@ -2,8 +2,8 @@
   "status": "passed",
   "geographic_images": 7,
   "curated_evidence": 18,
-  "raman_observation_groups": 166,
-  "raman_product_records": 1285,
+  "raman_observation_groups": 180,
+  "raman_product_records": 1393,
   "raman_unlocated_groups": 0,
   "zhurong_libs_tables": 5,
   "zhurong_table_rows": 90,
@@ -21,10 +21,10 @@
       "outside_examples": []
     },
     "supercam": {
-      "science_points": 11600,
+      "science_points": 12614,
       "unlocated_science_points": 0,
-      "geolocated_science_points": 11600,
-      "inside_imagery_bounds": 11600,
+      "geolocated_science_points": 12614,
+      "inside_imagery_bounds": 12614,
       "outside_imagery_bounds": 0,
       "outside_examples": []
     }
