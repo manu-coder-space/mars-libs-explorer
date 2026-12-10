@@ -1,5 +1,5 @@
 {
-  "prepared_at_utc": "2026-12-08T23:54:23+00:00",
+  "prepared_at_utc": "2026-12-10T03:56:15+00:00",
   "validation": "passed",
   "changes": {
     "chemcam": {
@@ -10,9 +10,9 @@
       "revised_historical_ids": []
     },
     "supercam": {
-      "before": 12121,
+      "before": 13164,
       "after": 13164,
-      "new_records": 1043,
+      "new_records": 0,
       "removed_ids": [],
       "revised_historical_ids": []
     }
@@ -29,9 +29,9 @@
       "rmi_images": 10,
       "rmi_matched_spots": 78,
       "rmi_unmatched_spots": 0,
-      "traverse_points": 1394,
+      "traverse_points": 1395,
       "traverse_chunk_sha256": {
-        "data/chemcam/traverse-001.json": "e68547bf976ed925b57e14019bbbda9bed6adc08fd1bff847eefe3d99f7416b3"
+        "data/chemcam/traverse-001.json": "27c562018e606f57b35f33f125492c8c12de3b57bcb156ade40a8071a39783c7"
       },
       "checks": "passed"
     },

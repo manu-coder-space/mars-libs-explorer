@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "mission": "Perseverance",
   "instrument": "SuperCam",
-  "generated_at_utc": "2026-12-08T23:54:07+00:00",
+  "generated_at_utc": "2026-12-10T03:55:51+00:00",
   "archive_version": "17.0",
   "oxides": [
     "SiO2",
@@ -144,10 +144,10 @@
       "file": "raw/supercam_libs_moc.csv",
       "bytes": 2170535,
       "sha256": "0836978d68b229a8720587759ae22d83e56b835c6a95304da9c10ea082a9c003",
-      "retrieved_at_utc": "2026-12-08T23:54:00+00:00",
+      "retrieved_at_utc": "2026-12-10T03:55:38+00:00",
       "http_last_modified": "Sun, 22 Nov 2026 16:13:28 GMT",
       "http_etag": "\"486aad689c7add1:0\"",
-      "last_checked_at_utc": "2026-12-08T23:54:00+00:00"
+      "last_checked_at_utc": "2026-12-10T03:55:38+00:00"
     },
     {
       "id": "supercam_moc_label",
@@ -155,10 +155,10 @@
       "file": "raw/supercam_libs_moc.xml",
       "bytes": 15004,
       "sha256": "6c453f8b9facbd4f5bfc7ce703a8872f5dfa4b46a50e544645efb9bbeece14aa",
-      "retrieved_at_utc": "2026-12-08T23:54:00+00:00",
+      "retrieved_at_utc": "2026-12-10T03:55:39+00:00",
       "http_last_modified": "Sun, 22 Nov 2026 16:13:28 GMT",
       "http_etag": "\"7674ac689c7add1:0\"",
-      "last_checked_at_utc": "2026-12-08T23:54:00+00:00",
+      "last_checked_at_utc": "2026-12-10T03:55:39+00:00",
       "version": "17.0",
       "logical_identifier": "urn:nasa:pds:mars2020_supercam:data_derived_spectra:supercam_libs_moc"
     },
@@ -168,10 +168,10 @@
       "file": "raw/m2020_scam_masterlist.csv",
       "bytes": 35342738,
       "sha256": "c112abe20a04a81938b7f9d075afe955bf46ac4f5521c04063f4b5849d5084b2",
-      "retrieved_at_utc": "2026-12-08T23:54:00+00:00",
+      "retrieved_at_utc": "2026-12-10T03:55:40+00:00",
       "http_last_modified": "Sun, 22 Nov 2026 16:13:28 GMT",
       "http_etag": "\"b23aa689c7add1:0\"",
-      "last_checked_at_utc": "2026-12-08T23:54:00+00:00"
+      "last_checked_at_utc": "2026-12-10T03:55:40+00:00"
     },
     {
       "id": "supercam_masterlist_label",
@@ -179,10 +179,10 @@
       "file": "raw/m2020_scam_masterlist.xml",
       "bytes": 28131,
       "sha256": "47639199fb8f0e9639f8f7e688e863ca20dbc6d179c3e02786f86644ff251149",
-      "retrieved_at_utc": "2026-12-08T23:54:01+00:00",
+      "retrieved_at_utc": "2026-12-10T03:55:40+00:00",
       "http_last_modified": "Sun, 22 Nov 2026 16:13:27 GMT",
       "http_etag": "\"a69f42689c7add1:0\"",
-      "last_checked_at_utc": "2026-12-08T23:54:01+00:00",
+      "last_checked_at_utc": "2026-12-10T03:55:40+00:00",
       "version": "17.0",
       "logical_identifier": "urn:nasa:pds:mars2020_supercam:data_observation_log:m2020_scam_masterlist"
     },
@@ -192,10 +192,10 @@
       "file": "raw/best_interp.csv",
       "bytes": 9162090,
       "sha256": "56553bbcf7e3a8aadaa07d7cff7fa574103380f0bd130841ef9bfa7d1e5d2d2e",
-      "retrieved_at_utc": "2026-12-08T23:54:01+00:00",
+      "retrieved_at_utc": "2026-12-10T03:55:41+00:00",
       "http_last_modified": "Tue, 17 Nov 2026 19:59:57 GMT",
       "http_etag": "\"805c3f38ce76dd1:0\"",
-      "last_checked_at_utc": "2026-12-08T23:54:01+00:00"
+      "last_checked_at_utc": "2026-12-10T03:55:41+00:00"
     },
     {
       "id": "places_best_interp_label",
@@ -203,10 +203,10 @@
       "file": "raw/best_interp.csv.xml",
       "bytes": 15890,
       "sha256": "cdbcaf61d124805cdc7eb6ca6c756be5c5ca4c03fd3edaaa5521bd7be33ca8eb",
-      "retrieved_at_utc": "2026-12-08T23:54:01+00:00",
+      "retrieved_at_utc": "2026-12-10T03:55:41+00:00",
       "http_last_modified": "Tue, 17 Nov 2026 19:59:57 GMT",
       "http_etag": "\"805c3f38ce76dd1:0\"",
-      "last_checked_at_utc": "2026-12-08T23:54:01+00:00",
+      "last_checked_at_utc": "2026-12-10T03:55:41+00:00",
       "version": "17.0",
       "logical_identifier": "urn:nasa:pds:mars2020_rover_places:data_localizations:best_interp.csv"
     },
@@ -216,10 +216,10 @@
       "file": "raw/best_tactical.csv",
       "bytes": 178921,
       "sha256": "d5c4b50140942b4dfce936c212a1b153b88677fa3c9fe1423231cd7e1ae73115",
-      "retrieved_at_utc": "2026-12-08T23:54:01+00:00",
+      "retrieved_at_utc": "2026-12-10T03:55:42+00:00",
       "http_last_modified": "Tue, 17 Nov 2026 19:59:59 GMT",
       "http_etag": "\"80897039ce76dd1:0\"",
-      "last_checked_at_utc": "2026-12-08T23:54:01+00:00"
+      "last_checked_at_utc": "2026-12-10T03:55:42+00:00"
     },
     {
       "id": "places_best_tactical_label",
@@ -227,10 +227,10 @@
       "file": "raw/best_tactical.csv.xml",
       "bytes": 15898,
       "sha256": "443ba08837938130efeb20df8d75c5b745a79808c35afbb7f5ae4aef7e7a4388",
-      "retrieved_at_utc": "2026-12-08T23:54:01+00:00",
+      "retrieved_at_utc": "2026-12-10T03:55:42+00:00",
       "http_last_modified": "Tue, 17 Nov 2026 19:59:59 GMT",
       "http_etag": "\"80897039ce76dd1:0\"",
-      "last_checked_at_utc": "2026-12-08T23:54:01+00:00",
+      "last_checked_at_utc": "2026-12-10T03:55:42+00:00",
       "version": "17.0",
       "logical_identifier": "urn:nasa:pds:mars2020_rover_places:data_localizations:best_tactical.csv"
     },
@@ -240,10 +240,10 @@
       "file": "raw/telemetry.csv",
       "bytes": 17001493,
       "sha256": "61b0963535816e00b5e708e15fb0bfdb5208e57c967b837de257ad767ae371c5",
-      "retrieved_at_utc": "2026-12-08T23:54:01+00:00",
+      "retrieved_at_utc": "2026-12-10T03:55:43+00:00",
       "http_last_modified": "Tue, 17 Nov 2026 20:00:01 GMT",
       "http_etag": "\"80b6a13ace76dd1:0\"",
-      "last_checked_at_utc": "2026-12-08T23:54:01+00:00"
+      "last_checked_at_utc": "2026-12-10T03:55:43+00:00"
     },
     {
       "id": "places_telemetry_label",
@@ -251,10 +251,10 @@
       "file": "raw/telemetry.csv.xml",
       "bytes": 15880,
       "sha256": "ab53112044ced47e646d709e63283d9922d11e289642d33262a4bc6b9efa092f",
-      "retrieved_at_utc": "2026-12-08T23:54:01+00:00",
+      "retrieved_at_utc": "2026-12-10T03:55:43+00:00",
       "http_last_modified": "Tue, 17 Nov 2026 20:00:01 GMT",
       "http_etag": "\"80b6a13ace76dd1:0\"",
-      "last_checked_at_utc": "2026-12-08T23:54:01+00:00",
+      "last_checked_at_utc": "2026-12-10T03:55:43+00:00",
       "version": "17.0",
       "logical_identifier": "urn:nasa:pds:mars2020_rover_places:data_localizations:telemetry.csv"
     },
@@ -264,10 +264,10 @@
       "file": "raw/ascam_sol0015_scam15218_mos_fr08_aft_rgb_l___tselhchee____________p02.png",
       "bytes": 8907637,
       "sha256": "3ea837f1a2b31cae18517556291108999cd8fba7aab0196fa3cfed9704d8f27d",
-      "retrieved_at_utc": "2026-12-08T23:54:04+00:00",
+      "retrieved_at_utc": "2026-12-10T03:55:47+00:00",
       "http_last_modified": "Wed, 21 Jun 2023 22:04:11 GMT",
       "http_etag": "\"dcf05e4f8ca4d91:0\"",
-      "last_checked_at_utc": "2026-12-08T23:54:04+00:00"
+      "last_checked_at_utc": "2026-12-10T03:55:47+00:00"
     },
     {
       "id": "supercam-rmi-tselhchee-0015-label",
@@ -275,10 +275,10 @@
       "file": "raw/ascam_sol0015_scam15218_mos_fr08_aft_rgb_l___tselhchee____________p02.xml",
       "bytes": 3468,
       "sha256": "f4c1db207e50bad68b733846a2c2e0c0381b6745bb436460ed74aeb75d1c8807",
-      "retrieved_at_utc": "2026-12-08T23:54:04+00:00",
+      "retrieved_at_utc": "2026-12-10T03:55:47+00:00",
       "http_last_modified": "Wed, 21 Jun 2023 22:04:11 GMT",
       "http_etag": "\"186a594f8ca4d91:0\"",
-      "last_checked_at_utc": "2026-12-08T23:54:04+00:00",
+      "last_checked_at_utc": "2026-12-10T03:55:47+00:00",
       "version": "2.0",
       "logical_identifier": "urn:nasa:pds:mars2020_supercam:data_special_rmi:ascam_sol0015_scam15218_mos_fr08_aft_rgb_l___tselhchee____________p"
     },
@@ -288,10 +288,10 @@
       "file": "raw/ascam_sol0028_scam01028_mos_fr08_aft_rgb_lri_iina_________________p01.png",
       "bytes": 8265487,
       "sha256": "c81bcb2b0fcaa55ab49f80b1eeb14263d15dd9ca1a7a15aa90fef39a7f13e48d",
-      "retrieved_at_utc": "2026-12-08T23:54:05+00:00",
+      "retrieved_at_utc": "2026-12-10T03:55:49+00:00",
       "http_last_modified": "Wed, 02 Mar 2022 03:19:29 GMT",
       "http_etag": "\"14b3da53e42dd81:0\"",
-      "last_checked_at_utc": "2026-12-08T23:54:05+00:00"
+      "last_checked_at_utc": "2026-12-10T03:55:49+00:00"
     },
     {
       "id": "supercam-rmi-iina-0028-label",
@@ -299,10 +299,10 @@
       "file": "raw/ascam_sol0028_scam01028_mos_fr08_aft_rgb_lri_iina_________________p01.xml",
       "bytes": 3215,
       "sha256": "f08c302782e1df19e065962bc67457b9d72bd910214840f484351d5f0690b820",
-      "retrieved_at_utc": "2026-12-08T23:54:05+00:00",
+      "retrieved_at_utc": "2026-12-10T03:55:49+00:00",
       "http_last_modified": "Wed, 02 Mar 2022 03:19:29 GMT",
       "http_etag": "\"cec1e953e42dd81:0\"",
-      "last_checked_at_utc": "2026-12-08T23:54:05+00:00",
+      "last_checked_at_utc": "2026-12-10T03:55:49+00:00",
       "version": "2.0",
       "logical_identifier": "urn:nasa:pds:mars2020_supercam:data_special_rmi:ascam_sol0028_scam01028_mos_fr08_aft_rgb_lri_iina_________________p"
     },
@@ -312,10 +312,10 @@
       "file": "raw/ascam_sol0012_scam15210_mos_fr08_aft_rgb_l_______________________p01.png",
       "bytes": 4689068,
       "sha256": "0da8fdc508e79cd661565e6beedd22176a18044971e522db99ee15f21323bfd9",
-      "retrieved_at_utc": "2026-12-08T23:54:06+00:00",
+      "retrieved_at_utc": "2026-12-10T03:55:51+00:00",
       "http_last_modified": "Sun, 01 Aug 2021 20:54:31 GMT",
       "http_etag": "\"178406d1787d71:0\"",
-      "last_checked_at_utc": "2026-12-08T23:54:06+00:00"
+      "last_checked_at_utc": "2026-12-10T03:55:51+00:00"
     },
     {
       "id": "supercam-rmi-maaz-0012-label",
@@ -323,10 +323,10 @@
       "file": "raw/ascam_sol0012_scam15210_mos_fr08_aft_rgb_l_______________________p01.xml",
       "bytes": 2804,
       "sha256": "0e2692046af7b8fe12f988d6f5d7f25f2c799861fcdc3180768476707d9b8799",
-      "retrieved_at_utc": "2026-12-08T23:54:06+00:00",
+      "retrieved_at_utc": "2026-12-10T03:55:51+00:00",
       "http_last_modified": "Fri, 14 Nov 2025 07:15:35 GMT",
       "http_etag": "\"6830e9783655dc1:0\"",
-      "last_checked_at_utc": "2026-12-08T23:54:06+00:00",
+      "last_checked_at_utc": "2026-12-10T03:55:51+00:00",
       "version": "1.2",
       "logical_identifier": "urn:nasa:pds:mars2020_supercam:data_special_rmi:ascam_sol0012_scam15210_mos_fr08_aft_rgb_l_______________________p"
     }
@@ -587,7 +587,7 @@
     "data/supercam/points-005.json"
   ],
   "packaging": {
-    "source_data_sha256": "5bb14b7e063be5d1434f666dc70496c918912d02e8bb2e0cd45dd3ef75be53f2",
+    "source_data_sha256": "92adca71097435a884bdf4e07ef85bb8dea7ad66e5977e85c6a82d671c08b832",
     "point_count": 13164,
     "chunks": [
       {

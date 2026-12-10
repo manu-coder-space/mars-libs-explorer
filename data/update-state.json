@@ -5,14 +5,14 @@
       "url": "https://mars.nasa.gov/mmgis-maps/MSL/Layers/json/MSL_waypoints.json",
       "kind": "sha256",
       "group": "chemcam",
-      "etag": "\"3849f5b947fc8bbbafd1bcc82e2e3a66\"",
-      "last_modified": "Fri, 04 Dec 2026 16:29:21 GMT",
+      "etag": "\"eb8fb6c0eb11c7d1184a2bcf049c66d2\"",
+      "last_modified": "Wed, 09 Dec 2026 17:01:20 GMT",
       "content_type": "application/json",
-      "content_length": "667521",
+      "content_length": "668004",
       "resolved_url": "https://mars.nasa.gov/mmgis-maps/MSL/Layers/json/MSL_waypoints.json",
-      "fingerprint": "5513dc6baa4a80926d873103db92615deac9269a246ce46c68ddd9124c25fb2e",
-      "sha256": "5513dc6baa4a80926d873103db92615deac9269a246ce46c68ddd9124c25fb2e",
-      "bytes": 667521
+      "fingerprint": "8ba7332339d99227384f20a0576f2500efc226a5b4330f04d8bc319849a7732d",
+      "sha256": "8ba7332339d99227384f20a0576f2500efc226a5b4330f04d8bc319849a7732d",
+      "bytes": 668004
     },
     "chemcam:moc_0000_0089.csv": {
       "bytes": 81895,
@@ -1269,7 +1269,7 @@
       "content_length": "6954",
       "resolved_url": "https://zenodo.org/api/records/7041712",
       "fingerprint": "528edab667009c8651e64a82700778ad2f5250de5c4358c8093a7ef965929303",
-      "sha256": "4f2cb2350ed9b777fde5efb354fb2f3159f5f27365905ad9401e5650723876c9",
+      "sha256": "4ebb3a5432743fbec991c0df1df2327fab2474cc08a7ce15ad8e0dff7641be56",
       "bytes": 6954,
       "value": {
         "id": "7041712",
@@ -2276,7 +2276,7 @@
       "content_length": "6839",
       "resolved_url": "https://zenodo.org/api/records/8402478",
       "fingerprint": "9ba624c60c8ecdb60a46b4ffead59c4cdd3cdaee078489fecf4a50ae6b7851cd",
-      "sha256": "90bb210cc300b5781c70f5c62081496132a6734cba3d6c9681b80f4a140826f1",
+      "sha256": "c4fd679c167ed4eb0a189a8e7dce70cfb110eb4a42ecbf083693158d99d9f87e",
       "bytes": 6839,
       "value": {
         "id": "8402478",
@@ -2330,7 +2330,7 @@
       "content_length": "5142",
       "resolved_url": "https://zenodo.org/api/records/16809501",
       "fingerprint": "9d5ee707a17934b5dc93ff1310b8d9796f262d07ed258144263b6ec6c52148ba",
-      "sha256": "7e79edb049d396b089deb703756c5f8654a77882474b959eb512ffb197355957",
+      "sha256": "d322c8c37a3b04c6d841f1a913883dcd53dbac3a785bfe365e45b3de5e150a1a",
       "bytes": 5142,
       "value": {
         "id": "16809501",
