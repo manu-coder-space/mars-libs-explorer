@@ -10,9 +10,9 @@
     "rmi_images": 10,
     "rmi_matched_spots": 78,
     "rmi_unmatched_spots": 0,
-    "traverse_points": 1395,
+    "traverse_points": 1396,
     "traverse_chunk_sha256": {
-      "data/chemcam/traverse-001.json": "27c562018e606f57b35f33f125492c8c12de3b57bcb156ade40a8071a39783c7"
+      "data/chemcam/traverse-001.json": "aa37288b52ec1c88d16648edd6ff747cf8f09f33e71cfa35f197ab9fbc766b45"
     },
     "checks": "passed"
   },
