@@ -1,5 +1,5 @@
 {
-  "last_checked_at_utc": "2026-12-15T10:33:02+00:00",
+  "last_checked_at_utc": "2026-12-16T06:19:18+00:00",
   "last_data_update_at_utc": "2026-12-12T06:21:23+00:00",
   "last_result": "unchanged",
   "message": "No new NASA data require ingestion.",
@@ -46,7 +46,7 @@
   },
   "schema_version": "1.0",
   "backend": "github-actions",
-  "last_finished_at_utc": "2026-12-15T10:33:03+00:00",
+  "last_finished_at_utc": "2026-12-16T06:19:19+00:00",
   "setup_verification": {
     "source_checks": 109,
     "outcome": "unchanged",
