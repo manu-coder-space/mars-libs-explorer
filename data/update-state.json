@@ -5,14 +5,14 @@
       "url": "https://mars.nasa.gov/mmgis-maps/MSL/Layers/json/MSL_waypoints.json",
       "kind": "sha256",
       "group": "chemcam",
-      "etag": "\"a3c87be1dc8120bfeb806648221b0c62\"",
-      "last_modified": "Fri, 11 Dec 2026 19:50:22 GMT",
+      "etag": "\"4e42bfea0ef718bfc274a6e8300321a4\"",
+      "last_modified": "Wed, 16 Dec 2026 16:37:05 GMT",
       "content_type": "application/json",
-      "content_length": "668485",
+      "content_length": "669457",
       "resolved_url": "https://mars.nasa.gov/mmgis-maps/MSL/Layers/json/MSL_waypoints.json",
-      "fingerprint": "f7cd271aa774b36690ec5113cda2801206390dbe5dceabd1ef29c274c720516d",
-      "sha256": "f7cd271aa774b36690ec5113cda2801206390dbe5dceabd1ef29c274c720516d",
-      "bytes": 668485
+      "fingerprint": "4e8001ae396af025ee0055c7d58ed0153e1337683ab8767c384a4b2074de9b5b",
+      "sha256": "4e8001ae396af025ee0055c7d58ed0153e1337683ab8767c384a4b2074de9b5b",
+      "bytes": 669457
     },
     "chemcam:moc_0000_0089.csv": {
       "bytes": 81895,
