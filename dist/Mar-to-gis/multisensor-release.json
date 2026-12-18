@@ -196,11 +196,11 @@
     "orbital_numeric_layers": 19
   },
   "source_snapshot_sha256": {
-    "data/chemcam.json": "63e2d36b8190e5250fe45fd90447a97df08968fcd658c1eaadbc50b5863f42fb",
-    "data/supercam.json": "b879e60dbf75e9643506897e24d9436b0665ce3cd9ca1700d92e81dd1af8c7f0",
-    "data/spectroscopy.json": "18f58d2e469e8c74405177665420ec8a92dba707ab276667c2367ebd0f1150c3",
-    "Mar-to-gis/fusion-data.json": "8d0385db105c6f488e7902f80a34935ca69c653670f14ab087800e739f2d393a",
-    "Mar-to-gis/gale-fusion.json": "b1335ede2be1ba07a1b25049facb5eb071eb2dc231636e3e1056771ebad33ad6",
+    "data/chemcam.json": "2614823bf0cd816d9e89f7a02a927712bafe2549efb5fc44b5c7a76a18e807ad",
+    "data/supercam.json": "e8d29d728286b05a3d2e0fc80a276b14f69f95cb8e8f6fdd403a5e22db50f7cd",
+    "data/spectroscopy.json": "dd69f6e358136081cdddb28f12392fba6b6fbfabe905d2298ade80778d42bc32",
+    "Mar-to-gis/fusion-data.json": "60454b2344e31a8e58b947bf05b09dff7575a04a3f3f26dfc8f95d42553f9847",
+    "Mar-to-gis/gale-fusion.json": "75df25e75fc38006ab8ae06c72d2292ee05832581d09ac13f1843f6574a94ba9",
     "Mar-to-gis/rover-sensors.json": "9585d41b8733397d3064e6169d723c516645ba13839fd6fa1d029976ef2ee651",
     "Mar-to-gis/open-geology.json": "99cf874448e5e4c2343867dd78fddbca2ff088d737a32b47a71df639cb942675",
     "Mar-to-gis/orbital-manifest.json": "f9775993488589fc62fc628daabd74b70f1e56dc90ac2e12c23d0aefbdb8bdeb",
