@@ -5,14 +5,14 @@
       "url": "https://mars.nasa.gov/mmgis-maps/MSL/Layers/json/MSL_waypoints.json",
       "kind": "sha256",
       "group": "chemcam",
-      "etag": "\"6920d2e48dc180bf534b99a3816712c8\"",
-      "last_modified": "Fri, 18 Dec 2026 17:38:51 GMT",
+      "etag": "\"785e0674ec9af3a3d0551ce0ea614bd1\"",
+      "last_modified": "Mon, 21 Dec 2026 16:29:22 GMT",
       "content_type": "application/json",
-      "content_length": "669944",
+      "content_length": "670426",
       "resolved_url": "https://mars.nasa.gov/mmgis-maps/MSL/Layers/json/MSL_waypoints.json",
-      "fingerprint": "67c8399144b03c63e0ce1df8b20fc7c59a3b464b33101dafc9117a653f2d25cc",
-      "sha256": "67c8399144b03c63e0ce1df8b20fc7c59a3b464b33101dafc9117a653f2d25cc",
-      "bytes": 669944
+      "fingerprint": "594cd9578b39dd461d8f57071f999e052a20c94e820202302ae276c255db78bb",
+      "sha256": "594cd9578b39dd461d8f57071f999e052a20c94e820202302ae276c255db78bb",
+      "bytes": 670426
     },
     "chemcam:moc_0000_0089.csv": {
       "bytes": 81895,
@@ -1269,7 +1269,7 @@
       "content_length": "6954",
       "resolved_url": "https://zenodo.org/api/records/7041712",
       "fingerprint": "528edab667009c8651e64a82700778ad2f5250de5c4358c8093a7ef965929303",
-      "sha256": "dc5af161e677ab8ecbcb9d723cb7d7f1eb471ad30a6c785b4dfe70436d1c20f7",
+      "sha256": "e32452ed157db46d4e05c6b6d8fda49f69e44c74d87d6a2d45bb7a3e263fe6a4",
       "bytes": 6954,
       "value": {
         "id": "7041712",
@@ -2276,7 +2276,7 @@
       "content_length": "6839",
       "resolved_url": "https://zenodo.org/api/records/8402478",
       "fingerprint": "9ba624c60c8ecdb60a46b4ffead59c4cdd3cdaee078489fecf4a50ae6b7851cd",
-      "sha256": "082b13be8203a2b21fcf5df8000515cbf1f0428c8fa20567eea2bae45897e270",
+      "sha256": "f14fad7d5b6bb516fee482a40a3bbf04beb73d349276c8f93b0a0af31743dbee",
       "bytes": 6839,
       "value": {
         "id": "8402478",
@@ -2305,11 +2305,11 @@
       "group": "geography",
       "etag": "\"4\"",
       "content_type": "application/json",
-      "content_length": "4689",
+      "content_length": "4691",
       "resolved_url": "https://zenodo.org/api/records/13341513",
       "fingerprint": "2c04c1e259715ff6f4b4bf1140b17ec9a2a506f779b78c7f37a18a7c41ee79f7",
-      "sha256": "adb0ef3bc51555d898ad83bfc6ce30422f86cc6d97bcd975dae6a42911a99d63",
-      "bytes": 4689,
+      "sha256": "cc9c95e4a5ab866fa193954b625f55374f62f48cc8b75de7e93291ec4b3a7b15",
+      "bytes": 4691,
       "value": {
         "id": "13341513",
         "files": [
@@ -2330,7 +2330,7 @@
       "content_length": "5142",
       "resolved_url": "https://zenodo.org/api/records/16809501",
       "fingerprint": "9d5ee707a17934b5dc93ff1310b8d9796f262d07ed258144263b6ec6c52148ba",
-      "sha256": "b2eecd7237d30ccc9df8c961d4f5a422e3bb591607e8e9ebd346075f14706213",
+      "sha256": "a6848958d5235b4528966d5cb985120578d581782649f90df93992941de24fa7",
       "bytes": 5142,
       "value": {
         "id": "16809501",
@@ -2357,7 +2357,7 @@
       "content_length": "6511",
       "resolved_url": "https://zenodo.org/api/records/11480713",
       "fingerprint": "3c834742efe96612508fe23426a49f039daf68c2fbff01679532a882dbee6f78",
-      "sha256": "763db294a8b49bcb289e15a7a84f1e1185af7da0b02e3892512571dc2fff7f96",
+      "sha256": "21b0d0e036a77eacbb1809c3e8d3a41e50940afa7aeb5c6fa645a9b9c804dbe4",
       "bytes": 6511,
       "value": {
         "id": "11480713",
