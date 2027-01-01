@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "group": "chemin",
-  "count": 66,
-  "requested_product_count": 66,
-  "successful_current_count": 66,
+  "count": 67,
+  "requested_product_count": 67,
+  "successful_current_count": 67,
   "note": "Original CSV records, including any headers. Products and rows are not unique samples. Read the PDS labels; no coordinates or units inferred.",
   "products": [
     {
@@ -928,6 +928,20 @@
       "sha256": "866f1ee1e32b2dcbf942c2d78679308afc9b6db97192fcf529699f0a75e7bfc2",
       "label_sha256": "e43ef3bfe1f46b273e508eabe6e381dfb5047567ca2bcc72ac9b02e3d9959386",
       "nonempty_csv_records": 9,
+      "encoding": "utf-8"
+    },
+    {
+      "file": "cmb_832566913min49001220462ch00113p1.csv",
+      "label": "cmb_832566913min49001220462ch00113p1.xml",
+      "mission": "Curiosity",
+      "title": "CheMin mineral abundance",
+      "source": "https://pds-geosciences.wustl.edu/msl/msl-m-chemin-4-rdr-v1/mslcmn_1xxx/data/rdr5/cmb_832566913min49001220462ch00113p1.csv",
+      "label_source": "https://pds-geosciences.wustl.edu/msl/msl-m-chemin-4-rdr-v1/mslcmn_1xxx/data/rdr5/cmb_832566913min49001220462ch00113p1.xml",
+      "bytes": 121,
+      "label_bytes": 8132,
+      "sha256": "de3e6856ef56ca4357fffa88c59db65d1bd49532da30a8c856da5cde80ae54d9",
+      "label_sha256": "45962c158fe5f0da95fb8f946c4ca0d6f02a55d490ce307210cd032f9f67413f",
+      "nonempty_csv_records": 6,
       "encoding": "utf-8"
     }
   ]

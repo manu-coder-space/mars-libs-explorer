@@ -69,7 +69,7 @@
       "id": "chemin",
       "label": "Curiosity · CheMin XRD",
       "availability": "Imported measurements",
-      "coverage": "66 original mineral-table products, including processing variants",
+      "coverage": "67 original mineral-table products, including processing variants",
       "units_and_basis": "Reported phase percentages and errors retain their product-specific basis; crystalline, amorphous and bulk fractions are not combined.",
       "spatial_support": "Analysis sol can follow sample collection. Product counts are not independent sample counts.",
       "page": "gale-fusion.html",
@@ -191,7 +191,7 @@
     "coverage_entries": 18,
     "science_libs_records": 43953,
     "evidence_records": 198,
-    "gale_context_sols": 871,
+    "gale_context_sols": 872,
     "additional_rover_products": 1569,
     "orbital_numeric_layers": 19
   },
@@ -200,12 +200,12 @@
     "data/supercam.json": "42ffee5af91b8ef6812a411fe807e4c9054163a8fd590e6153b57bf33e8ffea2",
     "data/spectroscopy.json": "3758bf9c1e2c368bfbe9df612e91a90055840e4efd7de7d3c2de06edae459930",
     "Mar-to-gis/fusion-data.json": "548ba98907c95a6c280d866882a925235329a5e5119842b0a0e3683726141347",
-    "Mar-to-gis/gale-fusion.json": "6bd146ea6071339770ed3f31db630dc9b2e3dce756d06506f75409bc70e3c495",
+    "Mar-to-gis/gale-fusion.json": "d59895d66a077eb194f49abacccf698b5300975b8978be5a468b5df4d713eaac",
     "Mar-to-gis/rover-sensors.json": "9585d41b8733397d3064e6169d723c516645ba13839fd6fa1d029976ef2ee651",
     "Mar-to-gis/open-geology.json": "99cf874448e5e4c2343867dd78fddbca2ff088d737a32b47a71df639cb942675",
     "Mar-to-gis/orbital-manifest.json": "f9775993488589fc62fc628daabd74b70f1e56dc90ac2e12c23d0aefbdb8bdeb",
     "Mar-to-gis/archive-data/apxs/manifest.json": "b7d03c58f5058c418c9336f295b59bbe2b5bf2113f9759e719b5198d20a88c57",
-    "Mar-to-gis/archive-data/chemin/manifest.json": "7343b41d5ff54d5ba26056799431892f4a75f75bac577df8bebfdf3798e44d1a"
+    "Mar-to-gis/archive-data/chemin/manifest.json": "03e7a312e5127853f363a695ac1b00978fb1f87c2980d201e63876753c156610"
   },
   "pages": [
     "index.html",

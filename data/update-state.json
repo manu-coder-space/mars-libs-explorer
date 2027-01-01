@@ -2276,7 +2276,7 @@
       "content_length": "6839",
       "resolved_url": "https://zenodo.org/api/records/8402478",
       "fingerprint": "9ba624c60c8ecdb60a46b4ffead59c4cdd3cdaee078489fecf4a50ae6b7851cd",
-      "sha256": "5be92602b84cf2d5a5f738a107ef5815a83dd3ed82abba40f376017493da244c",
+      "sha256": "711d5eb5ab8869e8ad05b77e18fa692e67db4a87b8e39aeb5fedaf190204e746",
       "bytes": 6839,
       "value": {
         "id": "8402478",
@@ -2308,7 +2308,7 @@
       "content_length": "4691",
       "resolved_url": "https://zenodo.org/api/records/13341513",
       "fingerprint": "2c04c1e259715ff6f4b4bf1140b17ec9a2a506f779b78c7f37a18a7c41ee79f7",
-      "sha256": "0c2b44b5bb095f318ac1acac8d7ea3d374c16d0b12d3f4dac320529f1f748ff9",
+      "sha256": "4f052c3d103d87ed96ae8260a8b6050271ec522fd6222ad06b732953f8715108",
       "bytes": 4691,
       "value": {
         "id": "13341513",
